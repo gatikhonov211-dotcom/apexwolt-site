@@ -24,7 +24,10 @@
     submitBtn.disabled = true;
   }
 
+  for (const name of ['region', 'locality']) f(name).addEventListener('input', () => { f('locationConfirmed').checked = false; });
+
   f('inn').addEventListener('input', () => {
+    f('region').value = ''; f('locality').value = ''; f('locationConfirmed').checked = false;
     f('inn').value = f('inn').value.replace(/\D/g, '').slice(0, 12);
     f('inn').classList.remove('is-invalid');
     innMsg.textContent = '';
@@ -39,13 +42,17 @@
       const res = await fetch(`${API}/api/company?inn=${encodeURIComponent(inn)}`);
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) { setMsg(innMsg, json.error || 'Не удалось найти организацию, заполните реквизиты вручную'); return; }
+      if (f('inn').value.trim() !== inn) return;
       const c = json.company;
       f('companyName').value = c.name;
       f('kpp').value = c.kpp;
       f('ogrn').value = c.ogrn;
       f('address').value = c.address;
+      f('region').value = c.region || '';
+      f('locality').value = c.locality || '';
+      f('locationConfirmed').checked = false;
       setMsg(innMsg, c.active ? `Найдено: ${c.name}` : `Внимание: организация ${c.statusText || 'не действует'}. Заявку могут отклонить.`, c.active ? 'ok' : 'error');
-      f('contactName').focus();
+      f(c.locality ? 'locationConfirmed' : 'locality').focus();
     } catch {
       setMsg(innMsg, 'Сервис поиска недоступен, заполните реквизиты вручную');
     } finally {
@@ -63,12 +70,13 @@
     if (bad || !isValidInn(f('inn').value)) {
       const target = bad || f('inn');
       target.classList.add('is-invalid');
-      setMsg(formMsg, target.name === 'consent' ? 'Нужно согласие на обработку персональных данных.' : target.name === 'inn' ? 'Проверьте ИНН.' : 'Заполните обязательные поля.');
+      setMsg(formMsg, target.name === 'consent' ? 'Нужно согласие на обработку персональных данных.' : target.name === 'inn' ? 'Проверьте ИНН.' : target.name === 'locationConfirmed' ? 'Подтвердите фактический населённый пункт компании.' : 'Заполните обязательные поля.');
       target.focus();
       return;
     }
-    const payload = Object.fromEntries(['inn', 'companyName', 'kpp', 'ogrn', 'address', 'contactName', 'position', 'email', 'phone', 'comment'].map(k => [k, f(k).value.trim()]));
+    const payload = Object.fromEntries(['inn', 'companyName', 'kpp', 'ogrn', 'address', 'region', 'locality', 'contactName', 'position', 'email', 'phone', 'comment'].map(k => [k, f(k).value.trim()]));
     payload.consent = f('consent').checked;
+    payload.locationConfirmed = f('locationConfirmed').checked;
     submitBtn.disabled = true;
     setMsg(formMsg, 'Отправляем…', 'info');
     try {

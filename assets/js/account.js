@@ -21,6 +21,7 @@
         </div>
         <button type="button" class="button button-ghost" id="logout">Выйти</button>
       </div>
+      <p class="hint">Фактическое расположение: ${esc([c.region, c.locality].filter(Boolean).join(', ') || 'не указано — сообщите менеджеру')}${c.locality ? (c.locationVerified ? ' · проверено менеджером' : ' · ожидает проверки') : ''}</p>
       <div class="account-grid">
         <article class="account-tile"><span>Доступ</span><b class="is-ok">Открыт</b><small>Заявка ${esc(c.id)}</small></article>
         <article class="account-tile"><span>Позиции с вашей ценой</span><b>${prices ? priced.length : '…'}</b><small>${prices ? (priced.length ? 'Цена показана в каталоге и карточках товаров' : 'Менеджер ещё готовит цены — позиции появятся здесь') : 'Загружаем цены…'}</small></article>

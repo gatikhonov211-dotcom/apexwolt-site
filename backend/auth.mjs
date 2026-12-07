@@ -27,6 +27,10 @@ const codeHash = (email, code) => b64url(hmac(`code:${normalizeEmail(email)}:${c
 export const managerEmails = () => (process.env.MANAGER_EMAILS || '').split(',').map(normalizeEmail).filter(Boolean);
 export const isManager = email => managerEmails().includes(normalizeEmail(email));
 
+// Первоначальные управляющие сохраняют полный доступ; ADMIN_EMAILS позволяет задать отдельный список.
+export const adminEmails = () => (process.env.ADMIN_EMAILS === undefined ? managerEmails() : process.env.ADMIN_EMAILS.split(',').map(normalizeEmail).filter(Boolean));
+export const isAdmin = email => adminEmails().includes(normalizeEmail(email));
+
 // Создать код. Возвращает { code } или { wait: секунд } при слишком частых запросах.
 export async function issueCode(email, now = Date.now()) {
   const prev = await getJson(codeKey(email));

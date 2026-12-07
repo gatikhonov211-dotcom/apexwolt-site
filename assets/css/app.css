@@ -782,3 +782,11 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .excel-file-button input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
 .excel-file-button:focus-within{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:480px){.excel-file-button{width:100%}}
+
+.manager-access-card{margin:16px 0;border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.manager-access-card summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+.manager-access-form{margin-top:16px;max-width:600px}
+.manager-access-form .field label{display:block}
+.manager-access-form input:not([type=checkbox]){width:100%;margin-top:8px}
+.manager-territories{max-height:260px;overflow:auto;display:grid;gap:12px;padding:4px}
+.manager-territories .check{margin:0}

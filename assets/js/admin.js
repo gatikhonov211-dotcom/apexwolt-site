@@ -46,14 +46,17 @@
           ${r.comment ? `<p class="admin-reg-comment">${esc(r.comment)}</p>` : ''}
           ${r.decidedBy ? `<p class="admin-reg-meta">Решение: ${esc(r.decidedBy)}, ${when(r.decidedAt)}</p>` : ''}
         </div>
-        <form class="admin-reg-actions" novalidate>
+        ${auth.isAdmin ? `<form class="admin-reg-actions" novalidate>
+          <label class="field"><span class="admin-label">Фактический регион</span><input name="region" value="${esc(r.company.region || '')}" maxlength="120" aria-label="Регион компании" placeholder="Укажите регион"></label>
+          <label class="field"><span class="admin-label">Населённый пункт</span><input name="locality" value="${esc(r.company.locality || '')}" maxlength="160" aria-label="Населённый пункт компании" placeholder="Укажите город или посёлок"></label>
+          <label class="check"><input type="checkbox" name="locationConfirmed"${r.company.locationVerifiedAt ? ' checked' : ''}><span>Территория компании проверена</span></label>
           <label class="field"><span class="admin-label">Коэффициент</span>
             <input name="coefficient" inputmode="decimal" placeholder="например 1,15" value="${esc(coef(r.coefficient))}" aria-label="Коэффициент для ${esc(r.company.name)}"></label>
           ${r.status === 'approved'
             ? '<button type="submit" class="button button-dark" data-action="update">Сохранить</button><button type="button" class="button button-ghost" data-action="reject">Закрыть доступ</button>'
             : `<button type="submit" class="button button-dark" data-action="approve">Одобрить</button>${r.status === 'pending' ? '<button type="button" class="button button-ghost" data-action="reject">Отклонить</button>' : ''}`}
           <p class="form-msg" role="status"></p>
-        </form>
+        </form>` : `<p class="admin-reg-meta">Территория: ${esc([r.company.region, r.company.locality].filter(Boolean).join(', '))}</p>`}
       </article>`).join('');
   }
 
@@ -79,6 +82,13 @@
     const msg = form.querySelector('.form-msg');
     const reg = regs.find(r => r.company.inn === card.dataset.inn);
     const coefficient = form.elements.coefficient.value.trim();
+    const region = form.elements.region.value.trim(), locality = form.elements.locality.value.trim();
+    const locationConfirmed = form.elements.locationConfirmed.checked;
+    if (action !== 'reject' && (region.length < 2 || locality.length < 2 || !locationConfirmed)) {
+      msg.textContent = 'Укажите фактический регион и населённый пункт, затем подтвердите проверку территории.';
+      msg.className = 'form-msg is-error';
+      form.elements[region.length < 2 ? 'region' : locality.length < 2 ? 'locality' : 'locationConfirmed'].focus(); return;
+    }
     if (action !== 'reject') {
       const k = Number(coefficient.replace(',', '.'));
       if (!(k >= 0.5 && k <= 5)) { msg.textContent = 'Коэффициент — число от 0,5 до 5, например 1,15'; msg.className = 'form-msg is-error'; form.elements.coefficient.focus(); return; }
@@ -86,10 +96,10 @@
     form.querySelectorAll('button, input').forEach(x => { x.disabled = true; });
     msg.textContent = 'Сохраняем…'; msg.className = 'form-msg is-info';
     try {
-      const json = await auth.api(`/api/admin/registrations/${reg.company.inn}`, { method: 'POST', body: { action, coefficient } });
+      const json = await auth.api(`/api/admin/registrations/${reg.company.inn}`, { method: 'POST', body: { action, coefficient, region, locality, locationConfirmed } });
       Object.assign(reg, json.registration);
       renderList();
-      window.ApexUI.toast(action === 'approve' ? 'Заявка одобрена — партнёру ушло письмо с доступом' : action === 'update' ? 'Коэффициент сохранён' : 'Доступ закрыт');
+      window.ApexUI.toast(action === 'approve' ? 'Заявка одобрена — партнёру ушло письмо с доступом' : action === 'update' ? 'Условия и территория сохранены' : 'Доступ закрыт');
     } catch (err) {
       if (fail(err)) return;
       form.querySelectorAll('button, input').forEach(x => { x.disabled = false; });
@@ -97,6 +107,7 @@
     }
   }
 
+  list.addEventListener('input', e => { if (['region', 'locality'].includes(e.target.name)) e.target.form.elements.locationConfirmed.checked = false; });
   list.addEventListener('submit', e => { e.preventDefault(); act(e.target, e.submitter?.dataset.action || e.target.querySelector('[type=submit]').dataset.action); });
   list.addEventListener('click', e => { const b = e.target.closest('button[type=button][data-action]'); if (b) act(b.form, b.dataset.action); });
 
@@ -120,6 +131,7 @@
       <article class="admin-reg admin-order" data-order="${esc(o.id)}">
         <div class="admin-reg-main">
           <p class="admin-reg-top"><span class="admin-status is-${o.status === 'new' ? 'pending' : o.status === 'work' ? 'approved' : 'rejected'}">${OSTATUS[o.status] || esc(o.status)}</span><span>${esc(o.id)} · ${when(o.createdAt)}${o.partner ? ' · партнёр' : ' · гость'}</span></p>
+          <p class="admin-reg-meta">Территория: ${esc([o.company.region, o.company.locality].filter(Boolean).join(', ') || 'не указана')}</p>
           <h3>${esc(o.company.name)} <span class="admin-order-sum">${money(o.total)}</span></h3>
           <p class="admin-reg-meta">ИНН ${esc(o.company.inn)}${o.partner && o.coefficient ? ` · коэффициент ${coef(o.coefficient)}` : ''}</p>
           <p class="admin-reg-contact"><b>${esc(o.contact.name)}</b> · <a class="link" href="mailto:${esc(o.contact.email)}">${esc(o.contact.email)}</a> · <a class="link" href="tel:${esc(o.contact.phone.replace(/[^\d+]/g, ''))}">${esc(o.contact.phone)}</a></p>
@@ -270,7 +282,15 @@
     }
   });
 
-  loadOrders();
-  loadList();
-  loadMeta();
+  (async () => {
+    try {
+      const json = await auth.api('/api/me'); auth.updateUser(json.user);
+      if (!auth.isManager) { location.replace(auth.homeUrl()); return; }
+      document.querySelectorAll('[data-admin-only]').forEach(el => { el.hidden = !auth.isAdmin; });
+      document.querySelector('.account-head h1').textContent = auth.isAdmin ? 'Управление платформой' : 'Заказы моей территории';
+      document.getElementById('adm-who').textContent = auth.user.email + (auth.isAdmin ? ' · администратор' : ' · ' + ((auth.user.territories || []).map(t => t.region + ', ' + t.locality).join('; ') || 'Территории не назначены — обратитесь к администратору'));
+      loadOrders(); loadList();
+      if (auth.isAdmin) { loadMeta(); window.ApexManagerUI.load(); }
+    } catch (err) { if (!fail(err)) document.getElementById('adm-who').textContent = err.message; }
+  })();
 })();

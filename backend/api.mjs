@@ -18,11 +18,12 @@
 //   GET  /api/admin/orders                   — заявки на товары (менеджер)
 //   POST /api/admin/orders/<номер>  {status} — статус заявки: new | work | done
 import crypto from 'node:crypto';
+import { staffOf, listManagers, saveManager, managerRecord, territoryKey, validTerritory, canSeeCompany, canSeeOrder, orderView } from './access.mjs';
 import { isValidInn } from './inn.mjs';
 import { findPartyByInn, MOCK_PARTIES } from './dadata.mjs';
 import { findRegistrationByInn, getRegistration, saveRegistration, listRegistrations, getUser, saveUser, removeUser, getCosts, saveCosts, saveOrder, listOrders, findOrder } from './store.mjs';
 import { notifyRegistration, sendLoginCode, sendAccessGranted, notifyOrder } from './mailer.mjs';
-import { normalizeEmail, emailKey, isManager, issueCode, checkCode, signToken, verifyToken, passwordProblem, hasPassword, setPassword, checkPassword, removePassword } from './auth.mjs';
+import { normalizeEmail, emailKey, adminEmails, issueCode, checkCode, signToken, verifyToken, passwordProblem, hasPassword, setPassword, checkPassword, removePassword } from './auth.mjs';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?[\d\s()-]{10,20}$/;
@@ -73,8 +74,18 @@ async function lookupCompany(inn) {
 
 const clean = v => String(v ?? '').trim();
 
-function validateRegistration(b) {
+function locationErrors(b) {
   const errors = {};
+  for (const [field, title, max] of [['region', 'регион', 120], ['locality', 'населённый пункт', 160]]) {
+    const value = clean(b[field]);
+    if (value.length < 2 || value.length > max || /[\r\n\x00-\x1f]/.test(value)) errors[field] = 'Укажите ' + title + ' (от 2 до ' + max + ' символов)';
+  }
+  if (b.locationConfirmed !== true) errors.locationConfirmed = 'Подтвердите фактический населённый пункт компании';
+  return errors;
+}
+
+function validateRegistration(b) {
+  const errors = locationErrors(b);
   const inn = clean(b.inn);
   if (!isValidInn(inn)) errors.inn = 'Проверьте ИНН: 10 цифр для организации или 12 для ИП';
   if (clean(b.companyName).length < 2) errors.companyName = 'Укажите название организации';
@@ -90,7 +101,7 @@ async function sessionOf(event) {
   const auth = event.headers?.authorization || event.headers?.Authorization || '';
   const payload = verifyToken(auth.replace(/^Bearer\s+/i, ''));
   if (!payload) return null;
-  if (payload.role === 'manager') return isManager(payload.sub) ? { role: 'manager', email: payload.sub } : null;
+  if (['admin', 'manager'].includes(payload.role)) return staffOf(payload.sub);
   const user = await getUser(emailKey(payload.sub));
   if (!user) return null;
   const reg = await getRegistration(user.inn);
@@ -101,20 +112,21 @@ async function sessionOf(event) {
 const requireRole = async (event, role) => {
   const s = await sessionOf(event);
   if (!s) throw httpError(401, 'Войдите заново');
-  if (s.role !== role) throw httpError(403, 'Недостаточно прав');
+  if (s.role !== role && !(role === 'manager' && s.role === 'admin')) throw httpError(403, 'Недостаточно прав');
   return s;
 };
 
 const publicCompany = reg => ({
   id: reg.id, status: reg.status, name: reg.company.name, inn: reg.company.inn,
-  contact: reg.contact.name, position: reg.contact.position || '', email: reg.contact.email, phone: reg.contact.phone
+  contact: reg.contact.name, position: reg.contact.position || '', email: reg.contact.email, phone: reg.contact.phone,
+  region: reg.company.region || '', locality: reg.company.locality || '', locationVerified: Boolean(reg.company.locationVerifiedAt)
 });
 
-const userView = async s => ({ role: s.role, email: s.email, company: s.registration ? publicCompany(s.registration) : null, hasPassword: await hasPassword(s.email) });
+const userView = async s => ({ role: s.role, email: s.email, territories: s.territories || [], company: s.registration ? publicCompany(s.registration) : null, hasPassword: await hasPassword(s.email) });
 
 // Выдать токен после проверки кода или пароля: права (менеджер / одобренный партнёр) проверяются заново.
 async function startSession(email) {
-  const role = isManager(email) ? 'manager' : 'partner';
+  const role = (await staffOf(email))?.role || 'partner';
   const token = signToken({ sub: email, role });
   const session = await sessionOf({ headers: { authorization: `Bearer ${token}` } });
   if (!session) throw httpError(403, 'Доступ к кабинету закрыт — свяжитесь с менеджером');
@@ -128,6 +140,26 @@ const coefficientOf = v => {
 
 const routes = {
   'GET health': async () => ({ ok: true }),
+
+  'GET admin/managers': async ({ event }) => {
+    await requireRole(event, 'admin');
+    const territories = new Map();
+    for (const r of await listRegistrations()) if (r.company.locationVerifiedAt && validTerritory(r.company)) {
+      const t = { region: r.company.region, locality: r.company.locality }; territories.set(territoryKey(t), t);
+    }
+    return { ok: true, managers: await listManagers(), admins: adminEmails(), territories: [...territories.values()] };
+  },
+  'POST admin/managers': async ({ event, body }) => {
+    const s = await requireRole(event, 'admin');
+    const email = normalizeEmail(body.email);
+    if (!EMAIL_RE.test(email) || email.length > 254 || adminEmails().includes(email)) throw httpError(422, 'Укажите email менеджера; доступ администратора здесь не меняется');
+    if (typeof body.active !== 'boolean' || !Array.isArray(body.territories) || body.territories.length > 100 || !body.territories.every(validTerritory)) throw httpError(422, 'Проверьте список территорий (не больше 100) и статус доступа');
+    const territories = [...new Map(body.territories.map(t => { const v = { region: t.region.trim(), locality: t.locality.trim() }; return [territoryKey(v), v]; })).values()];
+    const prev = await managerRecord(email);
+    const record = { email, name: clean(body.name).slice(0, 120), active: body.active, territories, createdAt: prev?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), updatedBy: s.email };
+    await saveManager(record);
+    return { ok: true, manager: record };
+  },
 
   'GET company': async ({ query, ip }) => {
     const inn = clean(query.inn);
@@ -148,7 +180,8 @@ const routes = {
       id: `REG-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
       createdAt: new Date().toISOString(),
       status: 'pending',
-      company: { inn, kpp: clean(body.kpp), ogrn: clean(body.ogrn), name: clean(body.companyName), address: clean(body.address) },
+      company: { inn, kpp: clean(body.kpp), ogrn: clean(body.ogrn), name: clean(body.companyName), address: clean(body.address),
+        region: clean(body.region), locality: clean(body.locality), locationConfirmedAt: new Date().toISOString() },
       contact: { name: clean(body.contactName), position: clean(body.position), email: normalizeEmail(body.email), phone: clean(body.phone) },
       comment: clean(body.comment).slice(0, 1000),
       consent: { personalData: true, at: new Date().toISOString(), ip },
@@ -165,7 +198,7 @@ const routes = {
     if (!EMAIL_RE.test(email)) throw httpError(422, 'Проверьте email');
     if (tooMany(ip, 'auth', 10)) throw httpError(429, 'Слишком много запросов, попробуйте через минуту');
     // Код уходит только менеджеру или одобренному партнёру; ответ одинаковый, чтобы не раскрывать, кто зарегистрирован.
-    const allowed = isManager(email) || Boolean(await getUser(emailKey(email)));
+    const allowed = Boolean(await staffOf(email)) || Boolean(await getUser(emailKey(email)));
     if (allowed) {
       const res = await issueCode(email);
       if (res.wait) throw httpError(429, `Код уже отправлен. Повторно — через ${res.wait} с`);
@@ -222,12 +255,13 @@ const routes = {
   },
 
   'GET admin/registrations': async ({ event }) => {
-    await requireRole(event, 'manager');
-    return { ok: true, registrations: await listRegistrations() };
+    const s = await requireRole(event, 'manager');
+    const registrations = (await listRegistrations()).filter(r => canSeeCompany(s, r.company));
+    return { ok: true, registrations: s.role === 'admin' ? registrations : registrations.map(({ id, createdAt, status, company, contact, comment }) => ({ id, createdAt, status, company, contact, comment })) };
   },
 
   'POST admin/registrations/:inn': async ({ event, body, param }) => {
-    const s = await requireRole(event, 'manager');
+    const s = await requireRole(event, 'admin');
     const reg = await getRegistration(param);
     if (!reg) throw httpError(404, 'Заявка не найдена');
     const action = clean(body.action);
@@ -236,6 +270,9 @@ const routes = {
     if (action === 'approve' || action === 'update') {
       const k = coefficientOf(body.coefficient);
       if (!k) throw httpError(422, `Коэффициент — число от ${COEFFICIENT_MIN} до ${COEFFICIENT_MAX}, например 1,15`);
+      const errors = locationErrors(body);
+      if (Object.keys(errors).length) throw httpError(422, 'Проверьте территорию компании', { errors });
+      Object.assign(reg.company, { region: clean(body.region), locality: clean(body.locality), locationVerifiedAt: now, locationVerifiedBy: s.email });
       const wasApproved = reg.status === 'approved';
       Object.assign(reg, { status: 'approved', coefficient: k, decidedAt: wasApproved ? reg.decidedAt : now, decidedBy: wasApproved ? reg.decidedBy : s.email, updatedAt: now });
       await saveRegistration(reg);
@@ -263,7 +300,8 @@ const routes = {
     })).filter(it => it.sku && it.qty >= 1 && it.qty <= 9999) : [];
     if (!items.length) errors.items = 'В заявке нет позиций';
     // Партнёр: организация и ИНН — из его одобренной заявки, не из формы.
-    const company = partner ? { name: partner.registration.company.name, inn: partner.registration.company.inn }
+    const company = partner ? { name: partner.registration.company.name, inn: partner.registration.company.inn,
+      region: partner.registration.company.region || '', locality: partner.registration.company.locality || '', locationVerified: Boolean(partner.registration.company.locationVerifiedAt) }
       : { name: clean(body.company).slice(0, 300), inn: clean(body.inn) };
     if (!partner && company.name.length < 2) errors.company = 'Укажите организацию';
     if (!partner && !isValidInn(company.inn)) errors.inn = 'Проверьте ИНН: 10 цифр для организации или 12 для ИП';
@@ -292,29 +330,29 @@ const routes = {
   },
 
   'GET admin/orders': async ({ event }) => {
-    await requireRole(event, 'manager');
-    return { ok: true, orders: (await listOrders()).map(({ key, consent, ...o }) => o) };
+    const s = await requireRole(event, 'manager');
+    const registrations = s.role === 'admin' ? [] : await listRegistrations();
+    return { ok: true, orders: (await listOrders()).filter(o => canSeeOrder(s, o, registrations)).map(o => orderView(o, s)) };
   },
 
   'POST admin/orders/:id': async ({ event, body, param }) => {
     const s = await requireRole(event, 'manager');
     if (!['new', 'work', 'done'].includes(body.status)) throw httpError(422, 'Неизвестный статус');
     const order = await findOrder(param);
-    if (!order) throw httpError(404, 'Заявка не найдена');
+    if (!order || !canSeeOrder(s, order, s.role === 'admin' ? [] : await listRegistrations())) throw httpError(404, 'Заявка не найдена');
     Object.assign(order, { status: body.status, statusBy: s.email, statusAt: new Date().toISOString() });
     await saveOrder(order);
-    const { key, consent, ...rest } = order;
-    return { ok: true, order: rest };
+    return { ok: true, order: orderView(order, s) };
   },
 
   'GET admin/costs': async ({ event }) => {
-    await requireRole(event, 'manager');
+    await requireRole(event, 'admin');
     const { count, updatedAt, source, updatedBy } = await getCosts();
     return { ok: true, count, updatedAt, source, updatedBy };
   },
 
   'PUT admin/costs': async ({ event, body }) => {
-    const s = await requireRole(event, 'manager');
+    const s = await requireRole(event, 'admin');
     const input = body.costs && typeof body.costs === 'object' ? body.costs : null;
     if (!input) throw httpError(422, 'Нет данных о закупочной стоимости');
     const costs = {};

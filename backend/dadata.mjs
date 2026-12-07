@@ -21,6 +21,8 @@ export function mapParty(suggestion) {
     name: d.name?.short_with_opf || suggestion?.value || '',
     fullName: d.name?.full_with_opf || '',
     address: d.address?.unrestricted_value || d.address?.value || '',
+    region: d.address?.data?.region_with_type || '',
+    locality: d.address?.data?.settlement_with_type || d.address?.data?.city_with_type || '',
     status: d.state?.status || '',
     statusText: STATUS[d.state?.status] || '',
     active: !d.state?.status || d.state.status === 'ACTIVE'
@@ -47,6 +49,7 @@ export const MOCK_PARTIES = {
     inn: '3817050540', kpp: '381701001', ogrn: '1203800007850', type: 'Организация',
     name: 'ООО «ГРАНИТ»', fullName: 'ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «ГРАНИТ»',
     address: '665717, Иркутская обл., г. Братск, Центральный жилрайон, ул. Южная, д. 14Б',
+    region: 'Иркутская обл', locality: 'г Братск',
     status: 'ACTIVE', statusText: 'действующая', active: true
   }
 };

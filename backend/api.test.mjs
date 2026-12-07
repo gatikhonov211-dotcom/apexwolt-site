@@ -10,6 +10,7 @@ process.env.DADATA_MOCK = '1';
 process.env.MAIL_MOCK = '1';
 process.env.AUTH_SECRET = 'test-secret-'.padEnd(48, 'x');
 process.env.MANAGER_EMAILS = 'manager1@example.com, manager2@example.com';
+process.env.ADMIN_EMAILS = 'manager1@example.com, manager2@example.com';
 delete process.env.S3_BUCKET;
 const { isValidInn } = await import('./inn.mjs');
 const { mapParty, findPartyByInn } = await import('./dadata.mjs');
@@ -18,6 +19,8 @@ const { handler } = await import('./api.mjs');
 const call = (method, p, { query, body, origin = 'http://localhost:4180', token } = {}) =>
   handler({ httpMethod: method, path: p, queryStringParameters: query, body: body && JSON.stringify(body), headers: { origin, ...(token ? { authorization: `Bearer ${token}` } : {}) } })
     .then(r => ({ ...r, json: r.body ? JSON.parse(r.body) : null }));
+
+const location = { region: 'Иркутская область', locality: 'г Братск', locationConfirmed: true };
 
 test('ИНН: контрольные цифры', () => {
   assert.equal(isValidInn('3817050540'), true);   // ООО «Гранит»
@@ -30,10 +33,14 @@ test('ИНН: контрольные цифры', () => {
 test('DaData: ответ превращается в карточку компании', async () => {
   const sample = { value: 'ООО "ТЕСТ"', data: { inn: '7707083893', kpp: '773601001', ogrn: '1027700132195', type: 'LEGAL',
     name: { short_with_opf: 'ООО "ТЕСТ"', full_with_opf: 'ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ "ТЕСТ"' },
-    address: { value: 'г Москва', unrestricted_value: '117312, г Москва' }, state: { status: 'LIQUIDATED' } } };
+    address: { value: 'г Москва', unrestricted_value: '117312, г Москва', data: { region_with_type: 'г Москва', city_with_type: 'г Москва' } }, state: { status: 'LIQUIDATED' } } };
   const c = mapParty(sample);
   assert.equal(c.name, 'ООО "ТЕСТ"');
   assert.equal(c.address, '117312, г Москва');
+  assert.equal(c.region, 'г Москва');
+  assert.equal(c.locality, 'г Москва');
+  assert.equal(mapParty({ data: { address: { data: { city_with_type: 'г Братск', settlement_with_type: 'п Тестовый' } } } }).locality, 'п Тестовый');
+  assert.equal(mapParty({}).locality, '');
   assert.equal(c.active, false);
   assert.equal(c.statusText, 'ликвидирована');
   const fakeFetch = async (url, opts) => {
@@ -60,7 +67,7 @@ test('POST /api/register: проверка полей, сохранение, п�
   const bad = await call('POST', '/api/register', { body: { inn: '1', email: 'x' } });
   assert.equal(bad.statusCode, 422);
   assert.ok(bad.json.errors.inn && bad.json.errors.email && bad.json.errors.consent);
-  const body = { inn: '3817050540', companyName: 'ООО «ГРАНИТ»', contactName: 'Иван Петров', email: 'Buyer@Example.ru', phone: '+7 900 000-00-00', consent: true };
+  const body = { inn: '3817050540', companyName: 'ООО «ГРАНИТ»', contactName: 'Иван Петров', email: 'Buyer@Example.ru', phone: '+7 900 000-00-00', ...location, consent: true };
   const ok = await call('POST', '/api/register', { body });
   assert.equal(ok.statusCode, 201);
   assert.match(ok.json.id, /^REG-[0-9A-F]{6}$/);
@@ -69,6 +76,10 @@ test('POST /api/register: проверка полей, сохранение, п�
   assert.equal(saved.status, 'pending');
   assert.equal(saved.contact.email, 'buyer@example.ru');
   assert.equal(saved.coefficient, null);
+  assert.equal(saved.company.locality, location.locality);
+  assert.equal(saved.company.region, location.region);
+  assert.ok(saved.company.locationConfirmedAt);
+  assert.equal(saved.company.locationVerifiedAt, undefined);
   assert.equal((await call('POST', '/api/register', { body })).statusCode, 409);
 });
 
@@ -77,7 +88,7 @@ test('Заявка: письмо менеджерам и подтвержден�
   const before = fs.existsSync(outbox) ? fs.readdirSync(outbox).length : 0;
   const r = await call('POST', '/api/register', { body: {
     inn: '7707083893', companyName: 'ПАО Сбербанк <test>', contactName: 'Тест Тестов', email: 'client@example.com',
-    phone: '+7 900 000-00-00', consent: true } });
+    phone: '+7 900 000-00-00', ...location, consent: true } });
   assert.equal(r.statusCode, 201);
   const mails = fs.readdirSync(outbox).slice(before).map(f => fs.readFileSync(path.join(outbox, f), 'utf8'));
   assert.equal(mails.length, 2);
@@ -109,7 +120,7 @@ test('Вход: код только менеджеру и одобренному
   assert.equal((await call('POST', '/api/auth/verify', { body: { email: 'manager1@example.com', code: '000000' } })).statusCode, 401);
   const ok = await login('manager1@example.com');
   assert.equal(ok.statusCode, 200);
-  assert.equal(ok.json.user.role, 'manager');
+  assert.equal(ok.json.user.role, 'admin');
   assert.equal((await call('GET', '/api/me', { token: ok.json.token })).json.user.email, 'manager1@example.com');
   const forged = ok.json.token.replace(/.$/, c => (c === 'A' ? 'B' : 'A'));
   assert.equal((await call('GET', '/api/me', { token: forged })).statusCode, 401);
@@ -127,11 +138,13 @@ test('Менеджер одобряет заявку, партнёр входи�
   // до одобрения партнёру код не уходит и войти нельзя
   assert.equal((await login('buyer@example.ru')).statusCode, 403);
 
-  assert.equal((await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'approve', coefficient: '9' } })).statusCode, 422);
-  const approved = await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'approve', coefficient: '1,15' } });
+  assert.equal((await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'approve', ...location, coefficient: '9' } })).statusCode, 422);
+  const approved = await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'approve', ...location, coefficient: '1,15' } });
   assert.equal(approved.statusCode, 200);
   assert.equal(approved.json.registration.status, 'approved');
   assert.equal(approved.json.registration.coefficient, 1.15);
+  assert.ok(approved.json.registration.company.locationVerifiedAt);
+  assert.equal(approved.json.registration.company.locationVerifiedBy, 'manager2@example.com');
 
   assert.equal((await call('PUT', '/api/admin/costs', { token: manager, body: { costs: { '7/14/04': '3118,75', '9/01/02': 1496, bad: 'x' }, source: 'Матрица.xlsx' } })).json.count, 2);
 
@@ -171,7 +184,7 @@ test('Менеджер одобряет заявку, партнёр входи�
 
   // менеджер тоже может задать пароль
   await call('POST', '/api/auth/password', { token: manager, body: { password: 'Manager-pass-1' } });
-  assert.equal((await pw('manager2@example.com', 'Manager-pass-1')).json.user.role, 'manager');
+  assert.equal((await pw('manager2@example.com', 'Manager-pass-1')).json.user.role, 'admin');
 
   // отклонение закрывает доступ уже выданному токену и удаляет пароль
   await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'reject' } });
@@ -182,7 +195,7 @@ test('Менеджер одобряет заявку, партнёр входи�
 test('Заявка на товары: гость, партнёр (цены считает сервер), список и статус у менеджера', async () => {
   const outbox = path.join(process.env.REG_DATA_DIR, 'outbox');
   const manager = (await login('manager1@example.com')).json.token;
-  const form = { name: 'Иван Петров', phone: '+7 900 000-00-00', email: 'buyer@example.ru', consent: true };
+  const form = { name: 'Иван Петров', phone: '+7 900 000-00-00', email: 'buyer@example.ru', ...location, consent: true };
   const items = [{ sku: '7/14/04', title: 'ДА-16,8-45', qty: 2, retail: 5190, retailKind: 'РРЦ' }, { sku: 'X-1', title: 'Без закупки', qty: 1, retail: 1000, retailKind: 'МРЦ' }];
 
   assert.equal((await call('POST', '/api/orders', { body: { ...form, items, company: 'ООО Гость', inn: '123' } })).statusCode, 422, 'неверный ИНН');
@@ -195,7 +208,7 @@ test('Заявка на товары: гость, партнёр (цены сч�
   assert.equal(fs.readdirSync(outbox).length, before + 2, 'письмо менеджерам и подтверждение клиенту');
 
   // партнёр: снова одобрен, цена из закупки × коэффициент, организация — из кабинета, а не из формы
-  await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'approve', coefficient: '1,2' } });
+  await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'approve', ...location, coefficient: '1,2' } });
   const partner = (await login('buyer@example.ru')).json.token;
   const p = await call('POST', '/api/orders', { token: partner, body: { ...form, items: [{ ...items[0], retail: 1 }, items[1]], company: 'Подмена', inn: '7707083893' } });
   assert.equal(p.statusCode, 201);
@@ -207,8 +220,102 @@ test('Заявка на товары: гость, партнёр (цены сч�
   assert.equal(list.statusCode, 200);
   const mine = list.json.orders.find(o => o.id === p.json.id);
   assert.equal(mine.company.inn, '3817050540');
+  assert.equal(mine.company.locality, location.locality);
+  assert.equal(mine.company.locationVerified, true);
   assert.equal(mine.consent, undefined);
   const st = await call('POST', `/api/admin/orders/${p.json.id}`, { token: manager, body: { status: 'work' } });
   assert.equal(st.json.order.status, 'work');
   assert.equal((await call('POST', `/api/admin/orders/${p.json.id}`, { token: manager, body: { status: 'x' } })).statusCode, 422);
+});
+
+test('Фактическая территория: обязательна, проверяется менеджером; старые записи сохраняют доступ', async () => {
+  const b = { inn: '500100732259', companyName: 'ИП Тест', contactName: 'Тест Покупатель', email: 'locality@example.test', phone: '+7 900 000-00-00', consent: true, ...location };
+  for (const patch of [{ region: '' }, { locality: '' }, { locationConfirmed: false }, { region: 'x'.repeat(121) }, { locality: 'x'.repeat(161) }]) {
+    assert.equal((await call('POST', '/api/register', { body: { ...b, ...patch } })).statusCode, 422);
+  }
+  assert.equal((await call('POST', '/api/register', { body: b })).statusCode, 201);
+  const manager = (await login('manager1@example.com')).json.token;
+  const url = '/api/admin/registrations/500100732259';
+  assert.equal((await call('POST', url, { body: { action: 'approve', coefficient: 1.2, ...location } })).statusCode, 401);
+  assert.equal((await call('POST', url, { token: manager, body: { action: 'approve', coefficient: 1.2 } })).statusCode, 422);
+  assert.equal((await call('POST', url, { token: manager, body: { action: 'approve', coefficient: 1.2, ...location, locationConfirmed: false } })).statusCode, 422);
+  const changed = { region: 'Красноярский край', locality: 'г Красноярск', locationConfirmed: true };
+  assert.equal((await call('POST', url, { token: manager, body: { action: 'approve', coefficient: 1.2, ...changed } })).statusCode, 200);
+  const partner = (await login('locality@example.test')).json.token;
+  const me = await call('GET', '/api/me', { token: partner });
+  assert.equal(me.json.user.company.locality, changed.locality);
+  assert.equal(me.json.user.company.locationVerified, true);
+  assert.equal((await call('POST', url, { token: partner, body: { action: 'update', coefficient: 1.2, ...location } })).statusCode, 403);
+  assert.equal((await call('POST', url, { token: manager, body: { action: 'update', coefficient: 1.2, ...location } })).json.registration.company.locality, location.locality);
+  const { getRegistration, saveRegistration } = await import('./store.mjs');
+  const reg = await getRegistration(b.inn);
+  for (const key of ['region', 'locality', 'locationVerifiedAt', 'locationVerifiedBy']) delete reg.company[key];
+  await saveRegistration(reg);
+  const legacy = await call('GET', '/api/me', { token: partner });
+  assert.equal(legacy.statusCode, 200);
+  assert.equal(legacy.json.user.company.locality, '');
+  assert.equal(legacy.json.user.company.locationVerified, false);
+});
+
+test('Территориальные права: изоляция списков, прямые запросы, запрет изменения цен и ролей, отзыв доступа', async () => {
+  const { saveRegistration, saveOrder, getRegistration } = await import('./store.mjs');
+  const admin = (await login('manager1@example.com')).json.token;
+  const brat = { region: 'Иркутская область', locality: 'г Братск' };
+  const irk = { region: 'Иркутская область', locality: 'г Иркутск' };
+  const otherRegion = { region: 'Тестовая область', locality: 'г Братск' };
+  const reg = await getRegistration('3817050540');
+  await saveRegistration({ ...reg, company: { ...reg.company, ...brat, locationVerifiedAt: new Date().toISOString() } });
+  const sample = (await call('GET', '/api/admin/orders', { token: admin })).json.orders[0];
+  const fixture = async (inn, loc, verified, id) => {
+    await saveRegistration({ ...reg, id: 'REG-'+inn, company: { ...reg.company, inn, ...loc, locationVerifiedAt: verified ? new Date().toISOString() : null } });
+    await saveOrder({ ...sample, id, company: { name: 'Компания тест', inn }, coefficient: 1.8, createdAt: new Date().toISOString(), status: 'new' });
+  };
+  await fixture('1111111111', brat, true, 'AW-261207-A001');
+  await fixture('2222222222', irk, true, 'AW-261207-A002');
+  await fixture('3333333333', otherRegion, true, 'AW-261207-A003');
+  await fixture('4444444444', brat, false, 'AW-261207-A004');
+  await saveOrder({ ...sample, id: 'AW-261207-A005', company: { name: 'Неизвестная', inn: '5555555555', ...brat, locationVerified: true }, createdAt: new Date().toISOString() });
+  const grant = (email, territories, active=true) => call('POST', '/api/admin/managers', { token: admin, body: { email, name: 'Тест менеджер', territories, active } });
+  assert.equal((await grant('territory@example.test', [brat])).statusCode, 200);
+  assert.equal((await grant('empty@example.test', [])).statusCode, 200);
+  const mgr = (await login('territory@example.test')).json;
+  assert.equal(mgr.user.role, 'manager');
+  const token = mgr.token;
+  const orders = (await call('GET', '/api/admin/orders', { token })).json.orders;
+  assert.ok(orders.some(o=>o.id==='AW-261207-A001'));
+  for (const id of ['AW-261207-A002','AW-261207-A003','AW-261207-A004','AW-261207-A005']) assert.ok(!orders.some(o=>o.id===id));
+  assert.ok(orders.every(o=>o.coefficient === undefined));
+  const regs = (await call('GET', '/api/admin/registrations', { token })).json.registrations;
+  assert.ok(regs.length);
+  assert.ok(regs.every(r=>r.company.locality===brat.locality && r.company.region===brat.region && r.coefficient===undefined && r.consent===undefined));
+  assert.equal((await call('POST', '/api/admin/orders/AW-261207-A001', { token, body:{status:'work'} })).statusCode, 200);
+  assert.equal((await call('POST', '/api/admin/orders/AW-261207-A002', { token, body:{status:'work'} })).statusCode, 404);
+  assert.equal((await call('GET', '/api/admin/costs', { token })).statusCode, 403);
+  assert.equal((await call('PUT', '/api/admin/costs', { token, body:{costs:{x:1}} })).statusCode, 403);
+  assert.equal((await call('GET', '/api/admin/managers', { token })).statusCode, 403);
+  assert.equal((await call('POST', '/api/admin/managers', { token, body:{email:'territory@example.test',active:true,territories:[irk]} })).statusCode, 403);
+  assert.equal((await call('POST', '/api/admin/registrations/3817050540', { token, body:{action:'update',coefficient:1,...location} })).statusCode, 403);
+  // Подмена роли в подписанном тестовом токене не повышает фактических прав.
+  const fakeAdmin = signToken({sub:'territory@example.test',role:'admin'});
+  assert.equal((await call('GET', '/api/admin/managers', {token:fakeAdmin})).statusCode, 403);
+  const empty = (await login('empty@example.test')).json.token;
+  assert.equal((await call('GET', '/api/admin/orders', {token:empty})).json.orders.length, 0);
+  assert.equal((await call('GET', '/api/admin/registrations', {token:empty})).json.registrations.length, 0);
+  // Изменение назначений немедленно влияет на уже выданный токен.
+  await grant('territory@example.test', [irk]);
+  const changed = (await call('GET', '/api/admin/orders', {token})).json.orders;
+  assert.ok(changed.some(o=>o.id==='AW-261207-A002'));
+  assert.ok(!changed.some(o=>o.id==='AW-261207-A001'));
+  await grant('territory@example.test', [brat, irk]);
+  const both = (await call('GET', '/api/admin/orders', {token})).json.orders;
+  assert.ok(both.some(o=>o.id==='AW-261207-A001') && both.some(o=>o.id==='AW-261207-A002'));
+  await grant('territory@example.test', [brat], false);
+  assert.equal((await call('GET', '/api/admin/orders', {token})).statusCode, 401);
+  assert.equal((await login('territory@example.test')).statusCode, 403);
+  // Управляющий аккаунт нельзя понизить или отключить через форму менеджеров.
+  assert.equal((await grant('manager1@example.com', [], false)).statusCode, 422);
+  assert.ok((await call('GET', '/api/admin/orders', {token:admin})).json.orders.some(o=>o.id==='AW-261207-A004'));
+  const staff = await call('GET','/api/admin/managers',{token:admin});
+  assert.equal(staff.statusCode,200);
+  assert.ok(staff.json.territories.some(t=>t.locality===brat.locality));
 });

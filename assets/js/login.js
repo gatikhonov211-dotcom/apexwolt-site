@@ -28,8 +28,8 @@
     remember(json.user.email);
     say(msgEl, 'Готово, открываем кабинет…', 'ok');
     const safeBack = back && /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(back) ? back : null;
-    const home = json.user.role === 'manager' ? 'admin.html' : 'account.html';
-    location.replace(!json.user.hasPassword ? `${home}#password` : json.user.role === 'manager' ? home : safeBack || home);
+    const home = ['manager', 'admin'].includes(json.user.role) ? 'admin.html' : 'account.html';
+    location.replace(!json.user.hasPassword ? `${home}#password` : ['manager', 'admin'].includes(json.user.role) ? home : safeBack || home);
   }
 
   // Переключение способов входа; введённый email переносится между формами.

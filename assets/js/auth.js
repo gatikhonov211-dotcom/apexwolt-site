@@ -64,7 +64,8 @@
     updateUser(newUser) { user = newUser; write(localStorage, USER, user); },
     get user() { return user; },
     get isPartner() { return Boolean(token && user?.role === 'partner'); },
-    get isManager() { return Boolean(token && user?.role === 'manager'); },
+    get isManager() { return Boolean(token && ['manager', 'admin'].includes(user?.role)); },
+    get isAdmin() { return Boolean(token && user?.role === 'admin'); },
     // Цена партнёра по артикулу: число; false — для артикула цены нет; null — цены ещё загружаются; undefined — не партнёр.
     partnerPrice(sku) { return !this.isPartner ? undefined : !prices ? (pricesFailed ? false : null) : prices[sku] ?? false; },
     homeUrl() { return this.isManager ? 'admin.html' : this.isPartner ? 'account.html' : 'login.html'; }
