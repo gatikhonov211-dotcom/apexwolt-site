@@ -1,0 +1,5683 @@
+{
+  "source": "APEXWOLT_general_codes — GTIN.xlsx, лист «Товары»",
+  "categories": {
+    "sverla-spiralnye": {
+      "title": "Свёрла спиральные",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "sverla-universalnye": {
+      "title": "Свёрла универсальные",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "derzhateli-i-adaptery-bit": {
+      "title": "Держатели бит и адаптеры",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "krugi-shlifovalnye": {
+      "title": "Круги шлифовальные",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "krugi-lepestkovye": {
+      "title": "Круги лепестковые",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "diski-pilnye-universalnye": {
+      "title": "Диски пильные по различным материалам",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "otvertki": {
+      "title": "Отвёртки",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "klyuchi-razvodnye": {
+      "title": "Ключи разводные",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "klyuchi-kombinirovannye": {
+      "title": "Ключи комбинированные и наборы",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "ploskogubcy-i-kleschi": {
+      "title": "Пассатижи, бокорезы и клещи",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "nozhi-i-lezviya": {
+      "title": "Ножи и лезвия",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "ruchnye-pily": {
+      "title": "Пилы и ножовки ручные",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "klyuchi-shestigrannye-i-torx": {
+      "title": "Ключи шестигранные и Torx",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "napilniki-i-rashpili": {
+      "title": "Напильники и рашпили",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "strubciny-i-zazhimy": {
+      "title": "Струбцины и зажимы",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "zubila-i-stameski": {
+      "title": "Зубила и стамески",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "zaklepochniki": {
+      "title": "Заклёпочники",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "nozhnicy-po-metallu": {
+      "title": "Ножницы по металлу",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "schetki-ruchnye": {
+      "title": "Щётки ручные",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "ugolniki": {
+      "title": "Угольники",
+      "section": "izmeritelnyy-instrument",
+      "image": ""
+    },
+    "shtangencirkuli": {
+      "title": "Штангенциркули",
+      "section": "izmeritelnyy-instrument",
+      "image": ""
+    },
+    "steplery-stroitelnye": {
+      "title": "Степлеры строительные",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "pistolety-dlya-germetika": {
+      "title": "Пистолеты для герметика",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "koronki-i-derzhateli": {
+      "title": "Коронки и держатели",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "gubki-shlifovalnye": {
+      "title": "Губки шлифовальные",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "opornye-tarelki": {
+      "title": "Тарелки опорные",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "nabory-torcevyh-golovok": {
+      "title": "Наборы торцевых головок",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "pilki-dlya-lobzikov": {
+      "title": "Пилки для электролобзиков",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    },
+    "lomy-gvozdodery": {
+      "title": "Ломы-гвоздодёры",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "kernery": {
+      "title": "Кернеры",
+      "section": "ruchnoy-instrument",
+      "image": ""
+    },
+    "krugi-otreznye": {
+      "title": "Круги отрезные",
+      "section": "osnastka-i-rashodniki",
+      "image": ""
+    }
+  },
+  "products": [
+    {
+      "id": "apexwolt-113-02007",
+      "sku": "113-02007",
+      "name": "Сверло спиральное по металлу 3 × 61 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное по металлу. Размеры: 3 × 61 мм. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Размеры: 3 × 61 мм",
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689380993"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02010",
+      "sku": "113-02010",
+      "name": "Сверло спиральное по металлу 3.5 × 70 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное по металлу. Размеры: 3.5 × 70 мм. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Размеры: 3.5 × 70 мм",
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381006"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02011",
+      "sku": "113-02011",
+      "name": "Сверло спиральное по металлу 4 × 75 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное по металлу. Размеры: 4 × 75 мм. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Размеры: 4 × 75 мм",
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381013"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02015",
+      "sku": "113-02015",
+      "name": "Сверло спиральное 5 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 5 мм.",
+      "specs": [
+        "Размеры: 5 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381020"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02017",
+      "sku": "113-02017",
+      "name": "Сверло спиральное 5.5 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 5.5 мм.",
+      "specs": [
+        "Размеры: 5.5 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381037"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02018",
+      "sku": "113-02018",
+      "name": "Сверло спиральное 6 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 6 мм.",
+      "specs": [
+        "Размеры: 6 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381044"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02021",
+      "sku": "113-02021",
+      "name": "Сверло спиральное 7 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 7 мм.",
+      "specs": [
+        "Размеры: 7 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381051"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02023",
+      "sku": "113-02023",
+      "name": "Сверло спиральное 8 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 8 мм.",
+      "specs": [
+        "Размеры: 8 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381068"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02027",
+      "sku": "113-02027",
+      "name": "Сверло спиральное 10 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 10 мм.",
+      "specs": [
+        "Размеры: 10 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381075"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02029",
+      "sku": "113-02029",
+      "name": "Сверло спиральное 11 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 11 мм.",
+      "specs": [
+        "Размеры: 11 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381082"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02033",
+      "sku": "113-02033",
+      "name": "Сверло спиральное 13 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 13 мм.",
+      "specs": [
+        "Размеры: 13 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381099"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02034",
+      "sku": "113-02034",
+      "name": "Сверло спиральное 14 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 14 мм.",
+      "specs": [
+        "Размеры: 14 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381105"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02035",
+      "sku": "113-02035",
+      "name": "Сверло спиральное 15 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-spiralnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное. Размеры: 15 мм.",
+      "specs": [
+        "Размеры: 15 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381112"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02043",
+      "sku": "113-02043",
+      "name": "Сверло спиральное M35 3 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 3 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 3 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381129"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02045",
+      "sku": "113-02045",
+      "name": "Сверло спиральное M35 3.5 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 3.5 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 3.5 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381136"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02046",
+      "sku": "113-02046",
+      "name": "Сверло спиральное M35 4 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 4 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 4 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381143"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02048",
+      "sku": "113-02048",
+      "name": "Сверло спиральное M35 4.5 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 4.5 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 4.5 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381150"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02049",
+      "sku": "113-02049",
+      "name": "Сверло спиральное M35 5 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 5 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 5 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381167"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02050",
+      "sku": "113-02050",
+      "name": "Сверло спиральное M35 5.5 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 5.5 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 5.5 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381174"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02051",
+      "sku": "113-02051",
+      "name": "Сверло спиральное M35 6 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 6 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 6 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381181"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02053",
+      "sku": "113-02053",
+      "name": "Сверло спиральное M35 7 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 7 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 7 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381198"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02055",
+      "sku": "113-02055",
+      "name": "Сверло спиральное M35 8 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 8 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 8 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381204"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02058",
+      "sku": "113-02058",
+      "name": "Сверло спиральное M35 10 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 10 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 10 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381211"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02060",
+      "sku": "113-02060",
+      "name": "Сверло спиральное M35 11 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 11 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 11 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381228"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02062",
+      "sku": "113-02062",
+      "name": "Сверло спиральное M35 12 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 12 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 12 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381235"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02064",
+      "sku": "113-02064",
+      "name": "Сверло спиральное M35 13 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 13 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 13 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381242"
+      ]
+    },
+    {
+      "id": "apexwolt-113-01999",
+      "sku": "113-01999",
+      "name": "Сверло спиральное M35 14 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 14 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 14 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381259"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02000",
+      "sku": "113-02000",
+      "name": "Сверло спиральное M35 15 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 15 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 15 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381266"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02001",
+      "sku": "113-02001",
+      "name": "Сверло спиральное M35 16 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 16 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 16 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381273"
+      ]
+    },
+    {
+      "id": "apexwolt-113-02002",
+      "sku": "113-02002",
+      "name": "Сверло спиральное M35 20 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло спиральное M35. Размеры: 20 мм. Материал: M35.",
+      "specs": [
+        "Размеры: 20 мм",
+        "Материал: M35",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381280"
+      ]
+    },
+    {
+      "id": "apexwolt-131-01846",
+      "sku": "131-01846",
+      "name": "Сверло по каменной кладке 6 × 100 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-betonu-i-kamnyu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по каменной кладке. Размеры: 6 × 100 мм.",
+      "specs": [
+        "Размеры: 6 × 100 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381297"
+      ]
+    },
+    {
+      "id": "apexwolt-131-01111",
+      "sku": "131-01111",
+      "name": "Сверло по каменной кладке 6 × 150 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-betonu-i-kamnyu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по каменной кладке. Размеры: 6 × 150 мм.",
+      "specs": [
+        "Размеры: 6 × 150 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381303"
+      ]
+    },
+    {
+      "id": "apexwolt-131-01109",
+      "sku": "131-01109",
+      "name": "Сверло по каменной кладке 8 × 150 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-betonu-i-kamnyu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по каменной кладке. Размеры: 8 × 150 мм.",
+      "specs": [
+        "Размеры: 8 × 150 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381310"
+      ]
+    },
+    {
+      "id": "apexwolt-131-01106",
+      "sku": "131-01106",
+      "name": "Сверло по каменной кладке 10 × 150 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-betonu-i-kamnyu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по каменной кладке. Размеры: 10 × 150 мм.",
+      "specs": [
+        "Размеры: 10 × 150 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381327"
+      ]
+    },
+    {
+      "id": "apexwolt-131-01105",
+      "sku": "131-01105",
+      "name": "Сверло по каменной кладке 10 × 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-betonu-i-kamnyu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по каменной кладке. Размеры: 10 × 200 мм.",
+      "specs": [
+        "Размеры: 10 × 200 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381334"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01798",
+      "sku": "134-01798",
+      "name": "Сверло SDS-plus 6 × 110 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus. Размеры: 6 × 110 мм.",
+      "specs": [
+        "Размеры: 6 × 110 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381341"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01801",
+      "sku": "134-01801",
+      "name": "Сверло SDS-plus 8 × 110 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus. Размеры: 8 × 110 мм.",
+      "specs": [
+        "Размеры: 8 × 110 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381358"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01799",
+      "sku": "134-01799",
+      "name": "Сверло SDS-plus 6 × 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus. Размеры: 6 × 160 мм.",
+      "specs": [
+        "Размеры: 6 × 160 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381365"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01805",
+      "sku": "134-01805",
+      "name": "Сверло SDS-plus 10 × 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus. Размеры: 10 × 160 мм.",
+      "specs": [
+        "Размеры: 10 × 160 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381372"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01803",
+      "sku": "134-01803",
+      "name": "Сверло SDS-plus 8 × 210 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus. Размеры: 8 × 210 мм.",
+      "specs": [
+        "Размеры: 8 × 210 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381389"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01809",
+      "sku": "134-01809",
+      "name": "Сверло SDS-plus 12 × 210 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus. Размеры: 12 × 210 мм.",
+      "specs": [
+        "Размеры: 12 × 210 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381396"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01814",
+      "sku": "134-01814",
+      "name": "Сверло SDS-plus 14 × 210 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus. Размеры: 14 × 210 мм.",
+      "specs": [
+        "Размеры: 14 × 210 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381402"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01835",
+      "sku": "134-01835",
+      "name": "Сверло SDS-plus X 6 × 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus X. Размеры: 6 × 160 мм.",
+      "specs": [
+        "Размеры: 6 × 160 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381419"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01838",
+      "sku": "134-01838",
+      "name": "Сверло SDS-plus X 8 × 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus X. Размеры: 8 × 160 мм.",
+      "specs": [
+        "Размеры: 8 × 160 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381426"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01841",
+      "sku": "134-01841",
+      "name": "Сверло SDS-plus X 10 × 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus X. Размеры: 10 × 160 мм.",
+      "specs": [
+        "Размеры: 10 × 160 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381433"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01844",
+      "sku": "134-01844",
+      "name": "Сверло SDS-plus X 12 × 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus X. Размеры: 12 × 160 мм.",
+      "specs": [
+        "Размеры: 12 × 160 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381440"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01836",
+      "sku": "134-01836",
+      "name": "Сверло SDS-plus X 6 × 210 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus X. Размеры: 6 × 210 мм.",
+      "specs": [
+        "Размеры: 6 × 210 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381457"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01839",
+      "sku": "134-01839",
+      "name": "Сверло SDS-plus X 8 × 260 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus X. Размеры: 8 × 260 мм.",
+      "specs": [
+        "Размеры: 8 × 260 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381464"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01842",
+      "sku": "134-01842",
+      "name": "Сверло SDS-plus X 10 × 260 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus X. Размеры: 10 × 260 мм.",
+      "specs": [
+        "Размеры: 10 × 260 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381471"
+      ]
+    },
+    {
+      "id": "apexwolt-134-01845",
+      "sku": "134-01845",
+      "name": "Сверло SDS-plus X 12 × 260 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "bury-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло SDS-plus X. Размеры: 12 × 260 мм.",
+      "specs": [
+        "Размеры: 12 × 260 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381488"
+      ]
+    },
+    {
+      "id": "apexwolt-120-00728",
+      "sku": "120-00728",
+      "name": "Сверло по дереву 3 × 61 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по дереву. Размеры: 3 × 61 мм.",
+      "specs": [
+        "Размеры: 3 × 61 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381495"
+      ]
+    },
+    {
+      "id": "apexwolt-120-00729",
+      "sku": "120-00729",
+      "name": "Сверло по дереву 4 × 75 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по дереву. Размеры: 4 × 75 мм.",
+      "specs": [
+        "Размеры: 4 × 75 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381501"
+      ]
+    },
+    {
+      "id": "apexwolt-120-00730",
+      "sku": "120-00730",
+      "name": "Сверло по дереву 5 × 86 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по дереву. Размеры: 5 × 86 мм.",
+      "specs": [
+        "Размеры: 5 × 86 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381518"
+      ]
+    },
+    {
+      "id": "apexwolt-120-00731",
+      "sku": "120-00731",
+      "name": "Сверло по дереву 6 × 93 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по дереву. Размеры: 6 × 93 мм.",
+      "specs": [
+        "Размеры: 6 × 93 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381525"
+      ]
+    },
+    {
+      "id": "apexwolt-120-00733",
+      "sku": "120-00733",
+      "name": "Сверло по дереву 8 × 117 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по дереву. Размеры: 8 × 117 мм.",
+      "specs": [
+        "Размеры: 8 × 117 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381532"
+      ]
+    },
+    {
+      "id": "apexwolt-120-00735",
+      "sku": "120-00735",
+      "name": "Сверло по дереву 10 × 133 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по дереву. Размеры: 10 × 133 мм.",
+      "specs": [
+        "Размеры: 10 × 133 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381549"
+      ]
+    },
+    {
+      "id": "apexwolt-120-00708",
+      "sku": "120-00708",
+      "name": "Сверло по дереву 12 × 151 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по дереву. Размеры: 12 × 151 мм.",
+      "specs": [
+        "Размеры: 12 × 151 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381556"
+      ]
+    },
+    {
+      "id": "apexwolt-120-00710",
+      "sku": "120-00710",
+      "name": "Сверло по дереву 13 × 151 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по дереву. Размеры: 13 × 151 мм.",
+      "specs": [
+        "Размеры: 13 × 151 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381563"
+      ]
+    },
+    {
+      "id": "apexwolt-137-00205",
+      "sku": "137-00205",
+      "name": "Пика SDS-plus 250 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "zubila-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Пика SDS-plus. Размеры: 250 мм.",
+      "specs": [
+        "Размеры: 250 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381570"
+      ]
+    },
+    {
+      "id": "apexwolt-137-00206",
+      "sku": "137-00206",
+      "name": "Зубило плоское SDS-plus 20 × 250 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "zubila-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Зубило плоское SDS-plus. Размеры: 20 × 250 мм.",
+      "specs": [
+        "Размеры: 20 × 250 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381587"
+      ]
+    },
+    {
+      "id": "apexwolt-137-00207",
+      "sku": "137-00207",
+      "name": "Зубило лопаточное SDS-plus 40 × 250 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "zubila-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Зубило лопаточное SDS-plus. Размеры: 40 × 250 мм.",
+      "specs": [
+        "Размеры: 40 × 250 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381594"
+      ]
+    },
+    {
+      "id": "apexwolt-137-00208",
+      "sku": "137-00208",
+      "name": "Зубило лопаточное SDS-plus 75 × 250 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "zubila-sds-plus",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Зубило лопаточное SDS-plus. Размеры: 75 × 250 мм.",
+      "specs": [
+        "Размеры: 75 × 250 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381600"
+      ]
+    },
+    {
+      "id": "apexwolt-123-00507",
+      "sku": "123-00507",
+      "name": "Сверло шнековое 6 × 230 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-shnekovye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло шнековое. Размеры: 6 × 230 мм.",
+      "specs": [
+        "Размеры: 6 × 230 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381617"
+      ]
+    },
+    {
+      "id": "apexwolt-123-00508",
+      "sku": "123-00508",
+      "name": "Сверло шнековое 8 × 230 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-shnekovye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло шнековое. Размеры: 8 × 230 мм.",
+      "specs": [
+        "Размеры: 8 × 230 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381624"
+      ]
+    },
+    {
+      "id": "apexwolt-123-00509",
+      "sku": "123-00509",
+      "name": "Сверло шнековое 10 × 230 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-shnekovye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло шнековое. Размеры: 10 × 230 мм.",
+      "specs": [
+        "Размеры: 10 × 230 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381631"
+      ]
+    },
+    {
+      "id": "apexwolt-123-00510",
+      "sku": "123-00510",
+      "name": "Сверло шнековое 12 × 230 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-shnekovye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло шнековое. Размеры: 12 × 230 мм.",
+      "specs": [
+        "Размеры: 12 × 230 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381648"
+      ]
+    },
+    {
+      "id": "apexwolt-123-00513",
+      "sku": "123-00513",
+      "name": "Сверло шнековое 18 × 230 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-shnekovye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло шнековое. Размеры: 18 × 230 мм.",
+      "specs": [
+        "Размеры: 18 × 230 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381655"
+      ]
+    },
+    {
+      "id": "apexwolt-123-00515",
+      "sku": "123-00515",
+      "name": "Сверло шнековое 22 × 230 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-shnekovye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло шнековое. Размеры: 22 × 230 мм.",
+      "specs": [
+        "Размеры: 22 × 230 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381662"
+      ]
+    },
+    {
+      "id": "apexwolt-133-00235",
+      "sku": "133-00235",
+      "name": "Сверло по стеклу 6 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-steklu-i-keramike",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по стеклу. Размеры: 6 мм.",
+      "specs": [
+        "Размеры: 6 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381679"
+      ]
+    },
+    {
+      "id": "apexwolt-133-00236",
+      "sku": "133-00236",
+      "name": "Сверло по стеклу 8 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-steklu-i-keramike",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по стеклу. Размеры: 8 мм.",
+      "specs": [
+        "Размеры: 8 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381686"
+      ]
+    },
+    {
+      "id": "apexwolt-133-00237",
+      "sku": "133-00237",
+      "name": "Сверло по стеклу 10 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-steklu-i-keramike",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по стеклу. Размеры: 10 мм.",
+      "specs": [
+        "Размеры: 10 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381693"
+      ]
+    },
+    {
+      "id": "apexwolt-133-00238",
+      "sku": "133-00238",
+      "name": "Сверло по стеклу 12 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-steklu-i-keramike",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по стеклу. Размеры: 12 мм.",
+      "specs": [
+        "Размеры: 12 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381709"
+      ]
+    },
+    {
+      "id": "apexwolt-138-00094",
+      "sku": "138-00094",
+      "name": "Сверло по стеклу с крестообразным наконечником 6 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-steklu-i-keramike",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по стеклу с крестообразным наконечником. Размеры: 6 мм.",
+      "specs": [
+        "Размеры: 6 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381716"
+      ]
+    },
+    {
+      "id": "apexwolt-138-00095",
+      "sku": "138-00095",
+      "name": "Сверло по стеклу с крестообразным наконечником 8 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-steklu-i-keramike",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по стеклу с крестообразным наконечником. Размеры: 8 мм.",
+      "specs": [
+        "Размеры: 8 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381723"
+      ]
+    },
+    {
+      "id": "apexwolt-138-00096",
+      "sku": "138-00096",
+      "name": "Сверло по стеклу с крестообразным наконечником 10 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-steklu-i-keramike",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по стеклу с крестообразным наконечником. Размеры: 10 мм.",
+      "specs": [
+        "Размеры: 10 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381730"
+      ]
+    },
+    {
+      "id": "apexwolt-138-00097",
+      "sku": "138-00097",
+      "name": "Сверло по стеклу с крестообразным наконечником 12 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-po-steklu-i-keramike",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло по стеклу с крестообразным наконечником. Размеры: 12 мм.",
+      "specs": [
+        "Размеры: 12 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381747"
+      ]
+    },
+    {
+      "id": "apexwolt-139-00225",
+      "sku": "139-00225",
+      "name": "Сверло универсальное 6 × 100 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-universalnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло универсальное. Размеры: 6 × 100 мм.",
+      "specs": [
+        "Размеры: 6 × 100 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381754"
+      ]
+    },
+    {
+      "id": "apexwolt-139-00226",
+      "sku": "139-00226",
+      "name": "Сверло универсальное 8 × 120 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-universalnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло универсальное. Размеры: 8 × 120 мм.",
+      "specs": [
+        "Размеры: 8 × 120 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381761"
+      ]
+    },
+    {
+      "id": "apexwolt-139-00227",
+      "sku": "139-00227",
+      "name": "Сверло универсальное 10 × 120 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-universalnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло универсальное. Размеры: 10 × 120 мм.",
+      "specs": [
+        "Размеры: 10 × 120 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381778"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00435",
+      "sku": "122-00435",
+      "name": "Сверло плоское (перовое) 10 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 10 мм.",
+      "specs": [
+        "Размеры: 10 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381785"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00434",
+      "sku": "122-00434",
+      "name": "Сверло плоское (перовое) 12 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 12 мм.",
+      "specs": [
+        "Размеры: 12 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381792"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00433",
+      "sku": "122-00433",
+      "name": "Сверло плоское (перовое) 14 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 14 мм.",
+      "specs": [
+        "Размеры: 14 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381808"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00432",
+      "sku": "122-00432",
+      "name": "Сверло плоское (перовое) 16 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 16 мм.",
+      "specs": [
+        "Размеры: 16 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381815"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00431",
+      "sku": "122-00431",
+      "name": "Сверло плоское (перовое) 18 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 18 мм.",
+      "specs": [
+        "Размеры: 18 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381822"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00430",
+      "sku": "122-00430",
+      "name": "Сверло плоское (перовое) 20 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 20 мм.",
+      "specs": [
+        "Размеры: 20 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381839"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00423",
+      "sku": "122-00423",
+      "name": "Сверло плоское (перовое) 22 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 22 мм.",
+      "specs": [
+        "Размеры: 22 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381846"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00429",
+      "sku": "122-00429",
+      "name": "Сверло плоское (перовое) 24 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 24 мм.",
+      "specs": [
+        "Размеры: 24 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381853"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00428",
+      "sku": "122-00428",
+      "name": "Сверло плоское (перовое) 25 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 25 мм.",
+      "specs": [
+        "Размеры: 25 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381860"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00427",
+      "sku": "122-00427",
+      "name": "Сверло плоское (перовое) 28 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 28 мм.",
+      "specs": [
+        "Размеры: 28 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381877"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00426",
+      "sku": "122-00426",
+      "name": "Сверло плоское (перовое) 30 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 30 мм.",
+      "specs": [
+        "Размеры: 30 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381884"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00425",
+      "sku": "122-00425",
+      "name": "Сверло плоское (перовое) 32 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 32 мм.",
+      "specs": [
+        "Размеры: 32 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381891"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00424",
+      "sku": "122-00424",
+      "name": "Сверло плоское (перовое) 38 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 38 мм.",
+      "specs": [
+        "Размеры: 38 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381907"
+      ]
+    },
+    {
+      "id": "apexwolt-122-00422",
+      "sku": "122-00422",
+      "name": "Сверло плоское (перовое) 40 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "sverla-perevye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Сверло плоское (перовое). Размеры: 40 мм.",
+      "specs": [
+        "Размеры: 40 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381914"
+      ]
+    },
+    {
+      "id": "apexwolt-241-00754",
+      "sku": "241-00754",
+      "name": "Набор бит PH1 APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PH1. Количество в комплекте: 2 шт. Профиль: PH1.",
+      "specs": [
+        "Количество в комплекте: 2 шт",
+        "Профиль: PH1",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381921"
+      ]
+    },
+    {
+      "id": "apexwolt-241-00755",
+      "sku": "241-00755",
+      "name": "Набор бит PH2 APEXWOLT · 2 шт · арт. 241-00755",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PH2. Количество в комплекте: 2 шт. Профиль: PH2.",
+      "specs": [
+        "Количество в комплекте: 2 шт",
+        "Профиль: PH2",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381938"
+      ]
+    },
+    {
+      "id": "apexwolt-241-00756",
+      "sku": "241-00756",
+      "name": "Набор бит PH2 APEXWOLT · 10 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PH2. Количество в комплекте: 10 шт. Профиль: PH2.",
+      "specs": [
+        "Количество в комплекте: 10 шт",
+        "Профиль: PH2",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381945"
+      ]
+    },
+    {
+      "id": "apexwolt-241-00757",
+      "sku": "241-00757",
+      "name": "Набор бит PH2 APEXWOLT · 2 шт · арт. 241-00757",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PH2. Количество в комплекте: 2 шт. Профиль: PH2.",
+      "specs": [
+        "Количество в комплекте: 2 шт",
+        "Профиль: PH2",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381952"
+      ]
+    },
+    {
+      "id": "apexwolt-242-00538",
+      "sku": "242-00538",
+      "name": "Набор бит PZ1 APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PZ1. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381969"
+      ]
+    },
+    {
+      "id": "apexwolt-242-00539",
+      "sku": "242-00539",
+      "name": "Набор бит PZ2 APEXWOLT · 2 шт · арт. 242-00539",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PZ2. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381976"
+      ]
+    },
+    {
+      "id": "apexwolt-242-00540",
+      "sku": "242-00540",
+      "name": "Набор бит PZ2 APEXWOLT · 2 шт · арт. 242-00540",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PZ2. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381983"
+      ]
+    },
+    {
+      "id": "apexwolt-190-02351",
+      "sku": "190-02351",
+      "name": "Набор торцевых насадок 6 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "nasadki-torcevye-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор торцевых насадок. Размеры: 6 мм. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Размеры: 6 мм",
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689381990"
+      ]
+    },
+    {
+      "id": "apexwolt-190-02352",
+      "sku": "190-02352",
+      "name": "Набор торцевых насадок 8 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "nasadki-torcevye-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор торцевых насадок. Размеры: 8 мм. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Размеры: 8 мм",
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382003"
+      ]
+    },
+    {
+      "id": "apexwolt-190-02353",
+      "sku": "190-02353",
+      "name": "Набор торцевых насадок 10 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "nasadki-torcevye-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор торцевых насадок. Размеры: 10 мм. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Размеры: 10 мм",
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382010"
+      ]
+    },
+    {
+      "id": "apexwolt-190-02354",
+      "sku": "190-02354",
+      "name": "Набор торцевых насадок 13 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "nasadki-torcevye-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор торцевых насадок. Размеры: 13 мм. Количество в комплекте: 2 шт.",
+      "specs": [
+        "Размеры: 13 мм",
+        "Количество в комплекте: 2 шт",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382027"
+      ]
+    },
+    {
+      "id": "apexwolt-245-00481",
+      "sku": "245-00481",
+      "name": "Набор бит PH2 50 мм APEXWOLT · 2 шт · арт. 245-00481",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PH2. Размеры: 50 мм. Количество в комплекте: 2 шт. Профиль: PH2.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Профиль: PH2",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382034"
+      ]
+    },
+    {
+      "id": "apexwolt-245-00482",
+      "sku": "245-00482",
+      "name": "Набор бит PZ2 50 мм APEXWOLT · 2 шт · арт. 245-00482",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PZ2. Размеры: 50 мм. Количество в комплекте: 2 шт. Профиль: PZ2.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Профиль: PZ2",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382041"
+      ]
+    },
+    {
+      "id": "apexwolt-241-00758",
+      "sku": "241-00758",
+      "name": "Набор бит PH1 50 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PH1. Размеры: 50 мм. Количество в комплекте: 2 шт. Профиль: PH1.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Профиль: PH1",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382058"
+      ]
+    },
+    {
+      "id": "apexwolt-241-00759",
+      "sku": "241-00759",
+      "name": "Набор бит PH2 50 мм APEXWOLT · 2 шт · арт. 241-00759",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PH2. Размеры: 50 мм. Количество в комплекте: 2 шт. Профиль: PH2.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Профиль: PH2",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382065"
+      ]
+    },
+    {
+      "id": "apexwolt-242-00541",
+      "sku": "242-00541",
+      "name": "Набор бит PZ1 50 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PZ1. Размеры: 50 мм. Количество в комплекте: 2 шт. Профиль: PZ1.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Профиль: PZ1",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382072"
+      ]
+    },
+    {
+      "id": "apexwolt-242-00542",
+      "sku": "242-00542",
+      "name": "Набор бит PZ2 50 мм APEXWOLT · 2 шт · арт. 242-00542",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит PZ2. Размеры: 50 мм. Количество в комплекте: 2 шт. Профиль: PZ2.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Профиль: PZ2",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382089"
+      ]
+    },
+    {
+      "id": "apexwolt-243-01069",
+      "sku": "243-01069",
+      "name": "Набор бит T20 50 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит T20. Размеры: 50 мм. Количество в комплекте: 2 шт. Маркировка: T20.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Маркировка: T20",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382096"
+      ]
+    },
+    {
+      "id": "apexwolt-243-01070",
+      "sku": "243-01070",
+      "name": "Набор бит T25 50 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит T25. Размеры: 50 мм. Количество в комплекте: 2 шт. Маркировка: T25.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Маркировка: T25",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382102"
+      ]
+    },
+    {
+      "id": "apexwolt-243-01071",
+      "sku": "243-01071",
+      "name": "Набор бит T30 50 мм APEXWOLT · 2 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит T30. Размеры: 50 мм. Количество в комплекте: 2 шт. Маркировка: T30.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 2 шт",
+        "Маркировка: T30",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382119"
+      ]
+    },
+    {
+      "id": "apexwolt-246-01500",
+      "sku": "246-01500",
+      "name": "Набор бит звездообразный 50 мм APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор бит звездообразный. Размеры: 50 мм. Количество в комплекте: 3 шт.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 3 шт",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382126"
+      ]
+    },
+    {
+      "id": "apexwolt-241-00760",
+      "sku": "241-00760",
+      "name": "Бита PH2 50 мм APEXWOLT · 1 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Бита PH2. Размеры: 50 мм. Количество в комплекте: 1 шт. Профиль: PH2.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 1 шт",
+        "Профиль: PH2",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382133"
+      ]
+    },
+    {
+      "id": "apexwolt-242-00543",
+      "sku": "242-00543",
+      "name": "Бита PZ2 50 мм APEXWOLT · 1 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Бита PZ2. Размеры: 50 мм. Количество в комплекте: 1 шт. Профиль: PZ2.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 1 шт",
+        "Профиль: PZ2",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382140"
+      ]
+    },
+    {
+      "id": "apexwolt-243-00428",
+      "sku": "243-00428",
+      "name": "Бита T30 50 мм APEXWOLT · 1 шт",
+      "brand": "APEXWOLT",
+      "category": "bity-dlya-shurupovertov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Бита T30. Размеры: 50 мм. Количество в комплекте: 1 шт. Маркировка: T30.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 1 шт",
+        "Маркировка: T30",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382157"
+      ]
+    },
+    {
+      "id": "apexwolt-247-00426",
+      "sku": "247-00426",
+      "name": "Держатель бит APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "derzhateli-i-adaptery-bit",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Держатель бит. Характеристики уточняются.",
+      "specs": [
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382164"
+      ]
+    },
+    {
+      "id": "apexwolt-190-02356",
+      "sku": "190-02356",
+      "name": "Набор адаптеров для торцевых головок 50 мм APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "derzhateli-i-adaptery-bit",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор адаптеров для торцевых головок. Размеры: 50 мм. Количество в комплекте: 3 шт. Размеры в дюймах: 1/4.",
+      "specs": [
+        "Размеры: 50 мм",
+        "Количество в комплекте: 3 шт",
+        "Размеры, дюймы: 1/4",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382171"
+      ]
+    },
+    {
+      "id": "apexwolt-247-00428",
+      "sku": "247-00428",
+      "name": "Держатель бит ударный быстросъемный 65 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "derzhateli-i-adaptery-bit",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Держатель бит ударный быстросъемный. Размеры: 65 мм. Размеры в дюймах: 1/4.",
+      "specs": [
+        "Размеры: 65 мм",
+        "Размеры, дюймы: 1/4",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382188"
+      ]
+    },
+    {
+      "id": "apexwolt-192-00130",
+      "sku": "192-00130",
+      "name": "Набор отрезных кругов 125 × 1 × 22 мм APEXWOLT · 6 шт",
+      "brand": "APEXWOLT",
+      "category": "krugi-otreznye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор отрезных кругов. Размеры: 125 × 1 × 22 мм. Количество в комплекте: 6 шт.",
+      "specs": [
+        "Размеры: 125 × 1 × 22 мм",
+        "Количество в комплекте: 6 шт",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382195"
+      ]
+    },
+    {
+      "id": "apexwolt-192-00340",
+      "sku": "192-00340",
+      "name": "Набор отрезных кругов 115 × 1 × 22 мм APEXWOLT · 6 шт",
+      "brand": "APEXWOLT",
+      "category": "krugi-otreznye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор отрезных кругов. Размеры: 115 × 1 × 22 мм. Количество в комплекте: 6 шт.",
+      "specs": [
+        "Размеры: 115 × 1 × 22 мм",
+        "Количество в комплекте: 6 шт",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382201"
+      ]
+    },
+    {
+      "id": "apexwolt-197-00025",
+      "sku": "197-00025",
+      "name": "Круг шлифовальный по металлу 125 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "krugi-shlifovalnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг шлифовальный по металлу. Размеры: 125 мм.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382218"
+      ]
+    },
+    {
+      "id": "apexwolt-192-00135",
+      "sku": "192-00135",
+      "name": "Круг отрезной по металлу 125 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "krugi-otreznye-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг отрезной по металлу. Размеры: 125 мм.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382225"
+      ]
+    },
+    {
+      "id": "apexwolt-192-00137",
+      "sku": "192-00137",
+      "name": "Круг отрезной по металлу 115 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "krugi-otreznye-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг отрезной по металлу. Размеры: 115 мм.",
+      "specs": [
+        "Размеры: 115 мм",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382232"
+      ]
+    },
+    {
+      "id": "apexwolt-163-00441",
+      "sku": "163-00441",
+      "name": "Круг из шлифовальной бумаги 125 мм APEXWOLT · 5 шт · арт. 163-00441",
+      "brand": "APEXWOLT",
+      "category": "shlifovalnaya-bumaga",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг из шлифовальной бумаги. Размеры: 125 мм. Количество в комплекте: 5 шт. Зернистость: #40.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Количество в комплекте: 5 шт",
+        "Зернистость: #40",
+        "Упаковка: Цветная обечайка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382249"
+      ]
+    },
+    {
+      "id": "apexwolt-163-00442",
+      "sku": "163-00442",
+      "name": "Круг из шлифовальной бумаги 125 мм APEXWOLT · 5 шт · арт. 163-00442",
+      "brand": "APEXWOLT",
+      "category": "shlifovalnaya-bumaga",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг из шлифовальной бумаги. Размеры: 125 мм. Количество в комплекте: 5 шт. Зернистость: #80.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Количество в комплекте: 5 шт",
+        "Зернистость: #80",
+        "Упаковка: Цветная обечайка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382256"
+      ]
+    },
+    {
+      "id": "apexwolt-163-00443",
+      "sku": "163-00443",
+      "name": "Круг из шлифовальной бумаги 125 мм APEXWOLT · 5 шт · арт. 163-00443",
+      "brand": "APEXWOLT",
+      "category": "shlifovalnaya-bumaga",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг из шлифовальной бумаги. Размеры: 125 мм. Количество в комплекте: 5 шт. Зернистость: #120.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Количество в комплекте: 5 шт",
+        "Зернистость: #120",
+        "Упаковка: Цветная обечайка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382263"
+      ]
+    },
+    {
+      "id": "apexwolt-163-00448",
+      "sku": "163-00448",
+      "name": "Круг из шлифовальной бумаги 125 мм APEXWOLT · 5 шт · арт. 163-00448",
+      "brand": "APEXWOLT",
+      "category": "shlifovalnaya-bumaga",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг из шлифовальной бумаги. Размеры: 125 мм. Количество в комплекте: 5 шт. Зернистость: #240.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Количество в комплекте: 5 шт",
+        "Зернистость: #240",
+        "Упаковка: Цветная обечайка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382270"
+      ]
+    },
+    {
+      "id": "apexwolt-179-00514",
+      "sku": "179-00514",
+      "name": "Круг лепестковый шлифовальный 125 мм APEXWOLT · арт. 179-00514",
+      "brand": "APEXWOLT",
+      "category": "krugi-lepestkovye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг лепестковый шлифовальный. Размеры: 125 мм. Зернистость: #40. Абразив: оксид алюминия.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Зернистость: #40",
+        "Упаковка: Цветная этикетка, 1 шт."
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382287"
+      ]
+    },
+    {
+      "id": "apexwolt-179-00515",
+      "sku": "179-00515",
+      "name": "Круг лепестковый шлифовальный 125 мм APEXWOLT · арт. 179-00515",
+      "brand": "APEXWOLT",
+      "category": "krugi-lepestkovye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг лепестковый шлифовальный. Размеры: 125 мм. Зернистость: #80. Абразив: оксид алюминия.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Зернистость: #80",
+        "Упаковка: Цветная этикетка, 1 шт."
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382294"
+      ]
+    },
+    {
+      "id": "apexwolt-179-00516",
+      "sku": "179-00516",
+      "name": "Круг лепестковый шлифовальный 125 мм APEXWOLT · арт. 179-00516",
+      "brand": "APEXWOLT",
+      "category": "krugi-lepestkovye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг лепестковый шлифовальный. Размеры: 125 мм. Зернистость: #120. Абразив: оксид алюминия.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Зернистость: #120",
+        "Упаковка: Цветная этикетка, 1 шт."
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382300"
+      ]
+    },
+    {
+      "id": "apexwolt-140-00230",
+      "sku": "140-00230",
+      "name": "Диск пильный по дереву 185 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "diski-pilnye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Диск пильный по дереву. Размеры: 185 мм.",
+      "specs": [
+        "Размеры: 185 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382317"
+      ]
+    },
+    {
+      "id": "apexwolt-140-00231",
+      "sku": "140-00231",
+      "name": "Диск пильный по дереву 190 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "diski-pilnye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Диск пильный по дереву. Размеры: 190 мм.",
+      "specs": [
+        "Размеры: 190 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382324"
+      ]
+    },
+    {
+      "id": "apexwolt-140-00232",
+      "sku": "140-00232",
+      "name": "Диск пильный по дереву 210 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "diski-pilnye-po-derevu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Диск пильный по дереву. Размеры: 210 мм.",
+      "specs": [
+        "Размеры: 210 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382331"
+      ]
+    },
+    {
+      "id": "apexwolt-175-00040",
+      "sku": "175-00040",
+      "name": "Диск пильный по различным материалам 185 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "diski-pilnye-universalnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Диск пильный по различным материалам. Размеры: 185 мм.",
+      "specs": [
+        "Размеры: 185 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382348"
+      ]
+    },
+    {
+      "id": "apexwolt-192-00171",
+      "sku": "192-00171",
+      "name": "Диск алмазный отрезной сегментный 125 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "diski-almaznye-otreznye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Диск алмазный отрезной сегментный. Размеры: 125 мм.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382355"
+      ]
+    },
+    {
+      "id": "apexwolt-192-00167",
+      "sku": "192-00167",
+      "name": "Диск алмазный отрезной турбо 125 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "diski-almaznye-otreznye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Диск алмазный отрезной турбо. Размеры: 125 мм.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382362"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00838",
+      "sku": "230-00838",
+      "name": "Отвертка SL3.0 75 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка SL3.0. Размеры: 75 мм. Профиль: SL3.0.",
+      "specs": [
+        "Размеры: 75 мм",
+        "Профиль: SL3.0",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382379"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00839",
+      "sku": "230-00839",
+      "name": "Отвертка SL4.0 100 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка SL4.0. Размеры: 100 мм. Профиль: SL4.0.",
+      "specs": [
+        "Размеры: 100 мм",
+        "Профиль: SL4.0",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382386"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00840",
+      "sku": "230-00840",
+      "name": "Отвертка SL5.5 100 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка SL5.5. Размеры: 100 мм. Профиль: SL5.5.",
+      "specs": [
+        "Размеры: 100 мм",
+        "Профиль: SL5.5",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382393"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00841",
+      "sku": "230-00841",
+      "name": "Отвертка SL6.5 125 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка SL6.5. Размеры: 125 мм. Профиль: SL6.5.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Профиль: SL6.5",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382409"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00842",
+      "sku": "230-00842",
+      "name": "Отвертка SL8.0 150 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка SL8.0. Размеры: 150 мм. Профиль: SL8.0.",
+      "specs": [
+        "Размеры: 150 мм",
+        "Профиль: SL8.0",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382416"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00843",
+      "sku": "230-00843",
+      "name": "Отвертка SL10 APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка SL10. Длина: 200 мм.",
+      "specs": [
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382423"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00844",
+      "sku": "230-00844",
+      "name": "Отвертка SL6.5 38 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка SL6.5. Размеры: 38 мм. Профиль: SL6.5.",
+      "specs": [
+        "Размеры: 38 мм",
+        "Профиль: SL6.5",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382430"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00845",
+      "sku": "230-00845",
+      "name": "Отвертка PH0 75 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PH0. Размеры: 75 мм. Профиль: PH0.",
+      "specs": [
+        "Размеры: 75 мм",
+        "Профиль: PH0",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382447"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00846",
+      "sku": "230-00846",
+      "name": "Отвертка PH1 100 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PH1. Размеры: 100 мм. Профиль: PH1.",
+      "specs": [
+        "Размеры: 100 мм",
+        "Профиль: PH1",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382454"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00847",
+      "sku": "230-00847",
+      "name": "Отвертка PH2 125 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PH2. Размеры: 125 мм. Профиль: PH2.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Профиль: PH2",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382461"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00848",
+      "sku": "230-00848",
+      "name": "Отвертка PH3 150 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PH3. Размеры: 150 мм. Профиль: PH3.",
+      "specs": [
+        "Размеры: 150 мм",
+        "Профиль: PH3",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382478"
+      ]
+    },
+    {
+      "id": "apexwolt-231-00576",
+      "sku": "231-00576",
+      "name": "Отвертка PH4 APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PH4. Длина: 200 мм.",
+      "specs": [
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382485"
+      ]
+    },
+    {
+      "id": "apexwolt-231-00577",
+      "sku": "231-00577",
+      "name": "Отвертка PH2 38 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PH2. Размеры: 38 мм. Профиль: PH2.",
+      "specs": [
+        "Размеры: 38 мм",
+        "Профиль: PH2",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382492"
+      ]
+    },
+    {
+      "id": "apexwolt-232-00156",
+      "sku": "232-00156",
+      "name": "Отвертка PZ3 APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PZ3. Длина: 150 мм.",
+      "specs": [
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382508"
+      ]
+    },
+    {
+      "id": "apexwolt-232-00157",
+      "sku": "232-00157",
+      "name": "Отвертка PZ2 APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PZ2. Длина: 125 мм.",
+      "specs": [
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382515"
+      ]
+    },
+    {
+      "id": "apexwolt-232-00158",
+      "sku": "232-00158",
+      "name": "Отвертка PZ1 APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PZ1. Длина: 100 мм.",
+      "specs": [
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382522"
+      ]
+    },
+    {
+      "id": "apexwolt-232-00159",
+      "sku": "232-00159",
+      "name": "Отвертка PZ0 APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка PZ0. Длина: 75 мм.",
+      "specs": [
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382539"
+      ]
+    },
+    {
+      "id": "apexwolt-230-00849",
+      "sku": "230-00849",
+      "name": "Отвертка сквозная SL10 APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка сквозная SL10. Длина: 200 мм.",
+      "specs": [
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382546"
+      ]
+    },
+    {
+      "id": "apexwolt-231-00578",
+      "sku": "231-00578",
+      "name": "Отвертка сквозная PH4 APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "otvertki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Отвертка сквозная PH4. Длина: 200 мм.",
+      "specs": [
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382553"
+      ]
+    },
+    {
+      "id": "apexwolt-214-00389",
+      "sku": "214-00389",
+      "name": "Ключ разводной 150 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-razvodnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ разводной. Размеры: 150 мм. Размеры в дюймах: 6.",
+      "specs": [
+        "Размеры: 150 мм",
+        "Размеры, дюймы: 6",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382560"
+      ]
+    },
+    {
+      "id": "apexwolt-214-00390",
+      "sku": "214-00390",
+      "name": "Ключ разводной 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-razvodnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ разводной. Размеры: 200 мм. Размеры в дюймах: 8.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Размеры, дюймы: 8",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382577"
+      ]
+    },
+    {
+      "id": "apexwolt-214-00391",
+      "sku": "214-00391",
+      "name": "Ключ разводной 250 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-razvodnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ разводной. Размеры: 250 мм. Размеры в дюймах: 10.",
+      "specs": [
+        "Размеры: 250 мм",
+        "Размеры, дюймы: 10",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382584"
+      ]
+    },
+    {
+      "id": "apexwolt-214-00392",
+      "sku": "214-00392",
+      "name": "Ключ разводной 300 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-razvodnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ разводной. Размеры: 300 мм. Размеры в дюймах: 12.",
+      "specs": [
+        "Размеры: 300 мм",
+        "Размеры, дюймы: 12",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382591"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00708",
+      "sku": "210-00708",
+      "name": "Ключ комбинированный 6 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 6 мм.",
+      "specs": [
+        "Размеры: 6 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382607"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00709",
+      "sku": "210-00709",
+      "name": "Ключ комбинированный 7 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 7 мм.",
+      "specs": [
+        "Размеры: 7 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382614"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00710",
+      "sku": "210-00710",
+      "name": "Ключ комбинированный 8 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 8 мм.",
+      "specs": [
+        "Размеры: 8 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382621"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00711",
+      "sku": "210-00711",
+      "name": "Ключ комбинированный 10 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 10 мм.",
+      "specs": [
+        "Размеры: 10 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382638"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00712",
+      "sku": "210-00712",
+      "name": "Ключ комбинированный 11 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 11 мм.",
+      "specs": [
+        "Размеры: 11 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382645"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00713",
+      "sku": "210-00713",
+      "name": "Ключ комбинированный 12 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 12 мм.",
+      "specs": [
+        "Размеры: 12 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382652"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00714",
+      "sku": "210-00714",
+      "name": "Ключ комбинированный 13 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 13 мм.",
+      "specs": [
+        "Размеры: 13 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382669"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00715",
+      "sku": "210-00715",
+      "name": "Ключ комбинированный 14 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 14 мм.",
+      "specs": [
+        "Размеры: 14 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382676"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00716",
+      "sku": "210-00716",
+      "name": "Ключ комбинированный 15 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 15 мм.",
+      "specs": [
+        "Размеры: 15 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382683"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00717",
+      "sku": "210-00717",
+      "name": "Ключ комбинированный 17 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 17 мм.",
+      "specs": [
+        "Размеры: 17 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382690"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00718",
+      "sku": "210-00718",
+      "name": "Ключ комбинированный 19 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 19 мм.",
+      "specs": [
+        "Размеры: 19 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382706"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00719",
+      "sku": "210-00719",
+      "name": "Ключ комбинированный 21 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный. Размеры: 21 мм.",
+      "specs": [
+        "Размеры: 21 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382713"
+      ]
+    },
+    {
+      "id": "apexwolt-210-00720",
+      "sku": "210-00720",
+      "name": "Набор комбинированных ключей 6-21 мм APEXWOLT · 12 шт",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор комбинированных ключей. Размеры: 6-21 мм. Количество в комплекте: 12 шт.",
+      "specs": [
+        "Размеры: 6-21 мм",
+        "Количество в комплекте: 12 шт",
+        "Упаковка: Картонная подложка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382720"
+      ]
+    },
+    {
+      "id": "apexwolt-213-00273",
+      "sku": "213-00273",
+      "name": "Ключ комбинированный с трещоткой 8 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный с трещоткой. Размеры: 8 мм.",
+      "specs": [
+        "Размеры: 8 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382737"
+      ]
+    },
+    {
+      "id": "apexwolt-213-00274",
+      "sku": "213-00274",
+      "name": "Ключ комбинированный с трещоткой 10 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный с трещоткой. Размеры: 10 мм.",
+      "specs": [
+        "Размеры: 10 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382744"
+      ]
+    },
+    {
+      "id": "apexwolt-213-00275",
+      "sku": "213-00275",
+      "name": "Ключ комбинированный с трещоткой 13 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный с трещоткой. Размеры: 13 мм.",
+      "specs": [
+        "Размеры: 13 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382751"
+      ]
+    },
+    {
+      "id": "apexwolt-213-00276",
+      "sku": "213-00276",
+      "name": "Ключ комбинированный с трещоткой 14 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-kombinirovannye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ключ комбинированный с трещоткой. Размеры: 14 мм.",
+      "specs": [
+        "Размеры: 14 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382768"
+      ]
+    },
+    {
+      "id": "apexwolt-220-00267",
+      "sku": "220-00267",
+      "name": "Молоток-гвоздодер APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "molotki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Молоток-гвоздодер. Масса: 16 унций.",
+      "specs": [
+        "Масса: 16 унций",
+        "Упаковка: Наклейка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382775"
+      ]
+    },
+    {
+      "id": "apexwolt-221-00249",
+      "sku": "221-00249",
+      "name": "Молоток слесарный APEXWOLT · арт. 221-00249",
+      "brand": "APEXWOLT",
+      "category": "molotki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Молоток слесарный. Масса: 300 г.",
+      "specs": [
+        "Масса: 300 г",
+        "Упаковка: Наклейка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382782"
+      ]
+    },
+    {
+      "id": "apexwolt-221-00250",
+      "sku": "221-00250",
+      "name": "Молоток слесарный APEXWOLT · арт. 221-00250",
+      "brand": "APEXWOLT",
+      "category": "molotki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Молоток слесарный. Масса: 500 г.",
+      "specs": [
+        "Масса: 500 г",
+        "Упаковка: Наклейка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382799"
+      ]
+    },
+    {
+      "id": "apexwolt-221-00251",
+      "sku": "221-00251",
+      "name": "Молоток слесарный APEXWOLT · арт. 221-00251",
+      "brand": "APEXWOLT",
+      "category": "molotki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Молоток слесарный. Масса: 1000 г.",
+      "specs": [
+        "Масса: 1000 г",
+        "Упаковка: Наклейка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382805"
+      ]
+    },
+    {
+      "id": "apexwolt-225-00263",
+      "sku": "225-00263",
+      "name": "Киянка резиновая черная APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "molotki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Киянка резиновая черная. Масса: 16 унций.",
+      "specs": [
+        "Масса: 16 унций",
+        "Упаковка: Наклейка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382812"
+      ]
+    },
+    {
+      "id": "apexwolt-225-00264",
+      "sku": "225-00264",
+      "name": "Киянка резиновая белая APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "molotki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Киянка резиновая белая. Масса: 16 унций.",
+      "specs": [
+        "Масса: 16 унций",
+        "Упаковка: Наклейка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382829"
+      ]
+    },
+    {
+      "id": "apexwolt-200-00361",
+      "sku": "200-00361",
+      "name": "Пассатижи комбинированные 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Пассатижи комбинированные. Размеры: 160 мм. Размеры в дюймах: 6.",
+      "specs": [
+        "Размеры: 160 мм",
+        "Размеры, дюймы: 6",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382836"
+      ]
+    },
+    {
+      "id": "apexwolt-200-00362",
+      "sku": "200-00362",
+      "name": "Пассатижи комбинированные 180 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Пассатижи комбинированные. Размеры: 180 мм. Размеры в дюймах: 7.",
+      "specs": [
+        "Размеры: 180 мм",
+        "Размеры, дюймы: 7",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382843"
+      ]
+    },
+    {
+      "id": "apexwolt-200-00363",
+      "sku": "200-00363",
+      "name": "Пассатижи комбинированные 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Пассатижи комбинированные. Размеры: 200 мм. Размеры в дюймах: 8.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Размеры, дюймы: 8",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382850"
+      ]
+    },
+    {
+      "id": "apexwolt-201-00347",
+      "sku": "201-00347",
+      "name": "Бокорезы 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Бокорезы. Размеры: 160 мм. Размеры в дюймах: 6.",
+      "specs": [
+        "Размеры: 160 мм",
+        "Размеры, дюймы: 6",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382867"
+      ]
+    },
+    {
+      "id": "apexwolt-201-00348",
+      "sku": "201-00348",
+      "name": "Бокорезы 180 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Бокорезы. Размеры: 180 мм. Размеры в дюймах: 7.",
+      "specs": [
+        "Размеры: 180 мм",
+        "Размеры, дюймы: 7",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382874"
+      ]
+    },
+    {
+      "id": "apexwolt-202-00373",
+      "sku": "202-00373",
+      "name": "Длинногубцы прямые 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Длинногубцы прямые. Размеры: 160 мм. Размеры в дюймах: 6.",
+      "specs": [
+        "Размеры: 160 мм",
+        "Размеры, дюймы: 6",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382881"
+      ]
+    },
+    {
+      "id": "apexwolt-202-00374",
+      "sku": "202-00374",
+      "name": "Длинногубцы изогнутые 160 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Длинногубцы изогнутые. Размеры: 160 мм. Размеры в дюймах: 6.",
+      "specs": [
+        "Размеры: 160 мм",
+        "Размеры, дюймы: 6",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382898"
+      ]
+    },
+    {
+      "id": "apexwolt-203-00128",
+      "sku": "203-00128",
+      "name": "Клещи переставные сантехнические 250 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Клещи переставные сантехнические. Размеры: 250 мм. Размеры в дюймах: 10.",
+      "specs": [
+        "Размеры: 250 мм",
+        "Размеры, дюймы: 10",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382904"
+      ]
+    },
+    {
+      "id": "apexwolt-206-00080",
+      "sku": "206-00080",
+      "name": "Клещи столярные APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ploskogubcy-i-kleschi",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Клещи столярные. Размеры в дюймах: 8.",
+      "specs": [
+        "Размеры, дюймы: 8",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382911"
+      ]
+    },
+    {
+      "id": "apexwolt-316-00738",
+      "sku": "316-00738",
+      "name": "Нож с сегментным лезвием 25 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "nozhi-i-lezviya",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Нож с сегментным лезвием. Размеры: 25 мм.",
+      "specs": [
+        "Размеры: 25 мм",
+        "Упаковка: Упаковка с выдвижной карточкой (Sliding card)"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382928"
+      ]
+    },
+    {
+      "id": "apexwolt-316-00381",
+      "sku": "316-00381",
+      "name": "Нож с сегментным лезвием 18 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "nozhi-i-lezviya",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Нож с сегментным лезвием. Размеры: 18 мм.",
+      "specs": [
+        "Размеры: 18 мм",
+        "Упаковка: Упаковка с выдвижной карточкой (Sliding card)"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382935"
+      ]
+    },
+    {
+      "id": "apexwolt-316-00382",
+      "sku": "316-00382",
+      "name": "Нож с сегментным лезвием 9 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "nozhi-i-lezviya",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Нож с сегментным лезвием. Размеры: 9 мм.",
+      "specs": [
+        "Размеры: 9 мм",
+        "Упаковка: Упаковка с выдвижной карточкой (Sliding card)"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382942"
+      ]
+    },
+    {
+      "id": "apexwolt-316-00739",
+      "sku": "316-00739",
+      "name": "Набор сегментных лезвий для ножа 25 мм APEXWOLT · 10 шт",
+      "brand": "APEXWOLT",
+      "category": "nozhi-i-lezviya",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор сегментных лезвий для ножа. Размеры: 25 мм. Количество в комплекте: 10 шт.",
+      "specs": [
+        "Размеры: 25 мм",
+        "Количество в комплекте: 10 шт",
+        "Упаковка: Упаковка с выдвижной карточкой (Sliding card)"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382959"
+      ]
+    },
+    {
+      "id": "apexwolt-318-00343",
+      "sku": "318-00343",
+      "name": "Набор сегментных лезвий для ножа 18 мм APEXWOLT · 10 шт",
+      "brand": "APEXWOLT",
+      "category": "nozhi-i-lezviya",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор сегментных лезвий для ножа. Размеры: 18 мм. Количество в комплекте: 10 шт.",
+      "specs": [
+        "Размеры: 18 мм",
+        "Количество в комплекте: 10 шт",
+        "Упаковка: Упаковка с выдвижной карточкой (Sliding card)"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382966"
+      ]
+    },
+    {
+      "id": "apexwolt-318-00344",
+      "sku": "318-00344",
+      "name": "Набор сегментных лезвий для ножа 9 мм APEXWOLT · 10 шт",
+      "brand": "APEXWOLT",
+      "category": "nozhi-i-lezviya",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор сегментных лезвий для ножа. Размеры: 9 мм. Количество в комплекте: 10 шт.",
+      "specs": [
+        "Размеры: 9 мм",
+        "Количество в комплекте: 10 шт",
+        "Упаковка: Упаковка с выдвижной карточкой (Sliding card)"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382973"
+      ]
+    },
+    {
+      "id": "apexwolt-310-00344",
+      "sku": "310-00344",
+      "name": "Ножовка по металлу APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ruchnye-pily",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ножовка по металлу. Размеры в дюймах: 12.",
+      "specs": [
+        "Размеры, дюймы: 12",
+        "Упаковка: Цветная обечайка, 1 шт."
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382980"
+      ]
+    },
+    {
+      "id": "apexwolt-310-00345",
+      "sku": "310-00345",
+      "name": "Рамка мини-ножовки по металлу APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ruchnye-pily",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Рамка мини-ножовки по металлу. Размеры в дюймах: 6.",
+      "specs": [
+        "Размеры, дюймы: 6",
+        "Упаковка: Цветная обечайка, 1 шт."
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689382997"
+      ]
+    },
+    {
+      "id": "apexwolt-215-00374",
+      "sku": "215-00374",
+      "name": "Набор ключей шестигранных с шаровым наконечником APEXWOLT · 9 шт",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-shestigrannye-i-torx",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор ключей шестигранных с шаровым наконечником. Количество в комплекте: 9 шт.",
+      "specs": [
+        "Количество в комплекте: 9 шт",
+        "Упаковка: Полублистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383000"
+      ]
+    },
+    {
+      "id": "apexwolt-215-00368",
+      "sku": "215-00368",
+      "name": "Набор ключей Torx APEXWOLT · 9 шт",
+      "brand": "APEXWOLT",
+      "category": "klyuchi-shestigrannye-i-torx",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор ключей Torx. Количество в комплекте: 9 шт.",
+      "specs": [
+        "Количество в комплекте: 9 шт",
+        "Упаковка: Полублистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383017"
+      ]
+    },
+    {
+      "id": "apexwolt-283-00950",
+      "sku": "283-00950",
+      "name": "Напильник плоский 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "napilniki-i-rashpili",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Напильник плоский. Размеры: 200 мм.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383024"
+      ]
+    },
+    {
+      "id": "apexwolt-283-00951",
+      "sku": "283-00951",
+      "name": "Напильник полукруглый 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "napilniki-i-rashpili",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Напильник полукруглый. Размеры: 200 мм.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383031"
+      ]
+    },
+    {
+      "id": "apexwolt-283-00952",
+      "sku": "283-00952",
+      "name": "Напильник квадратный 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "napilniki-i-rashpili",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Напильник квадратный. Размеры: 200 мм.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383048"
+      ]
+    },
+    {
+      "id": "apexwolt-283-00953",
+      "sku": "283-00953",
+      "name": "Напильник трехгранный 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "napilniki-i-rashpili",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Напильник трехгранный. Размеры: 200 мм.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383055"
+      ]
+    },
+    {
+      "id": "apexwolt-283-00954",
+      "sku": "283-00954",
+      "name": "Напильник круглый 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "napilniki-i-rashpili",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Напильник круглый. Размеры: 200 мм.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383062"
+      ]
+    },
+    {
+      "id": "apexwolt-283-00955",
+      "sku": "283-00955",
+      "name": "Рашпиль плоский 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "napilniki-i-rashpili",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Рашпиль плоский. Размеры: 200 мм.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383079"
+      ]
+    },
+    {
+      "id": "apexwolt-283-00956",
+      "sku": "283-00956",
+      "name": "Рашпиль полукруглый 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "napilniki-i-rashpili",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Рашпиль полукруглый. Размеры: 200 мм.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383086"
+      ]
+    },
+    {
+      "id": "apexwolt-283-00957",
+      "sku": "283-00957",
+      "name": "Рашпиль круглый 200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "napilniki-i-rashpili",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Рашпиль круглый. Размеры: 200 мм.",
+      "specs": [
+        "Размеры: 200 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383093"
+      ]
+    },
+    {
+      "id": "apexwolt-355-00298",
+      "sku": "355-00298",
+      "name": "Зажим пружинный А-образный APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "strubciny-i-zazhimy",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Зажим пружинный А-образный. Размеры в дюймах: 6.",
+      "specs": [
+        "Размеры, дюймы: 6",
+        "Упаковка: Подвесная бирка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383109"
+      ]
+    },
+    {
+      "id": "apexwolt-353-00358",
+      "sku": "353-00358",
+      "name": "Струбцина реечная 63 × 300 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "strubciny-i-zazhimy",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Струбцина реечная. Размеры: 63 × 300 мм.",
+      "specs": [
+        "Размеры: 63 × 300 мм",
+        "Упаковка: Подвесная бирка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383116"
+      ]
+    },
+    {
+      "id": "apexwolt-228-00280",
+      "sku": "228-00280",
+      "name": "Зубило слесарное плоское 25 × 19 × 305 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "zubila-i-stameski",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Зубило слесарное плоское. Размеры: 25 × 19 × 305 мм.",
+      "specs": [
+        "Размеры: 25 × 19 × 305 мм",
+        "Упаковка: Пластиковый подвес с этикеткой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383123"
+      ]
+    },
+    {
+      "id": "apexwolt-281-00288",
+      "sku": "281-00288",
+      "name": "Стамеска по дереву 12 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "zubila-i-stameski",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Стамеска по дереву. Размеры: 12 мм.",
+      "specs": [
+        "Размеры: 12 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383130"
+      ]
+    },
+    {
+      "id": "apexwolt-281-00289",
+      "sku": "281-00289",
+      "name": "Стамеска по дереву 14 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "zubila-i-stameski",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Стамеска по дереву. Размеры: 14 мм.",
+      "specs": [
+        "Размеры: 14 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383147"
+      ]
+    },
+    {
+      "id": "apexwolt-281-00290",
+      "sku": "281-00290",
+      "name": "Стамеска по дереву 16 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "zubila-i-stameski",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Стамеска по дереву. Размеры: 16 мм.",
+      "specs": [
+        "Размеры: 16 мм",
+        "Упаковка: Пластиковый подвес с наклейкой"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383154"
+      ]
+    },
+    {
+      "id": "apexwolt-342-00464",
+      "sku": "342-00464",
+      "name": "Уровень строительный 400 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "urovni-stroitelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Уровень строительный. Размеры: 400 мм.",
+      "specs": [
+        "Размеры: 400 мм",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383161"
+      ]
+    },
+    {
+      "id": "apexwolt-342-00465",
+      "sku": "342-00465",
+      "name": "Уровень строительный 800 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "urovni-stroitelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Уровень строительный. Размеры: 800 мм.",
+      "specs": [
+        "Размеры: 800 мм",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383178"
+      ]
+    },
+    {
+      "id": "apexwolt-342-00466",
+      "sku": "342-00466",
+      "name": "Уровень строительный 1200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "urovni-stroitelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Уровень строительный. Размеры: 1200 мм.",
+      "specs": [
+        "Размеры: 1200 мм",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383185"
+      ]
+    },
+    {
+      "id": "apexwolt-342-00467",
+      "sku": "342-00467",
+      "name": "Уровень строительный магнитный 600 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "urovni-stroitelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Уровень строительный магнитный. Размеры: 600 мм. Магнитное исполнение.",
+      "specs": [
+        "Размеры: 600 мм",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383192"
+      ]
+    },
+    {
+      "id": "apexwolt-342-00468",
+      "sku": "342-00468",
+      "name": "Уровень строительный магнитный 1000 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "urovni-stroitelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Уровень строительный магнитный. Размеры: 1000 мм. Магнитное исполнение.",
+      "specs": [
+        "Размеры: 1000 мм",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383208"
+      ]
+    },
+    {
+      "id": "apexwolt-340-00421",
+      "sku": "340-00421",
+      "name": "Рулетка измерительная APEXWOLT · арт. 340-00421",
+      "brand": "APEXWOLT",
+      "category": "ruletki-izmeritelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Рулетка измерительная. Длина ленты × ширина: 3 м × 16 мм.",
+      "specs": [
+        "Длина ленты × ширина: 3 м × 16 мм",
+        "Упаковка: Пластиковый подвес"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383215"
+      ]
+    },
+    {
+      "id": "apexwolt-340-00422",
+      "sku": "340-00422",
+      "name": "Рулетка измерительная APEXWOLT · арт. 340-00422",
+      "brand": "APEXWOLT",
+      "category": "ruletki-izmeritelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Рулетка измерительная. Длина ленты × ширина: 5 м × 19 мм.",
+      "specs": [
+        "Длина ленты × ширина: 5 м × 19 мм",
+        "Упаковка: Пластиковый подвес"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383222"
+      ]
+    },
+    {
+      "id": "apexwolt-340-00423",
+      "sku": "340-00423",
+      "name": "Рулетка измерительная APEXWOLT · арт. 340-00423",
+      "brand": "APEXWOLT",
+      "category": "ruletki-izmeritelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Рулетка измерительная. Длина ленты × ширина: 8 м × 25 мм.",
+      "specs": [
+        "Длина ленты × ширина: 8 м × 25 мм",
+        "Упаковка: Пластиковый подвес"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383239"
+      ]
+    },
+    {
+      "id": "apexwolt-381-00963",
+      "sku": "381-00963",
+      "name": "Заклепочник ручной APEXWOLT · арт. 381-00963",
+      "brand": "APEXWOLT",
+      "category": "zaklepochniki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Заклепочник ручной. Характеристики уточняются.",
+      "specs": [
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383246"
+      ]
+    },
+    {
+      "id": "apexwolt-381-00964",
+      "sku": "381-00964",
+      "name": "Заклепочник ручной APEXWOLT · арт. 381-00964",
+      "brand": "APEXWOLT",
+      "category": "zaklepochniki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Заклепочник ручной. Характеристики уточняются.",
+      "specs": [
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383253"
+      ]
+    },
+    {
+      "id": "apexwolt-207-00107",
+      "sku": "207-00107",
+      "name": "Ножницы по металлу усиленные 250 мм APEXWOLT · арт. 207-00107",
+      "brand": "APEXWOLT",
+      "category": "nozhnicy-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ножницы по металлу усиленные. Размеры: 250 мм.",
+      "specs": [
+        "Размеры: 250 мм",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383260"
+      ]
+    },
+    {
+      "id": "apexwolt-207-00108",
+      "sku": "207-00108",
+      "name": "Ножницы по металлу усиленные 250 мм APEXWOLT · арт. 207-00108",
+      "brand": "APEXWOLT",
+      "category": "nozhnicy-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ножницы по металлу усиленные. Размеры: 250 мм.",
+      "specs": [
+        "Размеры: 250 мм",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383277"
+      ]
+    },
+    {
+      "id": "apexwolt-207-00109",
+      "sku": "207-00109",
+      "name": "Ножницы по металлу усиленные 250 мм APEXWOLT · арт. 207-00109",
+      "brand": "APEXWOLT",
+      "category": "nozhnicy-po-metallu",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Ножницы по металлу усиленные. Размеры: 250 мм.",
+      "specs": [
+        "Размеры: 250 мм",
+        "Упаковка: Крепление к картонной подложке стяжками"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383284"
+      ]
+    },
+    {
+      "id": "apexwolt-160-00547",
+      "sku": "160-00547",
+      "name": "Щетка проволочная чашечная APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "schetki-dlya-ushm",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Щетка проволочная чашечная. Размеры в дюймах: 3. Волнистая проволока.",
+      "specs": [
+        "Размеры, дюймы: 3",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383291"
+      ]
+    },
+    {
+      "id": "apexwolt-160-00548",
+      "sku": "160-00548",
+      "name": "Щетка проволочная коническая 125 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "schetki-dlya-ushm",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Щетка проволочная коническая. Размеры: 125 мм. Стальная проволока, скрученные пучки.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383307"
+      ]
+    },
+    {
+      "id": "apexwolt-160-00549",
+      "sku": "160-00549",
+      "name": "Щетка проволочная коническая 100 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "schetki-dlya-ushm",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Щетка проволочная коническая. Размеры: 100 мм. По описанию заказа: волнистая стальная проволока с латунным покрытием.",
+      "specs": [
+        "Размеры: 100 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383314"
+      ]
+    },
+    {
+      "id": "apexwolt-328-00276",
+      "sku": "328-00276",
+      "name": "Щетка проволочная ручная APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "schetki-ruchnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Щетка проволочная ручная. Характеристики уточняются.",
+      "specs": [
+        "Упаковка: Подвесная бирка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383321"
+      ]
+    },
+    {
+      "id": "apexwolt-344-00369",
+      "sku": "344-00369",
+      "name": "Угольник столярный для прямого и косого угла 300 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ugolniki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Угольник столярный для прямого и косого угла. Размеры: 300 мм.",
+      "specs": [
+        "Размеры: 300 мм",
+        "Упаковка: Верхняя карточка пакета (Bag header)"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383338"
+      ]
+    },
+    {
+      "id": "apexwolt-347-00115",
+      "sku": "347-00115",
+      "name": "Угольник стропильный 175 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ugolniki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Угольник стропильный. Размеры: 175 мм.",
+      "specs": [
+        "Размеры: 175 мм",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383345"
+      ]
+    },
+    {
+      "id": "apexwolt-345-00066",
+      "sku": "345-00066",
+      "name": "Штангенциркуль 150 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "shtangencirkuli",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Штангенциркуль 150 мм. Размеры: 150 мм. Четырехстороннее метрическое измерение.",
+      "specs": [
+        "Размеры: 150 мм",
+        "Упаковка: Блистер на картонной подложке"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383352"
+      ]
+    },
+    {
+      "id": "apexwolt-286-00525",
+      "sku": "286-00525",
+      "name": "Степлер строительный усиленный APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "steplery-stroitelnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Степлер строительный усиленный. Характеристики уточняются.",
+      "specs": [
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383369"
+      ]
+    },
+    {
+      "id": "apexwolt-227-00060",
+      "sku": "227-00060",
+      "name": "Топор европейского типа APEXWOLT · арт. 227-00060",
+      "brand": "APEXWOLT",
+      "category": "topory",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Топор европейского типа. Масса: 600 г.",
+      "specs": [
+        "Масса: 600 г",
+        "Упаковка: Наклейка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383376"
+      ]
+    },
+    {
+      "id": "apexwolt-227-00061",
+      "sku": "227-00061",
+      "name": "Топор европейского типа APEXWOLT · арт. 227-00061",
+      "brand": "APEXWOLT",
+      "category": "topory",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Топор европейского типа. Масса: 1250 г.",
+      "specs": [
+        "Масса: 1250 г",
+        "Упаковка: Наклейка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383383"
+      ]
+    },
+    {
+      "id": "apexwolt-326-00185",
+      "sku": "326-00185",
+      "name": "Пистолет для герметика с поворотной конструкцией APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "pistolety-dlya-germetika",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Пистолет для герметика с поворотной конструкцией. Размеры в дюймах: 9.",
+      "specs": [
+        "Размеры, дюймы: 9",
+        "Упаковка: Этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383390"
+      ]
+    },
+    {
+      "id": "apexwolt-151-01308",
+      "sku": "151-01308",
+      "name": "Коронка пильная биметаллическая 25 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "koronki-i-derzhateli",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Коронка пильная биметаллическая. Размеры: 25 мм.",
+      "specs": [
+        "Размеры: 25 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383406"
+      ]
+    },
+    {
+      "id": "apexwolt-151-01311",
+      "sku": "151-01311",
+      "name": "Коронка пильная биметаллическая 32 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "koronki-i-derzhateli",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Коронка пильная биметаллическая. Размеры: 32 мм.",
+      "specs": [
+        "Размеры: 32 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383413"
+      ]
+    },
+    {
+      "id": "apexwolt-151-01322",
+      "sku": "151-01322",
+      "name": "Коронка пильная биметаллическая 68 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "koronki-i-derzhateli",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Коронка пильная биметаллическая. Размеры: 68 мм.",
+      "specs": [
+        "Размеры: 68 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383420"
+      ]
+    },
+    {
+      "id": "apexwolt-156-00387",
+      "sku": "156-00387",
+      "name": "Держатель пильной коронки 14-30 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "koronki-i-derzhateli",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Держатель пильной коронки. Размеры: 14-30 мм.",
+      "specs": [
+        "Размеры: 14-30 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383437"
+      ]
+    },
+    {
+      "id": "apexwolt-156-00388",
+      "sku": "156-00388",
+      "name": "Держатель пильной коронки 32-200 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "koronki-i-derzhateli",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Держатель пильной коронки. Размеры: 32-200 мм.",
+      "specs": [
+        "Размеры: 32-200 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383444"
+      ]
+    },
+    {
+      "id": "apexwolt-152-00111",
+      "sku": "152-00111",
+      "name": "Коронка сверлильная TREPAN CC 65 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "koronki-i-derzhateli",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Коронка сверлильная TREPAN CC. Размеры: 65 мм.",
+      "specs": [
+        "Размеры: 65 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383451"
+      ]
+    },
+    {
+      "id": "apexwolt-152-00112",
+      "sku": "152-00112",
+      "name": "Коронка сверлильная TREPAN CC 68 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "koronki-i-derzhateli",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Коронка сверлильная TREPAN CC. Размеры: 68 мм.",
+      "specs": [
+        "Размеры: 68 мм",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383468"
+      ]
+    },
+    {
+      "id": "apexwolt-329-00155",
+      "sku": "329-00155",
+      "name": "Губка шлифовальная 125 × 75 мм APEXWOLT · 1 шт",
+      "brand": "APEXWOLT",
+      "category": "gubki-shlifovalnye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Губка шлифовальная. Размеры: 125 × 75 мм. Количество в комплекте: 1 шт. Мелкая/средняя зернистость.",
+      "specs": [
+        "Размеры: 125 × 75 мм",
+        "Количество в комплекте: 1 шт",
+        "Упаковка: Цветная обечайка с европодвесом"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383475"
+      ]
+    },
+    {
+      "id": "apexwolt-179-00517",
+      "sku": "179-00517",
+      "name": "Круг шлифовальный лепестковый 50 × 30 мм APEXWOLT · 1 шт · арт. 179-00517",
+      "brand": "APEXWOLT",
+      "category": "krugi-lepestkovye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг шлифовальный лепестковый. Размеры: 50 × 30 мм. Количество в комплекте: 1 шт. Зернистость: P40.",
+      "specs": [
+        "Размеры: 50 × 30 мм",
+        "Количество в комплекте: 1 шт",
+        "Зернистость: P40",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383482"
+      ]
+    },
+    {
+      "id": "apexwolt-179-00518",
+      "sku": "179-00518",
+      "name": "Круг шлифовальный лепестковый 50 × 30 мм APEXWOLT · 1 шт · арт. 179-00518",
+      "brand": "APEXWOLT",
+      "category": "krugi-lepestkovye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг шлифовальный лепестковый. Размеры: 50 × 30 мм. Количество в комплекте: 1 шт. Зернистость: P80.",
+      "specs": [
+        "Размеры: 50 × 30 мм",
+        "Количество в комплекте: 1 шт",
+        "Зернистость: P80",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383499"
+      ]
+    },
+    {
+      "id": "apexwolt-179-00519",
+      "sku": "179-00519",
+      "name": "Круг шлифовальный лепестковый 50 × 30 мм APEXWOLT · 1 шт · арт. 179-00519",
+      "brand": "APEXWOLT",
+      "category": "krugi-lepestkovye",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Круг шлифовальный лепестковый. Размеры: 50 × 30 мм. Количество в комплекте: 1 шт. Зернистость: P120.",
+      "specs": [
+        "Размеры: 50 × 30 мм",
+        "Количество в комплекте: 1 шт",
+        "Зернистость: P120",
+        "Упаковка: Двойной блистер"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383505"
+      ]
+    },
+    {
+      "id": "apexwolt-190-01655",
+      "sku": "190-01655",
+      "name": "Тарелка опорная шлифовальная 125 мм APEXWOLT · арт. 190-01655",
+      "brand": "APEXWOLT",
+      "category": "opornye-tarelki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Тарелка опорная шлифовальная. Размеры: 125 мм.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383512"
+      ]
+    },
+    {
+      "id": "apexwolt-190-02360",
+      "sku": "190-02360",
+      "name": "Тарелка опорная шлифовальная 125 мм APEXWOLT · арт. 190-02360",
+      "brand": "APEXWOLT",
+      "category": "opornye-tarelki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Тарелка опорная шлифовальная. Размеры: 125 мм.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383529"
+      ]
+    },
+    {
+      "id": "apexwolt-254-00699",
+      "sku": "254-00699",
+      "name": "Набор торцевых головок APEXWOLT · 11 шт · арт. 254-00699",
+      "brand": "APEXWOLT",
+      "category": "nabory-torcevyh-golovok",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор торцевых головок. Количество в комплекте: 11 шт. Размеры в дюймах: 1/2.",
+      "specs": [
+        "Количество в комплекте: 11 шт",
+        "Размеры, дюймы: 1/2",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383536"
+      ]
+    },
+    {
+      "id": "apexwolt-254-00700",
+      "sku": "254-00700",
+      "name": "Набор торцевых головок APEXWOLT · 11 шт · арт. 254-00700",
+      "brand": "APEXWOLT",
+      "category": "nabory-torcevyh-golovok",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор торцевых головок. Количество в комплекте: 11 шт. Размеры в дюймах: 1/4.",
+      "specs": [
+        "Количество в комплекте: 11 шт",
+        "Размеры, дюймы: 1/4",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383543"
+      ]
+    },
+    {
+      "id": "apexwolt-254-00702",
+      "sku": "254-00702",
+      "name": "Набор торцевых головок APEXWOLT · 53 шт",
+      "brand": "APEXWOLT",
+      "category": "nabory-torcevyh-golovok",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор торцевых головок. Количество в комплекте: 53 шт. Размеры в дюймах: 1/4.",
+      "specs": [
+        "Количество в комплекте: 53 шт",
+        "Размеры, дюймы: 1/4",
+        "Упаковка: Цветная обечайка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383550"
+      ]
+    },
+    {
+      "id": "apexwolt-254-00701",
+      "sku": "254-00701",
+      "name": "Набор торцевых головок APEXWOLT · 94 шт",
+      "brand": "APEXWOLT",
+      "category": "nabory-torcevyh-golovok",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор торцевых головок. Количество в комплекте: 94 шт. Размеры в дюймах: 1/4, 1/2.",
+      "specs": [
+        "Количество в комплекте: 94 шт",
+        "Размеры, дюймы: 1/4, 1/2",
+        "Упаковка: Цветная обечайка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383567"
+      ]
+    },
+    {
+      "id": "apexwolt-254-00703",
+      "sku": "254-00703",
+      "name": "Набор головок для колесных гаек APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "nabory-torcevyh-golovok",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор головок для колесных гаек. Количество в комплекте: 3 шт.",
+      "specs": [
+        "Количество в комплекте: 3 шт",
+        "Упаковка: Цветная обечайка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383574"
+      ]
+    },
+    {
+      "id": "apexwolt-146-00125",
+      "sku": "146-00125",
+      "name": "Набор пилок для электролобзика T119B APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "pilki-dlya-lobzikov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор пилок для электролобзика T119B. Количество в комплекте: 3 шт. Маркировка: T119B.",
+      "specs": [
+        "Количество в комплекте: 3 шт",
+        "Маркировка: T119B",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383581"
+      ]
+    },
+    {
+      "id": "apexwolt-146-00128",
+      "sku": "146-00128",
+      "name": "Набор пилок для электролобзика T119BO APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "pilki-dlya-lobzikov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор пилок для электролобзика T119BO. Количество в комплекте: 3 шт. Маркировка: T119BO.",
+      "specs": [
+        "Количество в комплекте: 3 шт",
+        "Маркировка: T119BO",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383598"
+      ]
+    },
+    {
+      "id": "apexwolt-146-00778",
+      "sku": "146-00778",
+      "name": "Набор пилок для электролобзика T144D APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "pilki-dlya-lobzikov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор пилок для электролобзика T144D. Количество в комплекте: 3 шт. Маркировка: T144D.",
+      "specs": [
+        "Количество в комплекте: 3 шт",
+        "Маркировка: T144D",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383604"
+      ]
+    },
+    {
+      "id": "apexwolt-146-00744",
+      "sku": "146-00744",
+      "name": "Набор пилок для электролобзика T101BIF APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "pilki-dlya-lobzikov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор пилок для электролобзика T101BIF. Количество в комплекте: 3 шт. Маркировка: T101BIF.",
+      "specs": [
+        "Количество в комплекте: 3 шт",
+        "Маркировка: T101BIF",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383611"
+      ]
+    },
+    {
+      "id": "apexwolt-146-00912",
+      "sku": "146-00912",
+      "name": "Набор пилок для электролобзика T118EOF APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "pilki-dlya-lobzikov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор пилок для электролобзика T118EOF. Количество в комплекте: 3 шт. Маркировка: T118EOF.",
+      "specs": [
+        "Количество в комплекте: 3 шт",
+        "Маркировка: T118EOF",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383628"
+      ]
+    },
+    {
+      "id": "apexwolt-146-00916",
+      "sku": "146-00916",
+      "name": "Набор пилок для электролобзика T130RIFF APEXWOLT · 3 шт",
+      "brand": "APEXWOLT",
+      "category": "pilki-dlya-lobzikov",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Набор пилок для электролобзика T130RIFF. Количество в комплекте: 3 шт. Маркировка: T130RIFF.",
+      "specs": [
+        "Количество в комплекте: 3 шт",
+        "Маркировка: T130RIFF",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383635"
+      ]
+    },
+    {
+      "id": "apexwolt-284-00337",
+      "sku": "284-00337",
+      "name": "Лом-гвоздодер 450 × 29 × 16 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "lomy-gvozdodery",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Лом-гвоздодер. Размеры: 450 × 29 × 16 мм.",
+      "specs": [
+        "Размеры: 450 × 29 × 16 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383642"
+      ]
+    },
+    {
+      "id": "apexwolt-228-00281",
+      "sku": "228-00281",
+      "name": "Кернер 3.2 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "kernery",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Кернер. Размеры: 3.2 мм.",
+      "specs": [
+        "Размеры: 3.2 мм",
+        "Упаковка: Блистерная упаковка типа «сэндвич»"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383659"
+      ]
+    },
+    {
+      "id": "apexwolt-311-00258",
+      "sku": "311-00258",
+      "name": "Пила ручная 450 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ruchnye-pily",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Пила ручная. Размеры: 450 мм.",
+      "specs": [
+        "Размеры: 450 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383666"
+      ]
+    },
+    {
+      "id": "apexwolt-222-00323",
+      "sku": "222-00323",
+      "name": "Кувалда 910 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "molotki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Кувалда. Размеры: 910 мм. Масса: 5 кг.",
+      "specs": [
+        "Размеры: 910 мм",
+        "Масса: 5 кг",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383673"
+      ]
+    },
+    {
+      "id": "apexwolt-222-00324",
+      "sku": "222-00324",
+      "name": "Кувалда APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "molotki",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Кувалда. Масса: 3 кг.",
+      "specs": [
+        "Масса: 3 кг",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383680"
+      ]
+    },
+    {
+      "id": "apexwolt-313-00039",
+      "sku": "313-00039",
+      "name": "Пила 125 мм APEXWOLT",
+      "brand": "APEXWOLT",
+      "category": "ruchnye-pily",
+      "stock": 0,
+      "lead": 5,
+      "price": 0,
+      "eta": "01.03.2027",
+      "description": "Пила. Тип уточняется. Размеры: 125 мм.",
+      "specs": [
+        "Размеры: 125 мм",
+        "Упаковка: Цветная этикетка"
+      ],
+      "image": "",
+      "barcodes": [
+        "4630689383697"
+      ]
+    }
+  ]
+}

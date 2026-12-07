@@ -64,6 +64,20 @@ for (const [key, c] of Object.entries(categoryData)) {
   }
 }
 
+// Дополнительный ассортимент из предоставленной таблицы: отдельный источник, не меняет основной проект.
+const additional = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'additional-products.json'), 'utf8'));
+for (const [key, value] of Object.entries(additional.categories)) {
+  if (categories[key]) throw new Error('Повтор категории: ' + key);
+  const section = sections.find(s => s.key === value.section);
+  if (!section) throw new Error('Нет направления: ' + value.section);
+  categories[key] = value; section.categories.push(key);
+}
+for (const p of additional.products) {
+  if (products.some(x => x.id === p.id || x.sku === p.sku)) throw new Error('Повтор товара: ' + p.sku);
+  if (!categories[p.category]) throw new Error('Нет категории товара: ' + p.sku);
+  products.push(p);
+}
+
 // Исправленный артикул фена; ID сохраняется для ссылок, фото и корзин.
 const heatGun = products.find(p => p.id === "apexwolt-7-02-12");
 if (heatGun) heatGun.sku = "7/02/11";
@@ -151,7 +165,7 @@ for (const p of products) { p.image = withVersion(p.image); p.images = p.images.
 for (const c of Object.values(categories)) c.image = withVersion(c.image);
 
 const barcodeMap = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'barcodes.json'), 'utf8'));
-for (const p of products) p.barcodes = barcodeMap[p.id] || [];
+for (const p of products) p.barcodes = [...new Set([...(p.barcodes || []), ...(barcodeMap[p.id] || [])])];
 const data = { sections, categories, products, novelties: novelties.filter(inNoveltySection) };
 // Старые файлы каталога (PNG и т. п.) удаляем, оставляем только актуальные WebP.
 // Фото каталога, которые заменила галерея из photo-map.json (например, SUMO и сварочные аппараты), тоже удаляются.
