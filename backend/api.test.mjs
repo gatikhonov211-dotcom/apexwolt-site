@@ -288,6 +288,9 @@ test('Территориальные права: изоляция списков
   const regs = (await call('GET', '/api/admin/registrations', { token })).json.registrations;
   assert.ok(regs.length);
   assert.ok(regs.every(r=>r.company.locality===brat.locality && r.company.region===brat.region && r.coefficient===undefined && r.consent===undefined));
+  assert.equal((await call('GET', '/api/admin/orders/AW-261207-A001', { token })).statusCode, 200);
+  assert.equal((await call('GET', '/api/admin/orders/AW-261207-A002', { token })).statusCode, 404);
+  assert.equal((await call('GET', '/api/admin/orders/AW-261207-A001')).statusCode, 401);
   assert.equal((await call('POST', '/api/admin/orders/AW-261207-A001', { token, body:{status:'work'} })).statusCode, 200);
   assert.equal((await call('POST', '/api/admin/orders/AW-261207-A002', { token, body:{status:'work'} })).statusCode, 404);
   assert.equal((await call('GET', '/api/admin/costs', { token })).statusCode, 403);

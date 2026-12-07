@@ -143,6 +143,7 @@
           ${o.statusBy ? `<p class="admin-reg-meta">Статус: ${esc(o.statusBy)}, ${when(o.statusAt)}</p>` : ''}
         </div>
         <div class="admin-reg-actions">
+          <button type="button" class="button button-ghost" data-order-download>Скачать заказ · Excel</button>
           ${Object.keys(OSTATUS).filter(k => k !== o.status).map(k => `<button type="button" class="button ${k === 'work' ? 'button-dark' : 'button-ghost'}" data-ostatus="${k}">${k === 'new' ? 'Вернуть в новые' : k === 'work' ? 'Взять в работу' : 'Закрыть'}</button>`).join('')}
           <p class="form-msg" role="status"></p>
         </div>
@@ -167,6 +168,19 @@
   }));
 
   ordList.addEventListener('click', async e => {
+    const download = e.target.closest('[data-order-download]');
+    if (download) {
+      const card = download.closest('[data-order]'), msg = card.querySelector('.form-msg');
+      download.disabled = true; msg.textContent = 'Готовим файл…'; msg.className = 'form-msg is-info';
+      try {
+        const { order } = await auth.api('/api/admin/orders/' + encodeURIComponent(card.dataset.order));
+        const book = window.ApexOrderExport.createWorkbook(order, products, window.XLSX);
+        window.XLSX.writeFile(book, 'Заказ-' + order.id + '.xlsx');
+        msg.textContent = 'Файл заказа подготовлен.';
+      } catch (err) { if (!fail(err)) { msg.textContent = err.message; msg.className = 'form-msg is-error'; } }
+      finally { download.disabled = false; }
+      return;
+    }
     const b = e.target.closest('[data-ostatus]');
     if (!b) return;
     const card = b.closest('[data-order]');

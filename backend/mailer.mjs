@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import nodemailer from 'nodemailer';
+import { orderAttachment } from './order-xlsx.mjs';
 
 const outboxDir = () => path.join(process.env.REG_DATA_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), 'data'), 'outbox');
 const managers = () => (process.env.MANAGER_EMAILS || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -148,6 +149,7 @@ const orderInfo = o => [
 // Письмо менеджерам и подтверждение клиенту. Заявка уже сохранена — сбой почты только пишем в журнал.
 export async function notifyOrder(o) {
   const info = orderInfo(o);
+  const attachment = orderAttachment(o);
   const jobs = [];
   if (managers().length) jobs.push(send({
     to: managers(), replyTo: o.contact.email,
@@ -159,10 +161,12 @@ export async function notifyOrder(o) {
   else console.warn('[mail] MANAGER_EMAILS не задан — менеджер не получит заявку');
   jobs.push(send({
     to: o.contact.email, replyTo: managers()[0],
+    attachments: [attachment],
     subject: `Заявка ${o.id} принята — APEXWOLT`,
-    text: `Здравствуйте, ${o.contact.name}!\n\nЗаявка ${o.id} для «${o.company.name}» принята. Менеджер подтвердит наличие, цены и сроки.\n\n${orderText(o)}\n\nОтправка заявки не является договором или оплатой.\n\nAPEXWOLT · idea@apexwolt.ru · +79086671194`,
+    text: `Здравствуйте, ${o.contact.name}!\n\nЗаявка ${o.id} для «${o.company.name}» принята. Менеджер подтвердит наличие, цены и сроки.\n\n${orderText(o)}\n\nExcel-файл с товарами, ценами и суммами приложен к письму.\n\nОтправка заявки не является договором или оплатой.\n\nAPEXWOLT · idea@apexwolt.ru · +79086671194`,
     html: layout('Заявка принята', `<p style="font-size:15px;line-height:1.5">Здравствуйте, ${esc(o.contact.name)}!</p>
 <p style="font-size:15px;line-height:1.5">Заявка <b>${esc(o.id)}</b> для «${esc(o.company.name)}» принята. Менеджер подтвердит наличие, цены и сроки.</p>${orderTable(o)}
+<p style="font-size:14px">Во вложении — Excel-файл заказа с вашими ценами и суммами на одном листе.</p>
 <p style="margin-top:18px;font-size:13px;color:#667;line-height:1.5">Отправка заявки не является договором или оплатой.<br>APEXWOLT · idea@apexwolt.ru · +79086671194</p>`)
   }));
   const results = await Promise.allSettled(jobs);

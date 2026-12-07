@@ -166,6 +166,10 @@ for (const c of Object.values(categories)) c.image = withVersion(c.image);
 
 const barcodeMap = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'barcodes.json'), 'utf8'));
 for (const p of products) p.barcodes = [...new Set([...(p.barcodes || []), ...(barcodeMap[p.id] || [])])];
+// Ресурсы для серверного вложения Excel: без себестоимости и коэффициентов.
+fs.copyFileSync(path.join(root, 'assets/js/order-export.js'), path.join(root, 'backend/order-workbook.cjs'));
+fs.copyFileSync(path.join(root, 'assets/vendor/xlsx.full.min.js'), path.join(root, 'backend/xlsx.cjs'));
+fs.writeFileSync(path.join(root, 'backend/product-identifiers.json'), JSON.stringify(Object.fromEntries(products.map(p => [p.sku, { title: p.title, barcodes: p.barcodes }]))));
 const data = { sections, categories, products, novelties: novelties.filter(inNoveltySection) };
 // Старые файлы каталога (PNG и т. п.) удаляем, оставляем только актуальные WebP.
 // Фото каталога, которые заменила галерея из photo-map.json (например, SUMO и сварочные аппараты), тоже удаляются.

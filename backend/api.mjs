@@ -335,6 +335,13 @@ const routes = {
     return { ok: true, orders: (await listOrders()).filter(o => canSeeOrder(s, o, registrations)).map(o => orderView(o, s)) };
   },
 
+  'GET admin/orders/:id': async ({ event, param }) => {
+    const s = await requireRole(event, 'manager');
+    const order = await findOrder(param);
+    if (!order || !canSeeOrder(s, order, s.role === 'admin' ? [] : await listRegistrations())) throw httpError(404, 'Заявка не найдена');
+    return { ok: true, order: orderView(order, s) };
+  },
+
   'POST admin/orders/:id': async ({ event, body, param }) => {
     const s = await requireRole(event, 'manager');
     if (!['new', 'work', 'done'].includes(body.status)) throw httpError(422, 'Неизвестный статус');

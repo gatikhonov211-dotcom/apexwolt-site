@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ref = process.argv[2] || 'HEAD';
 const siteUrl = process.argv[3] || 'https://b2b.apexwoltshop.ru';
 const YC = process.env.YC_BIN || 'yc';
-const FILES = ['index.js', 'api.mjs', 'access.mjs', 'auth.mjs', 'dadata.mjs', 'inn.mjs', 'kv.mjs', 'mailer.mjs', 'store.mjs', 'package.json', 'package-lock.json'];
+const FILES = ['index.js', 'api.mjs', 'order-xlsx.mjs', 'order-workbook.cjs', 'xlsx.cjs', 'product-identifiers.json', 'access.mjs', 'auth.mjs', 'dadata.mjs', 'inn.mjs', 'kv.mjs', 'mailer.mjs', 'store.mjs', 'package.json', 'package-lock.json'];
 
 const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'apex-fn-'));
 for (const f of FILES) fs.writeFileSync(path.join(stage, f), execFileSync('git', ['-C', root, 'show', `${ref}:backend/${f}`]));
