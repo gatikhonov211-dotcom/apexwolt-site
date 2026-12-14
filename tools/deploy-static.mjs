@@ -47,6 +47,14 @@ const files = git('ls-tree', '-r', '-z', '--name-only', ref).toString().split('\
 const token = execFileSync(YC, ['iam', 'create-token'], { encoding: 'utf8' }).trim();
 const auth = { 'X-YaCloud-SubjectToken': token };
 
+const xmlEntities = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' };
+const fromXml = value => value.replace(/&(amp|quot|apos|lt|gt|#(?:x[0-9a-f]+|\d+));/gi, (all, code) => {
+  if (Object.hasOwn(xmlEntities, code)) return xmlEntities[code];
+  if (code[0] !== '#') return all;
+  const number = code.slice(1);
+  return String.fromCodePoint(number[0].toLowerCase() === 'x' ? parseInt(number.slice(1), 16) : Number(number));
+});
+
 async function listRemote() {
   const map = new Map();
   let cont = '';
@@ -54,8 +62,8 @@ async function listRemote() {
     const r = await fetch(`${HOST}/${bucket}?list-type=2${cont ? `&continuation-token=${encodeURIComponent(cont)}` : ''}`, { headers: auth });
     if (!r.ok) throw new Error(`список объектов: ${r.status}`);
     const xml = await r.text();
-    for (const m of xml.matchAll(/<Contents>[\s\S]*?<Key>([^<]+)<\/Key>[\s\S]*?<ETag>"?([^<"]+)"?<\/ETag>[\s\S]*?<\/Contents>/g)) map.set(m[1].replace(/&amp;/g, '&'), m[2].replace(/&quot;/g, ''));
-    cont = /<IsTruncated>true/.test(xml) ? (xml.match(/<NextContinuationToken>([^<]+)</) || [])[1] : '';
+    for (const m of xml.matchAll(/<Contents>[\s\S]*?<Key>([^<]+)<\/Key>[\s\S]*?<ETag>"?([^<"]+)"?<\/ETag>[\s\S]*?<\/Contents>/g)) map.set(fromXml(m[1]), fromXml(m[2]).replace(/^"|"$/g, ''));
+    cont = /<IsTruncated>true/.test(xml) ? fromXml(xml.match(/<NextContinuationToken>([^<]+)</)?.[1] || '') : '';
   } while (cont);
   return map;
 }
