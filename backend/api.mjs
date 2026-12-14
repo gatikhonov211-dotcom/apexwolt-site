@@ -448,6 +448,10 @@ function matchRoute(method, route) {
 }
 
 export async function handler(event) {
+  if (event.requestContext?.apiGateway?.operationContext?.archiveRole === 'agent-response') {
+    try { return await (await import('./archive-relay.mjs')).archiveAgentResponse(event); }
+    catch { return { statusCode: 503, body: '' }; }
+  }
   if (event.requestContext?.eventType) {
     try { return await (await import('./archive-relay.mjs')).archiveSocketEvent(event); }
     catch { return { statusCode: 503, body: '' }; }

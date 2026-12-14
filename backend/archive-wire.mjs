@@ -4,7 +4,7 @@ export const CARD_LIMIT = 1024 * 1024;
 export const SOCKET_PAYLOAD = 96 * 1024;
 const CHUNK_BYTES = 64 * 1024;
 const SEALED_LIMIT = CARD_LIMIT + 28;
-const MAX_CHUNKS = Math.ceil(SEALED_LIMIT / CHUNK_BYTES);
+export const MAX_CHUNKS = Math.ceil(SEALED_LIMIT / CHUNK_BYTES);
 export const documentId = value => typeof value === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(value);
 export const connectionId = value => typeof value === 'string' && /^[\w.-]{1,50}$/.test(value);
 

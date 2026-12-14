@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import WebSocket from 'ws';
 import { getJson, putJson, iamToken } from './kv.mjs';
 import { archiveKey, archiveFrames, connectionId, decryptTransfer, documentId, encryptTransfer, secureEqual,
-  signTransfer, SOCKET_PAYLOAD, TransferBuffer, transferJob, validFrame } from './archive-wire.mjs';
+  signTransfer, MAX_CHUNKS, SOCKET_PAYLOAD, TransferBuffer, transferJob, validFrame } from './archive-wire.mjs';
 
 const CONNECTIONS = 'https://apigateway-connections.api.cloud.yandex.net/apigateways/websocket/v1/connections/';
 const AGENT = 'archive/agent.json';
@@ -50,33 +50,53 @@ export async function archiveOnline() {
   } catch { return false; }
 }
 
+function agentHeader(event) {
+  return Object.entries(event.headers || {}).find(([key]) => key.toLowerCase() === AUTH_HEADER)?.[1];
+}
+
 export async function archiveSocketEvent(event) {
   if (!relayConfigured()) return reply(503);
   const context = event.requestContext || {};
   const id = context.connectionId;
   if (!connectionId(id)) return reply(400);
   const role = context.apiGateway?.operationContext?.archiveRole;
-  if (role !== 'agent' && role !== 'receiver') return reply(403);
+  if (context.eventType !== 'CONNECT' || (role !== 'agent' && role !== 'receiver')) return reply(403);
+  if (!secureEqual(agentHeader(event), credential(role))) return reply(401);
+  if (role === 'agent') await putJson(AGENT, { id, since: Date.now() });
+  return reply(200);
+}
 
-  if (context.eventType === 'CONNECT') {
-    const auth = Object.entries(event.headers || {}).find(([key]) => key.toLowerCase() === AUTH_HEADER)?.[1];
-    if (!secureEqual(auth, credential(role))) return reply(401);
-    if (role === 'agent') await putJson(AGENT, { id, since: Date.now() });
-    return reply(200);
+export async function archiveAgentResponse(event) {
+  if (!relayConfigured()) return reply(503);
+  if (!secureEqual(agentHeader(event), credential('agent'))) return reply(401);
+  if (event.isBase64Encoded || typeof event.body !== 'string' || Buffer.byteLength(event.body) > 1_500_000) return reply(400);
+  let output;
+  try { output = JSON.parse(event.body); }
+  catch { return reply(400); }
+  const ticket = output?.ticket;
+  const job = transferJob(keys().ticket, ticket);
+  if (!job || job.agent !== output.agent) return reply(403);
+  const status = output.status;
+  let frames;
+  if (status) {
+    if (!(status === 'error' || (status === 'saved' && job.method === 'PUT') || (status === 'missing' && job.method === 'GET'))) return reply(400);
+    frames = [{ ticket, status }];
+  } else {
+    const provided = output.frames;
+    if (job.method !== 'GET' || !Array.isArray(provided) || !provided.length || provided.length > MAX_CHUNKS ||
+        !provided.every((frame, index) => frame && validFrame(frame) && frame.count === provided.length && frame.index === index)) return reply(400);
+    frames = provided.map(({ count, index, data }) => ({ ticket, count, index, data }));
   }
-  if (role !== 'agent' || context.eventType !== 'MESSAGE') return reply(403);
-  if (event.isBase64Encoded || typeof event.body !== 'string' || Buffer.byteLength(event.body) > SOCKET_PAYLOAD) return reply(400);
   try {
-    const frame = JSON.parse(event.body);
-    const job = transferJob(keys().ticket, frame?.ticket);
-    if (!job || job.agent !== id) return reply(403);
-    const status = frame.status;
-    if (status === undefined ? job.method !== 'GET' || !validFrame(frame) :
-        !(status === 'error' || (status === 'saved' && job.method === 'PUT') || (status === 'missing' && job.method === 'GET'))) return reply(400);
-    const content = status ? { ticket: frame.ticket, status } : { ticket: frame.ticket, count: frame.count, index: frame.index, data: frame.data };
-    await sendFrame(job.receiver, content);
+    await sendFrames(job.receiver, frames);
     return reply(204);
   } catch { return reply(502); }
+}
+
+async function sendFrames(id, frames) {
+  for (let i = 0; i < frames.length; i += 6) {
+    await Promise.all(frames.slice(i, i + 6).map(frame => sendFrame(id, frame)));
+  }
 }
 
 export async function archiveSocketRequest(id, method, bytes) {
@@ -111,9 +131,7 @@ export async function archiveSocketRequest(id, method, bytes) {
       ticket = signTransfer(signingKey, { request: randomUUID(), agent: agent.id, receiver, id, method, expires: Date.now() + AWAIT_MS });
       try {
         const frames = method === 'GET' ? [{ ticket }] : archiveFrames(ticket, encryptTransfer(transport, ticket, bytes));
-        for (let i = 0; i < frames.length && !finished; i += 6) {
-          await Promise.all(frames.slice(i, i + 6).map(frame => sendFrame(agent.id, frame)));
-        }
+        if (!finished) await sendFrames(agent.id, frames);
       } catch { done(unavailable()); }
     });
     socket.on('message', raw => {

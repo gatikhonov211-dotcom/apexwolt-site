@@ -22,13 +22,14 @@ function readKey(name) {
   return Buffer.from(candidate, 'base64url');
 }
 
-function send(socket, frame) {
-  if (socket.readyState !== WebSocket.OPEN || socket.bufferedAmount > 3 * 1024 * 1024) throw new Error('Нет связи с архивом.');
-  const content = Buffer.from(JSON.stringify(frame));
-  const pieceSize = 24 * 1024;
-  for (let i = 0; i < content.length; i += pieceSize) {
-    socket.send(content.subarray(i, i + pieceSize), { binary: false, fin: i + pieceSize >= content.length });
-  }
+const responseUrl = new URL('/archive-response', 'https://' + endpoint.host);
+
+async function respond(agent, ticket, result) {
+  const response = await fetch(responseUrl, {
+    method: 'POST', headers: { 'x-apex-archive-auth': agentCredential, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ agent, ticket, ...result }), redirect: 'error', signal: AbortSignal.timeout(10_000)
+  });
+  if (!response.ok) throw new Error('Cloud archive link did not confirm delivery.');
 }
 
 let retryDelay = 1000;
@@ -89,8 +90,9 @@ function connect() {
       if (job.method === 'GET') {
         entry.started = true;
         const bytes = await readLocalDocument(job.id);
-        if (!bytes) return send(socket, { ticket, status: 'missing' });
-        for (const response of archiveFrames(ticket, encryptTransfer(transport, ticket, bytes))) send(socket, response);
+        if (!bytes) { await respond(agentId, ticket, { status: 'missing' }); return; }
+        const frames = archiveFrames(ticket, encryptTransfer(transport, ticket, bytes));
+        await respond(agentId, ticket, { frames });
       } else {
         const encrypted = entry.reader.add(frame);
         if (!encrypted) return;
@@ -98,12 +100,12 @@ function connect() {
         const bytes = decryptTransfer(transport, ticket, encrypted);
         try { await writeLocalDocument(job.id, bytes); }
         catch (error) { if (error.code !== 'EEXIST' || !(await readLocalDocument(job.id))?.equals(bytes)) throw error; }
-        send(socket, { ticket, status: 'saved' });
+        await respond(agentId, ticket, { status: 'saved' });
       }
     } catch {
       if (entry) entry.started = true;
       if (socket.readyState === WebSocket.OPEN) {
-        try { send(socket, { ticket, status: 'error' }); } catch { socket.terminate(); }
+        await respond(agentId, ticket, { status: 'error' }).catch(() => {});
       }
     }
   });
