@@ -19,7 +19,7 @@
 
   const field = (id, label, autocomplete) => `
     <div class="field"><label for="${id}">${label}</label>
-      <div class="pw-wrap"><input id="${id}" name="${id}" type="password" autocomplete="${autocomplete}" minlength="8" maxlength="128" required>
+      <div class="pw-wrap"><input id="${id}" name="${id}" type="password" autocomplete="${autocomplete}" minlength="12" maxlength="128" required>
       <button type="button" class="pw-toggle" aria-label="Показать пароль" aria-pressed="false" data-pw-toggle="${id}"></button></div></div>`;
 
   function render(open) {
@@ -34,15 +34,21 @@
           ${open ? `<form id="pw-form" novalidate>
             <input type="email" name="username" autocomplete="username" value="${window.ApexUI.esc(auth.user.email)}" hidden>
             <div class="field-row">${field('pw-new', has ? 'Новый пароль' : 'Пароль', 'new-password')}${field('pw-repeat', 'Повторите пароль', 'new-password')}</div>
-            <p class="admin-note">Не короче 8 символов, не только цифры.</p>
+            <p class="admin-note">От 12 символов. Для сохранения подтвердите вход кодом из письма.</p>
             <p class="form-msg" id="pw-msg" role="alert"></p>
             <div class="pw-actions"><button type="submit" class="button button-dark">${has ? 'Сменить пароль' : 'Сохранить пароль'}</button>
-            ${has ? '<button type="button" class="button button-ghost" id="pw-cancel">Отмена</button>' : ''}</div>
+            ${has ? '<button type="button" class="button button-ghost" id="pw-cancel">Отмена</button>' : ''}<button type="button" class="button button-ghost" id="pw-confirm" hidden>Подтвердить вход по коду</button></div>
           </form>` : `<button type="button" class="button button-ghost" id="pw-open">${has ? 'Сменить пароль' : 'Задать пароль'}</button>`}
         </div>
       </section>`;
     document.getElementById('pw-open')?.addEventListener('click', () => { render(true); document.getElementById('pw-new').focus(); });
     document.getElementById('pw-cancel')?.addEventListener('click', () => render(false));
+    document.getElementById('pw-confirm')?.addEventListener('click', async () => {
+      try {
+        await auth.logout(false);
+        location.replace('login.html?code=1');
+      } catch (error) { document.getElementById('pw-msg').textContent = error.message; }
+    });
     document.getElementById('pw-form')?.addEventListener('submit', submit);
   }
 
@@ -52,14 +58,15 @@
     const msg = document.getElementById('pw-msg');
     const say = (text, kind = 'error') => { msg.textContent = text; msg.className = `form-msg is-${kind}`; };
     const password = form.elements['pw-new'].value;
-    if (password.length < 8) { say('Пароль — не короче 8 символов'); form.elements['pw-new'].focus(); return; }
+    if (password.length < 12) { say('Пароль — не короче 12 символов'); form.elements['pw-new'].focus(); return; }
     if (/^\d+$/.test(password)) { say('Слишком простой пароль — добавьте буквы'); form.elements['pw-new'].focus(); return; }
     if (password !== form.elements['pw-repeat'].value) { say('Пароли не совпадают'); form.elements['pw-repeat'].focus(); return; }
     form.querySelectorAll('button, input').forEach(x => { x.disabled = true; });
     say('Сохраняем…', 'info');
     try {
       const json = await auth.api('/api/auth/password', { method: 'POST', body: { password } });
-      auth.updateUser({ ...auth.user, ...json.user });
+      auth.setSession(json.token, json.user, json.expiresAt);
+      if (auth.isPartner) auth.loadPrices();
       if (location.hash === '#password') history.replaceState(null, '', location.pathname + location.search);
       render(false);
       window.ApexUI.toast('Пароль сохранён — теперь можно входить по email и паролю');
@@ -67,6 +74,7 @@
       if (err.status === 401) { location.replace('login.html'); return; }
       form.querySelectorAll('button, input').forEach(x => { x.disabled = false; });
       say(err.message);
+      if (err.status === 403) document.getElementById('pw-confirm').hidden = false;
     }
   }
 

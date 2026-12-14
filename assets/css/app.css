@@ -790,3 +790,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .manager-access-form input:not([type=checkbox]){width:100%;margin-top:8px}
 .manager-territories{max-height:260px;overflow:auto;display:grid;gap:12px;padding:4px}
 .manager-territories .check{margin:0}
+
+#pf-card-button{align-self:flex-start;cursor:pointer}
+#pf-company-card:focus-visible + #pf-card-button{outline:2px solid var(--blue);outline-offset:3px}
+#pf-card-name{overflow-wrap:anywhere}

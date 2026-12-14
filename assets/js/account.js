@@ -36,9 +36,13 @@
   render(auth.user, null);
   auth.api('/api/me')
     .then(json => { auth.updateUser(json.user); return auth.loadPrices(); })
-    .then(prices => render(auth.user, prices || {}))
+    .then(prices => {
+      if (auth.isPartner) render(auth.user, prices || {});
+      else location.replace('login.html?back=account.html');
+    })
     .catch(err => {
       if (err.status === 401) { location.replace('login.html?back=account.html'); return; }
-      root.innerHTML = `<div class="empty empty-wide"><b>Кабинет временно недоступен</b><span>${esc(err.message)}</span><button type="button" class="button button-dark" onclick="location.reload()">Обновить</button></div>`;
+      root.innerHTML = `<div class="empty empty-wide"><b>Кабинет временно недоступен</b><span>${esc(err.message)}</span><button type="button" class="button button-dark" id="account-reload">Обновить</button></div>`;
+      document.getElementById('account-reload').addEventListener('click', () => location.reload());
     });
 })();

@@ -2,11 +2,13 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://d5d0b6nbhif68m8olkrp.l5v6loqa.apigw.yandexcloud.net http://localhost:8787; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Каталог APEXWOLT — все направления</title>
   <meta name="description" content="Все направления каталога APEXWOLT: аккумуляторный и сетевой инструмент, сварочное, строительное и тепловое оборудование, оснастка, крепёж.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/app.css?v=3eab6644">
+  <link rel="stylesheet" href="assets/css/app.css?v=b89fb6de">
 </head>
 <body data-page="catalog">
   <a class="skip-link" href="#main">К содержимому</a>
@@ -26,32 +28,11 @@
   <div data-slot="footer"></div>
 
   <script src="assets/js/config.js?v=7d4ce63d"></script>
-  <script src="assets/js/auth.js?v=d0ea5df5"></script>
+  <script src="assets/js/auth.js?v=70fb95df"></script>
   <script src="assets/js/data.js?v=e47608b3"></script>
   <script src="assets/js/store.js?v=75b1491a"></script>
-  <script src="assets/js/ui.js?v=14225cd1"></script>
-  <script src="assets/js/order-import.js?v=aa7cffdd"></script>
-  <script>
-    (function () {
-      const { sections, categories, products } = window.APEX_DATA;
-      const { esc, plural } = window.ApexUI;
-      const count = keys => products.filter(p => keys.includes(p.category)).length;
-      document.getElementById('catalog-lead').textContent =
-        `${sections.length} направлений, ${Object.keys(categories).length} категорий и ${products.length} ${plural(products.length, 'позиция', 'позиции', 'позиций')}. Выберите направление или категорию.`;
-      document.getElementById('catalog-index').innerHTML = sections.map(s => {
-        const n = count(s.categories);
-        return `<section class="cat-section" aria-labelledby="sec-${s.key}">
-          <a class="cat-section-head" href="category.html?section=${s.key}">
-            <img src="assets/img/icons/${s.key}.svg" alt="" width="28" height="28">
-            <span><b id="sec-${s.key}">${esc(s.title)}</b><small>${n} ${plural(n, 'товар', 'товара', 'товаров')}</small></span>
-          </a>
-          <ul>${s.categories.map(c => {
-            const k = count([c]);
-            return `<li><a href="category.html?category=${c}">${esc(categories[c].title)}<i>${k}</i></a></li>`;
-          }).join('')}</ul>
-        </section>`;
-      }).join('');
-    })();
-  </script>
+  <script src="assets/js/ui.js?v=78d0bfc9"></script>
+  <script src="assets/js/order-import.js?v=d4bb1a26"></script>
+  <script src="assets/js/catalog-page.js?v=ca9db9de"></script>
 </body>
 </html>

@@ -43,6 +43,7 @@
           <p class="admin-reg-meta">ИНН ${esc(r.company.inn)}${r.company.kpp ? ` · КПП ${esc(r.company.kpp)}` : ''}${r.company.ogrn ? ` · ОГРН ${esc(r.company.ogrn)}` : ''}</p>
           ${r.company.address ? `<p class="admin-reg-meta">${esc(r.company.address)}</p>` : ''}
           <p class="admin-reg-contact"><b>${esc(r.contact.name)}</b>${r.contact.position ? `, ${esc(r.contact.position)}` : ''} · <a class="link" href="mailto:${esc(r.contact.email)}">${esc(r.contact.email)}</a> · <a class="link" href="tel:${esc(r.contact.phone.replace(/[^\d+]/g, ''))}">${esc(r.contact.phone)}</a></p>
+          ${auth.isAdmin && r.companyCard ? `<p><button type="button" class="button button-ghost" data-download-company-card>Скачать карточку предприятия</button><span role="status" class="field-msg" data-card-result></span></p>` : ''}
           ${r.comment ? `<p class="admin-reg-comment">${esc(r.comment)}</p>` : ''}
           ${r.decidedBy ? `<p class="admin-reg-meta">Решение: ${esc(r.decidedBy)}, ${when(r.decidedAt)}</p>` : ''}
         </div>
@@ -107,6 +108,26 @@
     }
   }
 
+  list.addEventListener('click', async e => {
+    const button = e.target.closest('[data-download-company-card]');
+    if (!button || !auth.isAdmin) return;
+    const result = button.parentElement.querySelector('[data-card-result]');
+    const inn = button.closest('[data-inn]').dataset.inn;
+    button.disabled = true;
+    result.textContent = 'Загрузка…';
+    try {
+      const { document: file } = await auth.api('/api/admin/registrations/' + encodeURIComponent(inn) + '/company-card');
+      const bytes = Uint8Array.from(atob(file.data), ch => ch.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: file.type }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      result.textContent = '';
+    } catch (error) { result.textContent = error.message; }
+    finally { button.disabled = false; }
+  });
   list.addEventListener('input', e => { if (['region', 'locality'].includes(e.target.name)) e.target.form.elements.locationConfirmed.checked = false; });
   list.addEventListener('submit', e => { e.preventDefault(); act(e.target, e.submitter?.dataset.action || e.target.querySelector('[type=submit]').dataset.action); });
   list.addEventListener('click', e => { const b = e.target.closest('button[type=button][data-action]'); if (b) act(b.form, b.dataset.action); });

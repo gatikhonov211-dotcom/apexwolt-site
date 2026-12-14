@@ -2,11 +2,13 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://d5d0b6nbhif68m8olkrp.l5v6loqa.apigw.yandexcloud.net http://localhost:8787; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Стать партнёром — APEXWOLT</title>
   <meta name="description" content="Заявка на партнёрство APEXWOLT: персональные цены, закреплённый менеджер, стендовое оборудование.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/app.css?v=3eab6644">
+  <link rel="stylesheet" href="assets/css/app.css?v=b89fb6de">
 </head>
 <body data-page="partner">
   <a class="skip-link" href="#main">К содержимому</a>
@@ -68,6 +70,17 @@
           <div class="field"><label for="pf-comment">Комментарий</label><textarea id="pf-comment" name="comment" rows="3" placeholder="Формат точки продаж, интересующие направления"></textarea></div>
         </fieldset>
 
+        <fieldset id="pf-card-fieldset" hidden disabled>
+          <legend>Карточка предприятия с печатью</legend>
+          <div class="field">
+            <input id="pf-company-card" type="file" name="companyCard" accept=".pdf,.jpg,.jpeg,.png" class="visually-hidden" aria-label="Прикрепить карточку предприятия" aria-describedby="pf-card-help pf-card-name">
+            <label for="pf-company-card" class="button button-ghost" id="pf-card-button">Прикрепить скан</label>
+            <p class="hint" id="pf-card-help">PDF, JPG или PNG до 1 МБ. Файл доступен администратору для проверки реквизитов.</p>
+            <p class="field-msg" id="pf-card-name" role="status" hidden></p>
+            <button type="button" class="link" id="pf-card-remove" hidden>Убрать файл</button>
+          </div>
+        </fieldset>
+
         <label class="check"><input type="checkbox" name="consent" required><span>Согласен на <a href="https://apexwolt-b2b-preview.netlify.app/consent-personal-data.html">обработку персональных данных</a> и с <a href="https://apexwolt-b2b-preview.netlify.app/platform-rules.html">правилами платформы</a></span></label>
         <p class="form-msg" id="pf-msg" role="alert"></p>
         <button type="submit" class="button button-dark button-wide" id="pf-submit">Отправить заявку</button>
@@ -85,11 +98,11 @@
   <div data-slot="footer"></div>
 
   <script src="assets/js/config.js?v=7d4ce63d"></script>
-  <script src="assets/js/auth.js?v=d0ea5df5"></script>
+  <script src="assets/js/auth.js?v=70fb95df"></script>
   <script src="assets/js/data.js?v=e47608b3"></script>
   <script src="assets/js/store.js?v=75b1491a"></script>
-  <script src="assets/js/ui.js?v=14225cd1"></script>
-  <script src="assets/js/order-import.js?v=aa7cffdd"></script>
-  <script src="assets/js/partner.js?v=95a56c9b"></script>
+  <script src="assets/js/ui.js?v=78d0bfc9"></script>
+  <script src="assets/js/order-import.js?v=d4bb1a26"></script>
+  <script src="assets/js/partner.js?v=4dc33f9b"></script>
 </body>
 </html>

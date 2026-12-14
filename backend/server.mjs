@@ -17,9 +17,22 @@ const { handler } = await import('./api.mjs');
 const PORT = Number(process.env.PORT) || 8787;
 http.createServer((req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
-  let body = '';
-  req.on('data', chunk => { body += chunk; if (body.length > 1e5) req.destroy(); });
+  let body = '', size = 0, rejected = false;
+  const limit = url.pathname.startsWith('/api/auth/') ? 4096 : url.pathname === '/api/register' ? 2_000_000 : 250_000;
+  req.setEncoding('utf8');
+  req.on('data', chunk => {
+    if (rejected) return;
+    size += Buffer.byteLength(chunk);
+    if (size > limit) {
+      rejected = true;
+      body = '';
+      res.writeHead(413, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify({ ok: false, error: 'Слишком большой запрос' }));
+      return;
+    }
+    body += chunk;
+  });
   req.on('end', async () => {
+    if (rejected) return;
     const result = await handler({
       httpMethod: req.method,
       path: url.pathname,
@@ -31,7 +44,7 @@ http.createServer((req, res) => {
     res.writeHead(result.statusCode, result.headers);
     res.end(result.statusCode === 204 ? undefined : result.body);
   });
-}).listen(PORT, () => {
+}).listen(PORT, '127.0.0.1', () => {
   const mode = process.env.DADATA_MOCK === '1' ? 'тестовый (без DaData)' : process.env.DADATA_TOKEN ? 'DaData подключена' : 'НЕТ ТОКЕНА DaData — поиск по ИНН недоступен';
   console.log(`[api] http://localhost:${PORT} — режим: ${mode}`);
 });

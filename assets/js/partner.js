@@ -7,6 +7,25 @@
   const formMsg = document.getElementById('pf-msg');
   const findBtn = document.getElementById('pf-find');
   const submitBtn = document.getElementById('pf-submit');
+  const cardInput = f('companyCard');
+  const cardName = document.getElementById('pf-card-name');
+  const cardRemove = document.getElementById('pf-card-remove');
+  const showCard = () => {
+    const file = cardInput.files[0];
+    cardName.textContent = file?.name || '';
+    cardName.hidden = cardRemove.hidden = !file;
+  };
+  cardInput.addEventListener('change', showCard);
+  cardRemove.addEventListener('click', () => { cardInput.value = ''; showCard(); cardInput.focus(); });
+
+  function readCard(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = () => reject(new Error('Не удалось прочитать скан. Выберите файл повторно.'));
+      reader.readAsDataURL(file);
+    });
+  }
 
   // Та же проверка контрольных цифр, что и на сервере (backend/inn.mjs) — без лишних запросов.
   const isValidInn = s => {
@@ -22,6 +41,15 @@
     setMsg(formMsg, 'Онлайн-регистрация скоро заработает. Пока оставьте заявку менеджеру по телефону +7 (933) 023-88-43 или на idea@apexwolt.ru.', 'info');
     findBtn.disabled = true;
     submitBtn.disabled = true;
+  } else {
+    fetch(`${API}/api/health`, { cache: 'no-store', signal: AbortSignal.timeout(5000) })
+      .then(res => res.ok ? res.json() : null)
+      .then(status => {
+        if (status?.features?.companyCard !== true) return;
+        const fieldset = document.getElementById('pf-card-fieldset');
+        fieldset.hidden = fieldset.disabled = false;
+      })
+      .catch(() => { /* Регистрация без скана остаётся доступной. */ });
   }
 
   for (const name of ['region', 'locality']) f(name).addEventListener('input', () => { f('locationConfirmed').checked = false; });
@@ -74,12 +102,22 @@
       target.focus();
       return;
     }
+    const card = cardInput.files[0];
+    if (card && (!/\.(pdf|jpe?g|png)$/i.test(card.name) || !card.size || card.size > 1024 * 1024)) {
+      setMsg(formMsg, 'Выберите PDF, JPG или PNG размером до 1 МБ.');
+      cardInput.focus();
+      return;
+    }
     const payload = Object.fromEntries(['inn', 'companyName', 'kpp', 'ogrn', 'address', 'region', 'locality', 'contactName', 'position', 'email', 'phone', 'comment'].map(k => [k, f(k).value.trim()]));
     payload.consent = f('consent').checked;
     payload.locationConfirmed = f('locationConfirmed').checked;
     submitBtn.disabled = true;
     setMsg(formMsg, 'Отправляем…', 'info');
     try {
+      if (card) {
+        try { payload.companyCard = await readCard(card); }
+        catch (error) { setMsg(formMsg, error.message); return; }
+      }
       const res = await fetch(`${API}/api/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {

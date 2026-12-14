@@ -3,6 +3,7 @@
 // из метаданных функции (заголовок X-YaCloud-SubjectToken, без статических ключей).
 // Локально — файлы в backend/data/kv (или REG_DATA_DIR/kv), каталог в .gitignore: там персональные данные.
 import fs from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,9 +27,9 @@ async function iamToken() {
   return cachedToken.value;
 }
 
-async function s3(method, key, { body, query = '' } = {}) {
+async function s3(method, key, { body, query = '', conditions = {} } = {}) {
   const url = `${HOST}/${process.env.S3_BUCKET}/${key ? safeKey(key) : ''}${query}`;
-  const headers = { 'X-YaCloud-SubjectToken': await iamToken() };
+  const headers = { 'X-YaCloud-SubjectToken': await iamToken(), ...conditions };
   if (body !== undefined) headers['Content-Type'] = 'application/json; charset=utf-8';
   return fetch(url, { method, headers, body, signal: AbortSignal.timeout(10_000) });
 }
@@ -54,6 +55,45 @@ export async function putJson(key, value) {
   const r = await s3('PUT', key, { body });
   if (!r.ok) throw new Error(`Object Storage: запись ${key} — ${r.status}`);
   return value;
+}
+
+// The callback returns {value, result}; omitting value leaves the current document intact.
+// S3 uses conditional writes so concurrent function instances cannot overwrite each other.
+export async function updateJson(key, change) {
+  safeKey(key);
+  if (!useS3()) {
+    const file = path.join(localDir(), key);
+    let previous = null;
+    try { previous = JSON.parse(fs.readFileSync(file, 'utf8')); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+    const update = change(previous);
+    if (Object.hasOwn(update, 'value')) {
+      fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+      const tmp = file + '.' + randomUUID() + '.tmp';
+      try {
+        fs.writeFileSync(tmp, JSON.stringify(update.value), { flag: 'wx', mode: 0o600 });
+        fs.renameSync(tmp, file);
+      } finally {
+        fs.rmSync(tmp, { force: true });
+      }
+    }
+    return update.result;
+  }
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const current = await s3('GET', key);
+    if (!current.ok && current.status !== 404) throw new Error('Object Storage: обновление — ' + current.status);
+    const etag = current.ok ? current.headers.get('etag') : null;
+    if (current.ok && !etag) throw new Error('Object Storage: отсутствует ETag');
+    const update = change(current.ok ? await current.json() : null);
+    if (!Object.hasOwn(update, 'value')) return update.result;
+    const saved = await s3('PUT', key, {
+      body: JSON.stringify(update.value),
+      conditions: etag ? { 'If-Match': etag } : { 'If-None-Match': '*' }
+    });
+    if (saved.ok) return update.result;
+    if (![404, 409, 412].includes(saved.status)) throw new Error('Object Storage: обновление — ' + saved.status);
+  }
+  throw Object.assign(new Error('Слишком много одновременных запросов. Попробуйте снова.'), { status: 429 });
 }
 
 export async function remove(key) {

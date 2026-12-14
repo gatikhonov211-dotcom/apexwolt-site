@@ -20,7 +20,7 @@ function getTransport() {
   else if (process.env.SMTP_HOST) {
     const port = Number(process.env.SMTP_PORT) || 465;
     transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST, port, secure: port === 465,
+      host: process.env.SMTP_HOST, port, secure: port === 465, requireTLS: port !== 465,
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
     });
   }
@@ -29,8 +29,8 @@ function getTransport() {
 
 async function send(message) {
   const t = getTransport();
-  if (!t) { console.warn('[mail] SMTP не настроен — письмо не отправлено:', message.subject); return false; }
-  const info = await t.sendMail({ from: process.env.MAIL_FROM || process.env.SMTP_USER, ...message });
+  if (!t) { console.warn('[mail] SMTP не настроен — письмо не отправлено'); return false; }
+  const info = await t.sendMail({ from: process.env.MAIL_FROM || process.env.SMTP_USER, ...message, disableFileAccess: true, disableUrlAccess: true });
   if (process.env.MAIL_MOCK === '1') {
     fs.mkdirSync(outboxDir(), { recursive: true });
     const name = `${new Date().toISOString().replace(/[:.]/g, '-')}-${Math.random().toString(36).slice(2, 6)}.eml`;
@@ -46,6 +46,7 @@ const rows = r => [
   ['КПП', r.company.kpp],
   ['ОГРН', r.company.ogrn],
   ['Юридический адрес', r.company.address],
+  ['Карточка предприятия', r.companyCard ? 'Приложена к заявке. Доступна администратору в кабинете — ' + siteUrl() + '/admin.html' : ''],
   ['Фактическое расположение', [r.company.region, r.company.locality].filter(Boolean).join(', ')],
   ['Контактное лицо', r.contact.name],
   ['Должность', r.contact.position],
@@ -92,7 +93,7 @@ export async function notifyRegistration(r) {
   else console.warn('[mail] MANAGER_EMAILS не задан — менеджер не получит уведомление');
   jobs.push(send(clientMessage(r)));
   const results = await Promise.allSettled(jobs);
-  for (const x of results) if (x.status === 'rejected') console.error('[mail]', x.reason?.message);
+  for (const x of results) if (x.status === 'rejected') console.error('[mail] Не удалось отправить письмо о регистрации');
   return results.every(x => x.status === 'fulfilled' && x.value);
 }
 
@@ -170,6 +171,6 @@ export async function notifyOrder(o) {
 <p style="margin-top:18px;font-size:13px;color:#667;line-height:1.5">Отправка заявки не является договором или оплатой.<br>APEXWOLT · idea@apexwolt.ru · +79086671194</p>`)
   }));
   const results = await Promise.allSettled(jobs);
-  for (const x of results) if (x.status === 'rejected') console.error('[mail]', x.reason?.message);
+  for (const x of results) if (x.status === 'rejected') console.error('[mail] Не удалось отправить письмо о заказе');
   return results.every(x => x.status === 'fulfilled' && x.value);
 }

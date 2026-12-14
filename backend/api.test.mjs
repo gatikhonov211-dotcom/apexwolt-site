@@ -16,8 +16,8 @@ const { isValidInn } = await import('./inn.mjs');
 const { mapParty, findPartyByInn } = await import('./dadata.mjs');
 const { handler } = await import('./api.mjs');
 
-const call = (method, p, { query, body, origin = 'http://localhost:4180', token } = {}) =>
-  handler({ httpMethod: method, path: p, queryStringParameters: query, body: body && JSON.stringify(body), headers: { origin, ...(token ? { authorization: `Bearer ${token}` } : {}) } })
+const call = (method, p, { query, body, origin = 'http://localhost:4180', token, ip = '192.0.2.1' } = {}) =>
+  handler({ httpMethod: method, path: p, requestContext: { identity: { sourceIp: ip } }, queryStringParameters: query, body: body && JSON.stringify(body), headers: { origin, ...(token ? { authorization: `Bearer ${token}` } : {}) } })
     .then(r => ({ ...r, json: r.body ? JSON.parse(r.body) : null }));
 
 const location = { region: 'Иркутская область', locality: 'г Братск', locationConfirmed: true };
@@ -60,7 +60,10 @@ test('GET /api/company: найдено, не найдено, неверный И
   assert.equal((await call('GET', '/api/company', { query: { inn: '7707083893' } })).statusCode, 404);
   assert.equal((await call('GET', '/api/company', { query: { inn: '123' } })).statusCode, 400);
   const foreign = await call('GET', '/api/company', { query: { inn: '3817050540' }, origin: 'https://evil.example' });
+  assert.equal(foreign.statusCode, 403);
   assert.equal(foreign.headers['Access-Control-Allow-Origin'], undefined);
+  assert.equal(ok.headers['X-Content-Type-Options'], 'nosniff');
+  assert.equal(ok.headers['Cache-Control'], 'no-store');
 });
 
 test('POST /api/register: проверка полей, сохранение, повтор', async () => {
@@ -102,7 +105,10 @@ test('Заявка: письмо менеджерам и подтвержден�
 
 const { issueCode, signToken } = await import('./auth.mjs');
 const login = async email => {
-  const { code } = await issueCode(email, Date.now() + 120_000); // в обход паузы между письмами
+  const { remove } = await import('./kv.mjs');
+  const { emailKey } = await import('./auth.mjs');
+  await remove('codes/' + emailKey(email) + '.json'); // Изолированные тестовые ящики.
+  const { code } = await issueCode(email);
   const r = await call('POST', '/api/auth/verify', { body: { email, code } });
   return r;
 };
@@ -116,7 +122,9 @@ test('Вход: код только менеджеру и одобренному
   const mgr = await call('POST', '/api/auth/request', { body: { email: 'Manager1@example.com' } });
   assert.equal(mgr.statusCode, 200);
   assert.equal(fs.readdirSync(outbox).length, before + 1, 'менеджеру уходит код');
-  assert.equal((await call('POST', '/api/auth/request', { body: { email: 'manager1@example.com' } })).statusCode, 429, 'не чаще раза в минуту');
+  const repeated = await call('POST', '/api/auth/request', { body: { email: 'manager1@example.com' } });
+  assert.deepEqual(repeated.json, stranger.json, 'одинаковый ответ для существующего и неизвестного адреса');
+  assert.equal(fs.readdirSync(outbox).length, before + 1, 'повторное письмо в течение минуты не отправляется');
   assert.equal((await call('POST', '/api/auth/verify', { body: { email: 'manager1@example.com', code: '000000' } })).statusCode, 401);
   const ok = await login('manager1@example.com');
   assert.equal(ok.statusCode, 200);
@@ -169,11 +177,13 @@ test('Менеджер одобряет заявку, партнёр входи�
   const set = await call('POST', '/api/auth/password', { token: partner.json.token, body: { password: 'Secret-pass-1' } });
   assert.equal(set.statusCode, 200);
   assert.equal(set.json.user.hasPassword, true);
+  assert.equal((await call('GET', '/api/me', { token: partner.json.token })).statusCode, 401, 'смена пароля отзывает прежний токен');
   const byPw = await pw('Buyer@Example.ru', 'Secret-pass-1');
   assert.equal(byPw.statusCode, 200);
   assert.equal(byPw.json.user.role, 'partner');
   assert.equal(byPw.json.user.hasPassword, true);
   assert.equal((await call('GET', '/api/prices', { token: byPw.json.token })).statusCode, 200);
+  assert.equal((await call('POST', '/api/auth/password', { token: byPw.json.token, body: { password: 'Changed-pass-1' } })).statusCode, 403, 'смена пароля требует свежего почтового кода');
   const wrong = await pw('buyer@example.ru', 'Secret-pass-2');
   assert.equal(wrong.statusCode, 401);
   assert.equal(wrong.json.error, (await pw('nobody@example.com', 'Secret-pass-1')).json.error, 'одинаковый ответ для чужого адреса');
@@ -183,11 +193,11 @@ test('Менеджер одобряет заявку, партнёр входи�
   assert.equal(fresh.statusCode, 200, 'вход по коду работает и во время паузы');
 
   // менеджер тоже может задать пароль
-  await call('POST', '/api/auth/password', { token: manager, body: { password: 'Manager-pass-1' } });
+  const managerWithPassword = (await call('POST', '/api/auth/password', { token: manager, body: { password: 'Manager-pass-1' } })).json.token;
   assert.equal((await pw('manager2@example.com', 'Manager-pass-1')).json.user.role, 'admin');
 
   // отклонение закрывает доступ уже выданному токену и удаляет пароль
-  await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'reject' } });
+  await call('POST', '/api/admin/registrations/3817050540', { token: managerWithPassword, body: { action: 'reject' } });
   assert.equal((await call('GET', '/api/prices', { token: partner.json.token })).statusCode, 401);
   assert.equal((await pw('buyer@example.ru', 'Secret-pass-1')).statusCode, 401);
 });
@@ -210,7 +220,7 @@ test('Заявка на товары: гость, партнёр (цены сч�
   // партнёр: снова одобрен, цена из закупки × коэффициент, организация — из кабинета, а не из формы
   await call('POST', '/api/admin/registrations/3817050540', { token: manager, body: { action: 'approve', ...location, coefficient: '1,2' } });
   const partner = (await login('buyer@example.ru')).json.token;
-  const p = await call('POST', '/api/orders', { token: partner, body: { ...form, items: [{ ...items[0], retail: 1 }, items[1]], company: 'Подмена', inn: '7707083893' } });
+  const p = await call('POST', '/api/orders', { token: partner, body: { ...form, email: 'other@example.test', items: [{ ...items[0], retail: 1 }, items[1]], company: 'Подмена', inn: '7707083893' } });
   assert.equal(p.statusCode, 201);
   assert.equal(p.json.partner, true);
   assert.equal(p.json.total, Math.round(3118.75 * 1.2) * 2 + 1000, 'цена партнёра с сервера, без закупки — по МРЦ/РРЦ');
@@ -220,6 +230,10 @@ test('Заявка на товары: гость, партнёр (цены сч�
   assert.equal(list.statusCode, 200);
   const mine = list.json.orders.find(o => o.id === p.json.id);
   assert.equal(mine.company.inn, '3817050540');
+  assert.equal(mine.contact.email, form.email, 'персональные цены отправляются на подтверждённый адрес');
+  const related = fs.readdirSync(outbox).map(file => fs.readFileSync(path.join(outbox, file), 'utf8')).filter(mail => mail.includes(p.json.id));
+  assert.ok(related.some(mail => /^To: buyer@example.ru$/m.test(mail.replaceAll('\r', ''))));
+  assert.ok(!related.some(mail => mail.includes('other@example.test')));
   assert.equal(mine.company.locality, location.locality);
   assert.equal(mine.company.locationVerified, true);
   assert.equal(mine.consent, undefined);
@@ -231,9 +245,9 @@ test('Заявка на товары: гость, партнёр (цены сч�
 test('Фактическая территория: обязательна, проверяется менеджером; старые записи сохраняют доступ', async () => {
   const b = { inn: '500100732259', companyName: 'ИП Тест', contactName: 'Тест Покупатель', email: 'locality@example.test', phone: '+7 900 000-00-00', consent: true, ...location };
   for (const patch of [{ region: '' }, { locality: '' }, { locationConfirmed: false }, { region: 'x'.repeat(121) }, { locality: 'x'.repeat(161) }]) {
-    assert.equal((await call('POST', '/api/register', { body: { ...b, ...patch } })).statusCode, 422);
+    assert.equal((await call('POST', '/api/register', { ip: '192.0.2.2', body: { ...b, ...patch } })).statusCode, 422);
   }
-  assert.equal((await call('POST', '/api/register', { body: b })).statusCode, 201);
+  assert.equal((await call('POST', '/api/register', { ip: '192.0.2.2', body: b })).statusCode, 201);
   const manager = (await login('manager1@example.com')).json.token;
   const url = '/api/admin/registrations/500100732259';
   assert.equal((await call('POST', url, { body: { action: 'approve', coefficient: 1.2, ...location } })).statusCode, 401);
@@ -298,9 +312,9 @@ test('Территориальные права: изоляция списков
   assert.equal((await call('GET', '/api/admin/managers', { token })).statusCode, 403);
   assert.equal((await call('POST', '/api/admin/managers', { token, body:{email:'territory@example.test',active:true,territories:[irk]} })).statusCode, 403);
   assert.equal((await call('POST', '/api/admin/registrations/3817050540', { token, body:{action:'update',coefficient:1,...location} })).statusCode, 403);
-  // Подмена роли в подписанном тестовом токене не повышает фактических прав.
-  const fakeAdmin = signToken({sub:'territory@example.test',role:'admin'});
-  assert.equal((await call('GET', '/api/admin/managers', {token:fakeAdmin})).statusCode, 403);
+  // Даже подписанный токен без записи о сессии не получает доступа.
+  const fakeAdmin = signToken({sub:'territory@example.test',role:'admin',sid:'untracked'});
+  assert.equal((await call('GET', '/api/admin/managers', {token:fakeAdmin})).statusCode, 401);
   const empty = (await login('empty@example.test')).json.token;
   assert.equal((await call('GET', '/api/admin/orders', {token:empty})).json.orders.length, 0);
   assert.equal((await call('GET', '/api/admin/registrations', {token:empty})).json.registrations.length, 0);
@@ -315,10 +329,67 @@ test('Территориальные права: изоляция списков
   await grant('territory@example.test', [brat], false);
   assert.equal((await call('GET', '/api/admin/orders', {token})).statusCode, 401);
   assert.equal((await login('territory@example.test')).statusCode, 403);
+  await grant('territory@example.test', [brat]);
+  assert.equal((await call('GET', '/api/admin/orders', { token })).statusCode, 401, 'повторное включение не восстанавливает старую сессию');
   // Управляющий аккаунт нельзя понизить или отключить через форму менеджеров.
   assert.equal((await grant('manager1@example.com', [], false)).statusCode, 422);
   assert.ok((await call('GET', '/api/admin/orders', {token:admin})).json.orders.some(o=>o.id==='AW-261207-A004'));
   const staff = await call('GET','/api/admin/managers',{token:admin});
   assert.equal(staff.statusCode,200);
   assert.ok(staff.json.territories.some(t=>t.locality===brat.locality));
+});
+
+test('Почтовый код расходуется один раз, выход отзывает сессию на сервере', async () => {
+  const email = 'security-admin@example.test';
+  process.env.ADMIN_EMAILS += ',' + email;
+  const { code } = await issueCode(email);
+  const requests = await Promise.all(Array.from({ length: 3 }, () =>
+    call('POST', '/api/auth/verify', { body: { email, code } })));
+  assert.deepEqual(requests.map(r => r.statusCode).sort(), [200, 401, 401]);
+  const signedIn = requests.find(r => r.statusCode === 200).json;
+  assert.ok(signedIn.expiresAt - Date.now() <= 4 * 3600_000);
+  const token = signedIn.token;
+  assert.equal((await call('GET', '/api/me', { token })).statusCode, 200);
+  assert.equal((await call('POST', '/api/auth/logout', { token, body: {} })).statusCode, 200);
+  assert.equal((await call('GET', '/api/me', { token })).statusCode, 401);
+  assert.equal((await call('POST', '/api/orders', { token, body: {} })).statusCode, 401);
+});
+
+test('Облако: условная запись учитывает параллельные проверки одного кода', async () => {
+  const prior = globalThis.fetch;
+  const { checkCode } = await import('./auth.mjs');
+  let object = null, revision = 0, conflicts = 0;
+  const etag = () => '"version-' + revision + '"';
+  process.env.S3_BUCKET = 'mock-security-tests';
+  process.env.YC_IAM_TOKEN = 'mock-token';
+  globalThis.fetch = async (url, request) => {
+    assert.match(url, /^https:\/\/storage\.yandexcloud\.net\/mock-security-tests\/codes\//);
+    if (request.method === 'GET') return object === null
+      ? new Response(null, { status: 404 })
+      : new Response(object, { headers: { ETag: etag() } });
+    assert.equal(request.method, 'PUT');
+    const allowed = object === null ? request.headers['If-None-Match'] === '*' : request.headers['If-Match'] === etag();
+    if (!allowed) {
+      conflicts += 1;
+      return new Response(null, { status: 412 });
+    }
+    revision += 1;
+    object = request.body;
+    return new Response(null, { status: 200 });
+  };
+  try {
+    const localOrigin = { origin: 'https://b2b.apexwoltshop.ru' };
+    assert.equal((await call('GET', '/api/health', localOrigin)).json.features.companyCard, false);
+    const email = 's3-parallel@example.test';
+    const issued = await Promise.all([issueCode(email), issueCode(email)]);
+    const { code } = issued.find(r => r.code);
+    assert.equal(issued.filter(r => r.code).length, 1);
+    const verified = await Promise.all([checkCode(email, code), checkCode(email, code)]);
+    assert.equal(verified.filter(r => r === true).length, 1);
+    assert.ok(conflicts >= 2);
+  } finally {
+    globalThis.fetch = prior;
+    delete process.env.S3_BUCKET;
+    delete process.env.YC_IAM_TOKEN;
+  }
 });

@@ -486,12 +486,12 @@
         <p class="total"><span>${partner ? (loading ? 'Загружаем ваши цены…' : 'Сумма по вашим ценам') : `Ориентир по ${priceKinds(rows.map(r => store.byId(r.id)))}`}${ask ? '*' : ''}</span><b>${money(total)}</b></p>
         <p class="hint">${ask ? '* Без позиций с ценой по запросу. ' : ''}${retail ? '** Ваша цена на эту позицию ещё не загружена — в сумме учтена МРЦ/РРЦ. ' : ''}Итоговые цены и сроки подтвердит менеджер. Отправка заявки не является договором или оплатой.</p>
         <form class="request-form" id="request-form" novalidate>
-          ${partner ? `<p class="rq-account">Данные организации подставлены из кабинета. Контакт для этой заявки можно изменить.</p>` : ''}
+          ${partner ? `<p class="rq-account">Подтверждение с персональными ценами придёт на email вашего аккаунта.</p>` : ''}
           <div class="field"><label for="rq-company">Организация</label><input id="rq-company" name="company" autocomplete="organization" required${val(c.name)}${lock}></div>
           <div class="field"><label for="rq-inn">ИНН</label><input id="rq-inn" name="inn" inputmode="numeric" pattern="\\d{10}|\\d{12}" required${val(c.inn)}${lock}></div>
           <div class="field"><label for="rq-name">Контактное лицо</label><input id="rq-name" name="name" autocomplete="name" required${val(c.contact)}></div>
           <div class="field"><label for="rq-phone">Телефон</label><input id="rq-phone" name="phone" type="tel" autocomplete="tel" required${val(c.phone)}></div>
-          <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required${val(partner ? c.email || auth.user.email : '')}></div>
+          <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required${val(partner ? auth.user.email : '')}${partner ? ' readonly' : ''}></div>
           <div class="field"><label for="rq-comment">Комментарий</label><textarea id="rq-comment" name="comment" rows="2" placeholder="Сроки, адрес доставки, вопросы"></textarea></div>
           <label class="check"><input type="checkbox" name="consent" required><span>Согласен на <a href="${MAIN_SITE}/consent-personal-data.html">обработку персональных данных</a> и с <a href="${MAIN_SITE}/request-terms.html">условиями заявки</a></span></label>
           <p class="form-msg" role="alert"></p>
@@ -707,4 +707,7 @@
 
   window.ApexUI = { esc, money, plural, icon, summary, specPair, stockLabel, priceBlock, priceMain, partnerLine, refreshRequest, productCard, productUrl, imageOf, toast, findProducts, sectionOf, videoBlock, docsBlock, priceKind, priceKinds, reduceMotion, PLACEHOLDER };
   document.querySelectorAll('[data-docs-block]').forEach(el => { el.outerHTML = docsBlock(); });
+
+  const videoBlockSlot = page === 'about' ? document.querySelector('[data-video-block]') : null;
+  if (videoBlockSlot) videoBlockSlot.outerHTML = videoBlock();
 })();

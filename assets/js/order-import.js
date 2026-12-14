@@ -67,7 +67,7 @@
     if (window.XLSX) return Promise.resolve(window.XLSX);
     if (!library) library = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'assets/vendor/xlsx.full.min.js';
+      script.src = 'assets/vendor/xlsx.full.min.js?v=56e27b47';
       script.onload = () => window.XLSX ? resolve(window.XLSX) : reject(new Error('Не удалось прочитать Excel.'));
       script.onerror = () => { library = null; script.remove(); reject(new Error('Не удалось загрузить обработчик Excel. Выберите файл ещё раз.')); };
       document.head.append(script);

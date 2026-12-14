@@ -7,7 +7,8 @@
 //   POST /api/auth/request   {email}         — код входа на почту (партнёр после одобрения или менеджер)
 //   POST /api/auth/verify    {email, code}   — токен сессии
 //   POST /api/auth/login     {email, password} — вход по паролю (если пользователь его задал)
-//   POST /api/auth/password  {password}      — задать или сменить пароль (нужен вход)
+//   POST /api/auth/password  {password}      — сменить пароль после подтверждения почтовым кодом
+//   POST /api/auth/logout                   — отозвать действующую сессию
 //   GET  /api/me                             — кто вошёл
 //   GET  /api/prices                         — цены партнёра: закупка × коэффициент организации
 //   GET  /api/admin/registrations            — заявки (менеджер)
@@ -18,27 +19,34 @@
 //   GET  /api/admin/orders                   — заявки на товары (менеджер)
 //   POST /api/admin/orders/<номер>  {status} — статус заявки: new | work | done
 import crypto from 'node:crypto';
+import { isIP } from 'node:net';
+import { companyCardAvailable, saveCompanyCard, getCompanyCard } from './company-documents.mjs';
 import { staffOf, listManagers, saveManager, managerRecord, territoryKey, validTerritory, canSeeCompany, canSeeOrder, orderView } from './access.mjs';
 import { isValidInn } from './inn.mjs';
 import { findPartyByInn, MOCK_PARTIES } from './dadata.mjs';
 import { findRegistrationByInn, getRegistration, saveRegistration, listRegistrations, getUser, saveUser, removeUser, getCosts, saveCosts, saveOrder, listOrders, findOrder } from './store.mjs';
 import { notifyRegistration, sendLoginCode, sendAccessGranted, notifyOrder } from './mailer.mjs';
-import { normalizeEmail, emailKey, adminEmails, issueCode, checkCode, signToken, verifyToken, passwordProblem, hasPassword, setPassword, checkPassword, removePassword } from './auth.mjs';
+import { normalizeEmail, isValidEmail, emailKey, adminEmails, issueCode, checkCode, createSession, trackedSession, revokeSession, revokeSessions, verifiedRecently, passwordProblem, hasPassword, setPassword, checkPassword, removePassword } from './auth.mjs';
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\+?[\d\s()-]{10,20}$/;
 export const COEFFICIENT_MIN = 0.5;
 export const COEFFICIENT_MAX = 5;
 
-const allowedOrigins = () => (process.env.ALLOWED_ORIGINS || 'http://localhost:4180,https://b2b.apexwoltshop.ru,http://b2b.apexwoltshop.ru')
-  .split(',').map(s => s.trim()).filter(Boolean);
+const allowedOrigins = () => (process.env.ALLOWED_ORIGINS || 'http://localhost:4180,https://b2b.apexwoltshop.ru')
+  .split(',').map(s => s.trim()).filter(s => s.startsWith('https://') || (!process.env.S3_BUCKET && /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(s)));
 
 const reply = (statusCode, body, origin) => ({
   statusCode,
   headers: {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
-    ...(origin && allowedOrigins().includes(origin) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {}),
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+    ...(process.env.S3_BUCKET ? { 'Strict-Transport-Security': 'max-age=31536000' } : {}),
+    Vary: 'Origin',
+    ...(origin && allowedOrigins().includes(origin) ? { 'Access-Control-Allow-Origin': origin } : {}),
     'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '600'
@@ -51,24 +59,36 @@ const httpError = (status, message, extra) => Object.assign(new Error(message), 
 // Защита лимита DaData и почты от перебора: кеш ответов и ограничение частоты по IP (в памяти экземпляра).
 const cache = new Map();
 const hits = new Map();
+let nextSweep = 0;
 const tooMany = (ip, bucket, limit) => {
   const now = Date.now();
-  const id = `${bucket}:${ip}`;
-  const list = (hits.get(id) || []).filter(t => now - t < 60_000);
-  list.push(now);
-  hits.set(id, list);
-  return list.length > limit;
+  if (now >= nextSweep) {
+    for (const [key, entry] of hits) if (entry.until <= now) hits.delete(key);
+    nextSweep = now + 60_000;
+  }
+  const id = bucket + ':' + ip;
+  let entry = hits.get(id);
+  if (!entry || entry.until <= now) {
+    if (hits.size >= 10_000 && !entry) return true;
+    entry = { count: 0, until: now + 60_000 };
+    hits.set(id, entry);
+  }
+  if (entry.count >= limit) return true;
+  entry.count += 1;
+  return false;
 };
 
 async function lookupCompany(inn) {
-  if (cache.has(inn)) return cache.get(inn);
+  const cached = cache.get(inn);
+  if (cached?.until > Date.now()) return cached.party;
   let party;
   if (process.env.DADATA_MOCK === '1') party = MOCK_PARTIES[inn] || null;
   else {
     if (!process.env.DADATA_TOKEN) throw Object.assign(new Error('Сервис поиска по ИНН не настроен'), { code: 'config' });
     party = await findPartyByInn(inn, process.env.DADATA_TOKEN);
   }
-  cache.set(inn, party);
+  if (cache.size >= 500) cache.delete(cache.keys().next().value);
+  cache.set(inn, { party, until: Date.now() + 15 * 60_000 });
   return party;
 }
 
@@ -90,23 +110,33 @@ function validateRegistration(b) {
   if (!isValidInn(inn)) errors.inn = 'Проверьте ИНН: 10 цифр для организации или 12 для ИП';
   if (clean(b.companyName).length < 2) errors.companyName = 'Укажите название организации';
   if (clean(b.contactName).length < 2) errors.contactName = 'Укажите контактное лицо';
-  if (!EMAIL_RE.test(clean(b.email))) errors.email = 'Проверьте email';
+  if (!isValidEmail(normalizeEmail(b.email))) errors.email = 'Проверьте email';
   if (!PHONE_RE.test(clean(b.phone))) errors.phone = 'Проверьте телефон';
   if (b.consent !== true) errors.consent = 'Нужно согласие на обработку персональных данных';
   return errors;
 }
 
 // Кто вошёл: токен + актуальные права (менеджер из MANAGER_EMAILS, партнёр — одобренная организация).
-async function sessionOf(event) {
-  const auth = event.headers?.authorization || event.headers?.Authorization || '';
-  const payload = verifyToken(auth.replace(/^Bearer\s+/i, ''));
-  if (!payload) return null;
-  if (['admin', 'manager'].includes(payload.role)) return staffOf(payload.sub);
-  const user = await getUser(emailKey(payload.sub));
+async function identityOf(email) {
+  const staff = await staffOf(email);
+  if (staff) return staff;
+  const user = await getUser(emailKey(email));
   if (!user) return null;
   const reg = await getRegistration(user.inn);
-  if (!reg || reg.status !== 'approved') return null;
-  return { role: 'partner', email: payload.sub, registration: reg };
+  if (!reg || reg.status !== 'approved' || normalizeEmail(reg.contact.email) !== email) return null;
+  return { role: 'partner', email, registration: reg };
+}
+
+function bearer(event) {
+  const auth = event.headers?.authorization || event.headers?.Authorization || '';
+  return /^Bearer\s+(\S+)$/i.exec(auth)?.[1];
+}
+
+async function sessionOf(event) {
+  const grant = await trackedSession(bearer(event));
+  if (!grant) return null;
+  const identity = await identityOf(grant.sub);
+  return identity?.role === grant.role ? { ...identity, grant } : null;
 }
 
 const requireRole = async (event, role) => {
@@ -125,12 +155,12 @@ const publicCompany = reg => ({
 const userView = async s => ({ role: s.role, email: s.email, territories: s.territories || [], company: s.registration ? publicCompany(s.registration) : null, hasPassword: await hasPassword(s.email) });
 
 // Выдать токен после проверки кода или пароля: права (менеджер / одобренный партнёр) проверяются заново.
-async function startSession(email) {
-  const role = (await staffOf(email))?.role || 'partner';
-  const token = signToken({ sub: email, role });
-  const session = await sessionOf({ headers: { authorization: `Bearer ${token}` } });
-  if (!session) throw httpError(403, 'Доступ к кабинету закрыт — свяжитесь с менеджером');
-  return { ok: true, token, user: await userView(session) };
+async function startSession(email, method, passwordHash) {
+  const identity = await identityOf(email);
+  if (!identity) throw httpError(403, 'Доступ к кабинету закрыт — свяжитесь с менеджером');
+  const session = await createSession(email, identity.role, method, passwordHash);
+  if (!session) throw httpError(401, 'Войдите заново');
+  return { ok: true, ...session, user: await userView(identity) };
 }
 
 const coefficientOf = v => {
@@ -139,7 +169,7 @@ const coefficientOf = v => {
 };
 
 const routes = {
-  'GET health': async () => ({ ok: true }),
+  'GET health': async () => ({ ok: true, features: { companyCard: companyCardAvailable() } }),
 
   'GET admin/managers': async ({ event }) => {
     await requireRole(event, 'admin');
@@ -152,12 +182,13 @@ const routes = {
   'POST admin/managers': async ({ event, body }) => {
     const s = await requireRole(event, 'admin');
     const email = normalizeEmail(body.email);
-    if (!EMAIL_RE.test(email) || email.length > 254 || adminEmails().includes(email)) throw httpError(422, 'Укажите email менеджера; доступ администратора здесь не меняется');
+    if (!isValidEmail(email) || adminEmails().includes(email)) throw httpError(422, 'Укажите email менеджера; доступ администратора здесь не меняется');
     if (typeof body.active !== 'boolean' || !Array.isArray(body.territories) || body.territories.length > 100 || !body.territories.every(validTerritory)) throw httpError(422, 'Проверьте список территорий (не больше 100) и статус доступа');
     const territories = [...new Map(body.territories.map(t => { const v = { region: t.region.trim(), locality: t.locality.trim() }; return [territoryKey(v), v]; })).values()];
     const prev = await managerRecord(email);
     const record = { email, name: clean(body.name).slice(0, 120), active: body.active, territories, createdAt: prev?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), updatedBy: s.email };
     await saveManager(record);
+    if (!record.active) await revokeSessions(email);
     return { ok: true, manager: record };
   },
 
@@ -171,11 +202,12 @@ const routes = {
   },
 
   'POST register': async ({ body, ip }) => {
+    if (tooMany(ip, 'register', 8)) throw httpError(429, 'Слишком много заявок, попробуйте через минуту');
     const errors = validateRegistration(body);
     if (Object.keys(errors).length) throw httpError(422, 'Проверьте поля формы', { errors });
     const inn = clean(body.inn);
     const existing = await findRegistrationByInn(inn);
-    if (existing) throw httpError(409, 'Заявка для этой организации уже подана — менеджер свяжется с вами', { status: existing.status });
+    if (existing) throw httpError(409, 'Заявка для этой организации уже подана — свяжитесь с менеджером');
     const record = {
       id: `REG-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
       createdAt: new Date().toISOString(),
@@ -187,23 +219,28 @@ const routes = {
       consent: { personalData: true, at: new Date().toISOString(), ip },
       coefficient: null // ставит менеджер при одобрении
     };
+    if (Object.hasOwn(body, 'companyCard')) {
+      if (tooMany(ip, 'company-card', 10)) throw httpError(429, 'Слишком много попыток загрузки. Попробуйте через минуту.');
+      record.companyCard = await saveCompanyCard(body.companyCard);
+    }
     await saveRegistration(record);
     console.log(`[register] новая заявка ${record.id}`);
-    await notifyRegistration(record).catch(e => console.error('[mail]', e.message));
+    await notifyRegistration(record).catch(() => console.error('[mail] Не удалось отправить письмо о регистрации'));
     return { httpStatus: 201, ok: true, id: record.id, status: record.status };
   },
 
   'POST auth/request': async ({ body, ip }) => {
     const email = normalizeEmail(body.email);
-    if (!EMAIL_RE.test(email)) throw httpError(422, 'Проверьте email');
+    if (!isValidEmail(email)) throw httpError(422, 'Проверьте email');
     if (tooMany(ip, 'auth', 10)) throw httpError(429, 'Слишком много запросов, попробуйте через минуту');
     // Код уходит только менеджеру или одобренному партнёру; ответ одинаковый, чтобы не раскрывать, кто зарегистрирован.
     const allowed = Boolean(await staffOf(email)) || Boolean(await getUser(emailKey(email)));
     if (allowed) {
       const res = await issueCode(email);
-      if (res.wait) throw httpError(429, `Код уже отправлен. Повторно — через ${res.wait} с`);
-      const sent = await sendLoginCode(email, res.code);
-      if (!sent) throw Object.assign(new Error('Почта временно недоступна'), { code: 'config' });
+      if (res.code) {
+        const sent = await sendLoginCode(email, res.code).catch(() => false);
+        if (!sent) console.warn('[mail] Не удалось отправить код входа');
+      }
     }
     return { ok: true, message: 'Если адрес подключён к кабинету, на него придёт код. Проверьте почту и папку «Спам».' };
   },
@@ -211,32 +248,39 @@ const routes = {
   'POST auth/verify': async ({ body, ip }) => {
     const email = normalizeEmail(body.email);
     const code = clean(body.code);
-    if (!EMAIL_RE.test(email) || !/^\d{6}$/.test(code)) throw httpError(422, 'Введите 6 цифр из письма');
+    if (!isValidEmail(email) || !/^\d{6}$/.test(code)) throw httpError(422, 'Введите 6 цифр из письма');
     if (tooMany(ip, 'verify', 20)) throw httpError(429, 'Слишком много попыток, подождите минуту');
     const result = await checkCode(email, code);
     if (result !== true) throw httpError(401, result);
-    return startSession(email);
+    return startSession(email, 'email');
   },
 
   'POST auth/login': async ({ body, ip }) => {
     const email = normalizeEmail(body.email);
-    const password = String(body.password ?? '');
-    if (!EMAIL_RE.test(email) || !password) throw httpError(422, 'Введите email и пароль');
+    const password = typeof body.password === 'string' ? body.password : '';
+    if (!isValidEmail(email) || !password) throw httpError(422, 'Введите email и пароль');
     if (password.length > 256) throw httpError(401, 'Неверный email или пароль');
     if (tooMany(ip, 'login', 20)) throw httpError(429, 'Слишком много попыток, подождите минуту');
     const result = await checkPassword(email, password);
-    if (result !== true) throw httpError(401, result);
-    return startSession(email);
+    if (result.error) throw httpError(401, result.error);
+    return startSession(email, 'password', result.hash);
   },
 
   'POST auth/password': async ({ event, body }) => {
     const s = await sessionOf(event);
     if (!s) throw httpError(401, 'Войдите заново');
+    if (!verifiedRecently(s.grant)) throw httpError(403, 'Для смены пароля подтвердите вход кодом из письма.');
     const problem = passwordProblem(body.password);
     if (problem) throw httpError(422, problem);
-    await setPassword(s.email, body.password);
-    console.log(`[auth] пароль задан (${s.role})`);
-    return { ok: true, user: await userView(s) };
+    const session = await setPassword(s.grant, body.password);
+    if (!session) throw httpError(401, 'Войдите заново');
+    return { ok: true, ...session, user: await userView(s) };
+  },
+
+  'POST auth/logout': async ({ event }) => {
+    const grant = await trackedSession(bearer(event));
+    if (grant) await revokeSession(grant);
+    return { ok: true };
   },
 
   'GET me': async ({ event }) => {
@@ -249,7 +293,7 @@ const routes = {
     const s = await requireRole(event, 'partner');
     const k = s.registration.coefficient;
     const { costs, updatedAt } = await getCosts();
-    const prices = {};
+    const prices = Object.create(null);
     if (k) for (const [sku, cost] of Object.entries(costs)) prices[sku] = Math.round(cost * k);
     return { ok: true, prices, updatedAt, ready: Boolean(k) && Object.keys(prices).length > 0 };
   },
@@ -258,6 +302,15 @@ const routes = {
     const s = await requireRole(event, 'manager');
     const registrations = (await listRegistrations()).filter(r => canSeeCompany(s, r.company));
     return { ok: true, registrations: s.role === 'admin' ? registrations : registrations.map(({ id, createdAt, status, company, contact, comment }) => ({ id, createdAt, status, company, contact, comment })) };
+  },
+
+  'GET admin/registrations/:inn/company-card': async ({ event, param }) => {
+    await requireRole(event, 'admin');
+    const reg = await getRegistration(param);
+    if (!reg?.companyCard?.id) throw httpError(404, 'Карточка предприятия не прикреплена');
+    const document = await getCompanyCard(reg.companyCard.id, param);
+    if (!document) throw httpError(404, 'Файл карточки не найден в архиве');
+    return { ok: true, document };
   },
 
   'POST admin/registrations/:inn': async ({ event, body, param }) => {
@@ -273,24 +326,30 @@ const routes = {
       const errors = locationErrors(body);
       if (Object.keys(errors).length) throw httpError(422, 'Проверьте территорию компании', { errors });
       Object.assign(reg.company, { region: clean(body.region), locality: clean(body.locality), locationVerifiedAt: now, locationVerifiedBy: s.email });
+      const assigned = await getUser(key);
+      if (assigned && assigned.inn !== reg.company.inn) throw httpError(409, 'Этот email уже привязан к другой организации');
       const wasApproved = reg.status === 'approved';
       Object.assign(reg, { status: 'approved', coefficient: k, decidedAt: wasApproved ? reg.decidedAt : now, decidedBy: wasApproved ? reg.decidedBy : s.email, updatedAt: now });
       await saveRegistration(reg);
       await saveUser(key, { email: reg.contact.email, inn: reg.company.inn, role: 'partner' });
-      if (!wasApproved) await sendAccessGranted(reg).catch(e => console.error('[mail]', e.message));
+      if (!wasApproved) await sendAccessGranted(reg).catch(() => console.error('[mail] Не удалось отправить письмо об одобрении'));
     } else if (action === 'reject') {
       Object.assign(reg, { status: 'rejected', decidedAt: now, decidedBy: s.email, updatedAt: now });
       await saveRegistration(reg);
-      await removeUser(key);
-      await removePassword(reg.contact.email);
+      const assigned = await getUser(key);
+      if (assigned?.inn === reg.company.inn) {
+        await removeUser(key);
+        if (!await staffOf(reg.contact.email)) await removePassword(reg.contact.email);
+      }
     } else throw httpError(422, 'Неизвестное действие');
-    console.log(`[admin] ${s.email}: ${action} ${reg.id}`);
+    console.log(`[admin] ${action} ${reg.id}`);
     return { ok: true, registration: reg };
   },
 
   'POST orders': async ({ event, body, ip }) => {
     if (tooMany(ip, 'order', 5)) throw httpError(429, 'Слишком много заявок подряд — подождите минуту');
     const s = await sessionOf(event);
+    if (bearer(event) && !s) throw httpError(401, 'Войдите заново');
     const partner = s?.role === 'partner' ? s : null;
     const errors = {};
     const items = Array.isArray(body.items) ? body.items.slice(0, 300).map(it => ({
@@ -305,16 +364,16 @@ const routes = {
       : { name: clean(body.company).slice(0, 300), inn: clean(body.inn) };
     if (!partner && company.name.length < 2) errors.company = 'Укажите организацию';
     if (!partner && !isValidInn(company.inn)) errors.inn = 'Проверьте ИНН: 10 цифр для организации или 12 для ИП';
-    const contact = { name: clean(body.name).slice(0, 200), phone: clean(body.phone).slice(0, 40), email: normalizeEmail(body.email) };
+    const contact = { name: clean(body.name).slice(0, 200), phone: clean(body.phone).slice(0, 40), email: partner?.email || normalizeEmail(body.email) };
     if (contact.name.length < 2) errors.name = 'Укажите контактное лицо';
     if (!PHONE_RE.test(contact.phone)) errors.phone = 'Проверьте телефон';
-    if (!EMAIL_RE.test(contact.email)) errors.email = 'Проверьте email';
+    if (!isValidEmail(contact.email)) errors.email = 'Проверьте email';
     if (body.consent !== true) errors.consent = 'Нужно согласие на обработку данных';
     if (Object.keys(errors).length) throw httpError(422, Object.values(errors)[0], { errors });
     // Цены партнёра — только с сервера: закупочная стоимость × коэффициент организации.
     const k = partner?.registration.coefficient || null;
     const { costs } = k ? await getCosts() : { costs: {} };
-    for (const it of items) it.partnerPrice = k && costs[it.sku] ? Math.round(costs[it.sku] * k) : null;
+    for (const it of items) it.partnerPrice = k && Object.hasOwn(costs, it.sku) && costs[it.sku] ? Math.round(costs[it.sku] * k) : null;
     const total = items.reduce((sum, it) => sum + (it.partnerPrice ?? it.retail ?? 0) * it.qty, 0);
     const now = new Date();
     const order = {
@@ -325,7 +384,7 @@ const routes = {
     };
     await saveOrder(order);
     console.log(`[order] ${order.id}: ${items.length} поз., партнёр: ${order.partner}`);
-    const mailed = await notifyOrder(order).catch(e => { console.error('[mail]', e.message); return false; });
+    const mailed = await notifyOrder(order).catch(() => { console.error('[mail] Не удалось отправить письмо о заказе'); return false; });
     return { httpStatus: 201, ok: true, id: order.id, total, partner: order.partner, mailed };
   },
 
@@ -360,23 +419,26 @@ const routes = {
 
   'PUT admin/costs': async ({ event, body }) => {
     const s = await requireRole(event, 'admin');
-    const input = body.costs && typeof body.costs === 'object' ? body.costs : null;
+    const input = body.costs && typeof body.costs === 'object' && !Array.isArray(body.costs) ? body.costs : null;
     if (!input) throw httpError(422, 'Нет данных о закупочной стоимости');
-    const costs = {};
+    const costs = Object.create(null);
     for (const [sku, v] of Object.entries(input)) {
       const n = Number(String(v).replace(/\s/g, '').replace(',', '.'));
-      if (clean(sku) && Number.isFinite(n) && n > 0) costs[clean(sku)] = Math.round(n * 100) / 100;
+      const key = clean(sku);
+      if (key && key.length <= 60 && !['__proto__', 'constructor', 'prototype'].includes(key) && Number.isFinite(n) && n > 0 && n <= 1_000_000_000) costs[key] = Math.round(n * 100) / 100;
     }
     const count = Object.keys(costs).length;
     if (!count) throw httpError(422, 'В файле не найдено ни одной цены');
     const doc = { costs, count, updatedAt: new Date().toISOString(), updatedBy: s.email, source: clean(body.source).slice(0, 200) };
     await saveCosts(doc);
-    console.log(`[admin] ${s.email}: закупочная стоимость, ${count} позиций`);
+    console.log(`[admin] закупочная стоимость, ${count} позиций`);
     return { ok: true, count, updatedAt: doc.updatedAt };
   }
 };
 
 function matchRoute(method, route) {
+  const card = route.match(/^admin\/registrations\/(\d{10}|\d{12})\/company-card$/);
+  if (method === 'GET' && card) return { fn: routes['GET admin/registrations/:inn/company-card'], param: card[1] };
   if (routes[`${method} ${route}`]) return { fn: routes[`${method} ${route}`] };
   const m = route.match(/^admin\/registrations\/(\d{10}|\d{12})$/);
   if (m && routes[`${method} admin/registrations/:inn`]) return { fn: routes[`${method} admin/registrations/:inn`], param: m[1] };
@@ -391,7 +453,9 @@ export async function handler(event) {
   const path = (event.url || event.path || '').split('?')[0].replace(/\/+$/, '');
   const route = path.replace(/^.*?\/api\/?/, '');
   const query = event.queryStringParameters || {};
-  const ip = event.requestContext?.identity?.sourceIp || event.headers?.['x-forwarded-for'] || 'local';
+  const sourceIp = event.requestContext?.identity?.sourceIp;
+  const ip = typeof sourceIp === 'string' && isIP(sourceIp) ? sourceIp : 'unknown';
+  if (origin && !allowedOrigins().includes(origin)) return reply(403, { ok: false, error: 'Источник запроса запрещён' }, origin);
 
   if (method === 'OPTIONS') return reply(204, {}, origin);
   const match = matchRoute(method, route);
@@ -401,8 +465,10 @@ export async function handler(event) {
     let body = {};
     if (method === 'POST' || method === 'PUT') {
       const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body || '{}';
-      if (raw.length > 2_000_000) throw httpError(413, 'Слишком большой запрос');
+      const limit = route.startsWith('auth/') ? 4096 : route === 'register' ? 2_000_000 : 250_000;
+      if (Buffer.byteLength(raw) > limit) throw httpError(413, 'Слишком большой запрос');
       try { body = JSON.parse(raw || '{}'); } catch { throw httpError(400, 'Некорректный запрос'); }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) throw httpError(400, 'Некорректный запрос');
     }
     const result = await match.fn({ event, query, body, ip, param: match.param });
     const { httpStatus = 200, ...rest } = result;
@@ -410,7 +476,7 @@ export async function handler(event) {
   } catch (e) {
     if (e.status) return reply(e.status, { ok: false, error: e.message, ...(e.extra || {}) }, origin);
     const status = e.code === 'config' ? 503 : 502;
-    console.error('[api]', e.message);
+    console.error('[api]', method, match.param ? 'protected resource' : route, status);
     return reply(status, { ok: false, error: e.code === 'config' ? e.message : 'Сервис временно недоступен, попробуйте позже' }, origin);
   }
 }

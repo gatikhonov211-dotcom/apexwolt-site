@@ -10,9 +10,10 @@
   const emailMsg = document.getElementById('lg-email-msg');
   const codeMsg = document.getElementById('lg-code-msg');
   const resend = document.getElementById('lg-resend');
-  const back = new URLSearchParams(location.search).get('back');
+  const params = new URLSearchParams(location.search);
+  const back = params.get('back');
+  const confirmByCode = params.get('code') === '1';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const LAST = 'apex.auth.lastEmail';
   let email = '';
   let timer;
 
@@ -20,16 +21,13 @@
 
   const say = (el, text, kind = 'error') => { el.textContent = text; el.className = `form-msg is-${kind}`; };
   const busy = (form, on) => form.querySelectorAll('button, input').forEach(x => { x.disabled = on; });
-  const remember = value => { try { localStorage.setItem(LAST, value); } catch { /* приватный режим */ } };
-  const lastEmail = (() => { try { return localStorage.getItem(LAST) || ''; } catch { return ''; } })();
 
   function enter(json, msgEl) {
-    auth.setSession(json.token, json.user);
-    remember(json.user.email);
+    auth.setSession(json.token, json.user, json.expiresAt);
     say(msgEl, 'Готово, открываем кабинет…', 'ok');
     const safeBack = back && /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(back) ? back : null;
     const home = ['manager', 'admin'].includes(json.user.role) ? 'admin.html' : 'account.html';
-    location.replace(!json.user.hasPassword ? `${home}#password` : ['manager', 'admin'].includes(json.user.role) ? home : safeBack || home);
+    location.replace(!json.user.hasPassword || (confirmByCode && msgEl === codeMsg) ? `${home}#password` : ['manager', 'admin'].includes(json.user.role) ? home : safeBack || home);
   }
 
   // Переключение способов входа; введённый email переносится между формами.
@@ -45,7 +43,8 @@
   document.querySelectorAll('[data-to-pass]').forEach(b => b.addEventListener('click', () => show(passForm)));
 
   /* ---------- пароль ---------- */
-  if (lastEmail) passForm.elements.email.value = lastEmail;
+  if (confirmByCode) show(emailForm);
+  if (params.get('logout') === 'local') say(passMsg, 'Данные входа в этой вкладке удалены. Сервер не подтвердил завершение сессии.', 'info');
 
   passForm.addEventListener('submit', async e => {
     e.preventDefault();
