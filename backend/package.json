@@ -3,6 +3,7 @@
   "private": true,
   "description": "API регистрации партнёров для Yandex Cloud Function (entrypoint index.handler)",
   "dependencies": {
-    "nodemailer": "10.6.7"
+    "nodemailer": "10.6.7",
+    "ws": "8.23.2"
   }
 }

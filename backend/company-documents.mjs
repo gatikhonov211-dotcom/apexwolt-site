@@ -2,8 +2,9 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CARD_LIMIT } from './archive-wire.mjs';
 
-export const MAX_CARD_BYTES = 1024 * 1024;
+export const MAX_CARD_BYTES = CARD_LIMIT;
 const MAX_BASE64 = 4 * Math.ceil(MAX_CARD_BYTES / 3);
 const idPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const defaultDir = fileURLToPath(new URL('./data/documents/', import.meta.url));
@@ -53,7 +54,7 @@ export async function readLocalDocument(id) {
   catch (error) { if (error.code === 'ENOENT') return null; throw error; }
 }
 
-const usesRemoteArchive = () => Boolean(process.env.S3_BUCKET || process.env.DOCUMENT_ARCHIVE_URL);
+const usesRemoteArchive = () => Boolean(process.env.S3_BUCKET || process.env.DOCUMENT_ARCHIVE_URL || process.env.DOCUMENT_ARCHIVE_WS_URL);
 
 function archiveConfig() {
   const token = process.env.DOCUMENT_ARCHIVE_TOKEN;
@@ -65,9 +66,13 @@ function archiveConfig() {
   return null;
 }
 
-export const companyCardAvailable = () => !usesRemoteArchive() || Boolean(archiveConfig());
+export async function companyCardAvailable() {
+  if (process.env.DOCUMENT_ARCHIVE_WS_URL) return (await import('./archive-relay.mjs')).archiveOnline();
+  return !usesRemoteArchive() || Boolean(archiveConfig());
+}
 
 async function archiveRequest(id, method, body) {
+  if (process.env.DOCUMENT_ARCHIVE_WS_URL) return (await import('./archive-relay.mjs')).archiveSocketRequest(id, method, body);
   const config = archiveConfig();
   if (!idPattern.test(id) || !config) throw offline();
   const { base, token } = config;

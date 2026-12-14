@@ -169,7 +169,7 @@ const coefficientOf = v => {
 };
 
 const routes = {
-  'GET health': async () => ({ ok: true, features: { companyCard: companyCardAvailable() } }),
+  'GET health': async () => ({ ok: true, features: { companyCard: await companyCardAvailable() } }),
 
   'GET admin/managers': async ({ event }) => {
     await requireRole(event, 'admin');
@@ -448,6 +448,10 @@ function matchRoute(method, route) {
 }
 
 export async function handler(event) {
+  if (event.requestContext?.eventType) {
+    try { return await (await import('./archive-relay.mjs')).archiveSocketEvent(event); }
+    catch { return { statusCode: 503, body: '' }; }
+  }
   const method = (event.httpMethod || 'GET').toUpperCase();
   const origin = event.headers?.origin || event.headers?.Origin || '';
   const path = (event.url || event.path || '').split('?')[0].replace(/\/+$/, '');

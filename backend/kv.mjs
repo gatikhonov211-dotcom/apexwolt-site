@@ -17,7 +17,7 @@ const safeKey = key => {
 };
 
 let cachedToken;
-async function iamToken() {
+export async function iamToken() {
   if (process.env.YC_IAM_TOKEN) return process.env.YC_IAM_TOKEN;
   if (cachedToken && cachedToken.expires > Date.now() + 60_000) return cachedToken.value;
   const r = await fetch(METADATA_TOKEN, { headers: { 'Metadata-Flavor': 'Google' }, signal: AbortSignal.timeout(3000) });
