@@ -232,7 +232,7 @@ function renderDynamics(source, brand, selectedMonth, onSelect) {
   host.append(dueTable);
   const incomplete = source.today.slice(0, 7);
   return {
-    pendingVat: months.some(row => row.markup.pendingVat),
+    pendingMarkup: months.some(row => row.markup.pendingMarkup),
     rows: months.map(row => [
       row.label + ' ' + source.start.slice(0, 4) + (row.month === incomplete ? ' · неполный' : ''),
       rub(row.revenue), rub(row.orders), row.growth === null ? '—' : fmt(row.growth) + '%',
