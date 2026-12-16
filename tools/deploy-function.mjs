@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ref = process.argv[2] || 'HEAD';
 const siteUrl = process.argv[3] || 'https://b2b.apexwoltshop.ru';
 const YC = process.env.YC_BIN || 'yc';
-const FILES = ['index.js', 'api.mjs', 'company-documents.mjs', 'archive-wire.mjs', 'archive-relay.mjs', 'order-xlsx.mjs', 'order-workbook.cjs', 'xlsx.cjs', 'product-identifiers.json', 'access.mjs', 'auth.mjs', 'dadata.mjs', 'inn.mjs', 'kv.mjs', 'mailer.mjs', 'store.mjs', 'package.json', 'package-lock.json'];
+const FILES = ['index.js', 'api.mjs', 'distribution-overview.mjs', 'company-documents.mjs', 'archive-wire.mjs', 'archive-relay.mjs', 'order-xlsx.mjs', 'order-workbook.cjs', 'xlsx.cjs', 'product-identifiers.json', 'access.mjs', 'auth.mjs', 'dadata.mjs', 'inn.mjs', 'kv.mjs', 'mailer.mjs', 'store.mjs', 'package.json', 'package-lock.json'];
 
 const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'apex-fn-'));
 for (const f of FILES) fs.writeFileSync(path.join(stage, f), execFileSync('git', ['-C', root, 'show', `${ref}:backend/${f}`]));
@@ -47,7 +47,13 @@ const args = ['serverless', 'function', 'version', 'create', '--function-name', 
   '--service-account-id', cur.service_account_id, '--source-path', stage, '--format', 'json'];
 // Значения с запятыми (ALLOWED_ORIGINS, MANAGER_EMAILS) — в кавычках, как CSV.
 for (const [k, v] of Object.entries(env)) args.push('--environment', `"${`${k}=${v}`.replace(/"/g, '""')}"`);
-const secrets = (cur.secrets || []).filter(s => !configureArchive || s.environment_variable !== 'DOCUMENT_ARCHIVE_TOKEN');
+const syncSecret = process.env.APEX_DEPLOY_DISTRIBUTION_SYNC_SECRET_ID;
+const syncVersion = process.env.APEX_DEPLOY_DISTRIBUTION_SYNC_SECRET_VERSION;
+if (Boolean(syncSecret) !== Boolean(syncVersion)) throw new Error('Укажите секрет синхронизации и его версию.');
+const secrets = (cur.secrets || []).filter(s =>
+  (!configureArchive || s.environment_variable !== 'DOCUMENT_ARCHIVE_TOKEN') &&
+  (!syncSecret || s.environment_variable !== 'DISTRIBUTION_SYNC_SECRET'));
+if (syncSecret) secrets.push({ environment_variable: 'DISTRIBUTION_SYNC_SECRET', id: syncSecret, version_id: syncVersion, key: 'sync-key' });
 if (configureArchive) secrets.push({ environment_variable: 'DOCUMENT_ARCHIVE_TOKEN', id: archiveSecret, version_id: archiveSecretVersion, key: 'archive-master' });
 for (const s of secrets) args.push('--secret', `environment-variable=${s.environment_variable},id=${s.id},version-id=${s.version_id},key=${s.key}`);
 const r = yc(args);

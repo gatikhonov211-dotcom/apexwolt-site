@@ -1,0 +1,23 @@
+.profitability { padding: 12px 20px 18px; }
+.profitability summary { cursor: pointer; font-weight: 700; }
+.profit-head { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; margin: 16px 0; }
+.profit-head label, .expense-form label { display: grid; gap: 4px; font-size: 14px; }
+.profit-head p { margin: 0 0 4px; }
+.profit-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; margin: 0; }
+.profit-totals div { background: #edf4f4; padding: 10px 12px; border-radius: 7px; }
+.profit-totals dt { font-size: 14px; color: #37525b; }
+.profit-totals dd { margin: 4px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.profitability h3 { margin-bottom: 8px; }
+.expense-table { max-height: 280px; }
+.expense-table tr td:nth-child(3) { min-width: 160px; overflow-wrap: anywhere; }
+.expense-form:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; align-items: end; margin-top: 16px; }
+.expense-form input, .expense-form select { min-width: 0; max-width: 100%; }
+.expense-description, .expense-actions { grid-column: 1 / -1; }
+.expense-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.expense-actions button[type=submit] { background: #075f54; color: #fff; border-color: #075f54; }
+@media (max-width: 540px) {
+  .profitability { padding: 12px; }
+  .profit-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.dashboard-admin { color: #fff; font-size: 14px; }

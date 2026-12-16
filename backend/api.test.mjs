@@ -401,6 +401,7 @@ test('Дистрибуция доступна только выбранному 
   const { saveOrder } = await import('./store.mjs');
   const path = '/api/admin/distribution/access';
   const ordersPath = '/api/distribution/orders';
+  const overviewPath = '/api/admin/distribution/overview';
   const admin = await createSession('manager1@example.com', 'admin', 'email');
   const managerEmail = 'distribution-manager@example.test';
   await saveManager({ email: managerEmail, active: true, territories: [] });
@@ -420,6 +421,14 @@ test('Дистрибуция доступна только выбранному 
   const row = data.json.orders.find(order => order.id === id);
   assert.deepEqual(row && [row.quantity, row.total], [3, 6000]);
   assert.equal(row?.contact, undefined);
+  assert.equal((await call('GET', overviewPath)).statusCode, 401);
+  assert.equal((await call('GET', overviewPath, { token: manager.token })).statusCode, 403);
+  assert.equal((await call('GET', overviewPath, { token: otherAdmin.token })).statusCode, 403);
+  assert.equal((await call('GET', overviewPath, { token })).statusCode, 401);
+  const overview = await call('GET', overviewPath, { token: admin.token });
+  assert.equal(overview.statusCode, 200);
+  assert.equal(overview.json.version, null);
+  assert.ok(overview.json.orders.some(order => order.id === id));
   assert.equal((await call('GET', '/api/admin/orders', { token })).statusCode, 401);
   await revokeSession(verifyToken(admin.token));
   assert.equal((await call('GET', ordersPath, { token })).statusCode, 401);

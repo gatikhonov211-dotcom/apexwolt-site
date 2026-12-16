@@ -20,6 +20,7 @@
 //   POST /api/admin/orders/<номер>  {status} — статус заявки: new | work | done
 import crypto from 'node:crypto';
 import { isIP } from 'node:net';
+import { getOverview, saveOverview } from './distribution-overview.mjs';
 import { companyCardAvailable, saveCompanyCard, getCompanyCard } from './company-documents.mjs';
 import { staffOf, listManagers, saveManager, managerRecord, territoryKey, validTerritory, canSeeCompany, canSeeOrder, orderView } from './access.mjs';
 import { isValidInn } from './inn.mjs';
@@ -413,6 +414,18 @@ const routes = {
     return { ok: true, ...createDistributionGrant(session.grant) };
   },
 
+  'GET admin/distribution/overview': async ({ event, query }) => {
+    const session = await requireRole(event, 'admin');
+    if (!canViewDistribution(session.email)) throw httpError(403, 'Дашборд доступен владельцу платформы');
+    const [overview, b2b] = await Promise.all([getOverview(query.version), distributionOrders()]);
+    return { ok: true, ...overview, ...b2b };
+  },
+
+  'PUT distribution/overview': async ({ event, body }) => {
+    await saveOverview(event, body);
+    return { ok: true };
+  },
+
   'GET distribution/orders': async ({ event }) => {
     const expiresAt = await verifyDistributionGrant(bearer(event));
     if (!expiresAt) throw httpError(401, 'Откройте дашборд из кабинета администратора');
@@ -505,7 +518,7 @@ export async function handler(event) {
     let body = {};
     if (method === 'POST' || method === 'PUT') {
       const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body || '{}';
-      const limit = route.startsWith('auth/') ? 4096 : route === 'register' ? 2_000_000 : 250_000;
+      const limit = route.startsWith('auth/') ? 4096 : ['register', 'distribution/overview'].includes(route) ? 2_000_000 : 250_000;
       if (Buffer.byteLength(raw) > limit) throw httpError(413, 'Слишком большой запрос');
       try { body = JSON.parse(raw || '{}'); } catch { throw httpError(400, 'Некорректный запрос'); }
       if (!body || typeof body !== 'object' || Array.isArray(body)) throw httpError(400, 'Некорректный запрос');

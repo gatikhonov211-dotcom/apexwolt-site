@@ -17,7 +17,7 @@ const YC = process.env.YC_BIN || 'yc';
 const HOST = 'https://storage.yandexcloud.net';
 
 if (bucket !== 'b2b.apexwoltshop.ru') throw new Error('Разрешён только публичный бакет сайта.');
-const PAGES = new Set(['index.html', 'about.html', 'account.html', 'admin.html', 'catalog.html', 'category.html', 'documents.html', 'login.html', 'partner.html', 'product.html']);
+const PAGES = new Set(['index.html', 'about.html', 'account.html', 'admin.html', 'catalog.html', 'category.html', 'documents.html', 'distribution.html', 'login.html', 'partner.html', 'product.html']);
 const PUBLIC_ASSETS = new Map([
   ['css', new Set(['.css', '.ttf', '.woff', '.woff2'])],
   ['js', new Set(['.js'])],
@@ -29,18 +29,19 @@ const PUBLIC_ASSETS = new Map([
 ]);
 function isPublic(file) {
   if (PAGES.has(file)) return true;
+  if (/^assets\/js\/distribution\/[\w-]+\.(?:mjs|css)$/.test(file)) return true;
   const [dir, category, ...parts] = file.split('/');
   return dir === 'assets' && parts.length && parts.every(p => p && !p.startsWith('.')) &&
     PUBLIC_ASSETS.get(category)?.has(path.extname(file).toLowerCase());
 }
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.mjs': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf',
   '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml'
 };
 // HTML перепроверяется при каждом открытии. Скрипты и стили версионируются по содержимому.
-const cacheOf = key => /\.(html|json)$/.test(key) ? 'no-cache' : /\.(js|css)$/.test(key) ? 'max-age=600' : 'max-age=86400';
+const cacheOf = key => /\.(html|json)$/.test(key) ? 'no-cache' : /\.(m?js|css)$/.test(key) ? 'max-age=600' : 'max-age=86400';
 
 const git = (...a) => execFileSync('git', ['-C', root, ...a], { maxBuffer: 1 << 30 });
 const files = git('ls-tree', '-r', '-z', '--name-only', ref).toString().split('\0').filter(f => isPublic(f));
