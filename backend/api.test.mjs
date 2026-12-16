@@ -393,3 +393,34 @@ test('Облако: условная запись учитывает парал�
     delete process.env.YC_IAM_TOKEN;
   }
 });
+
+test('Дистрибуция доступна только выбранному администратору и закрывается при отзыве сеанса', async () => {
+  process.env.DISTRIBUTION_ADMIN_EMAIL = 'manager1@example.com';
+  const { createSession, revokeSession, verifyToken } = await import('./auth.mjs');
+  const { saveManager } = await import('./access.mjs');
+  const { saveOrder } = await import('./store.mjs');
+  const path = '/api/admin/distribution/access';
+  const ordersPath = '/api/distribution/orders';
+  const admin = await createSession('manager1@example.com', 'admin', 'email');
+  const managerEmail = 'distribution-manager@example.test';
+  await saveManager({ email: managerEmail, active: true, territories: [] });
+  const manager = await createSession(managerEmail, 'manager', 'email');
+  const otherAdmin = await createSession('manager2@example.com', 'admin', 'email');
+  assert.equal((await call('GET', '/api/me', { token: otherAdmin.token })).json.user.distributionAccess, false);
+  assert.equal((await call('POST', path, { token: otherAdmin.token })).statusCode, 403);
+  assert.equal((await call('POST', path)).statusCode, 401);
+  assert.equal((await call('POST', path, { token: manager.token })).statusCode, 403);
+  assert.equal((await call('GET', ordersPath, { token: admin.token })).statusCode, 401);
+  const id = 'AW-210101-EEEE';
+  await saveOrder({ id, createdAt: new Date().toISOString(), status: 'new', items: [{ qty: 3 }], total: 6000, contact: { email: 'not-in-read-model@example.test' } });
+  const granted = await call('POST', path, { token: admin.token });
+  assert.equal(granted.statusCode, 200);
+  const token = granted.json.access;
+  const data = await call('GET', ordersPath, { token });
+  const row = data.json.orders.find(order => order.id === id);
+  assert.deepEqual(row && [row.quantity, row.total], [3, 6000]);
+  assert.equal(row?.contact, undefined);
+  assert.equal((await call('GET', '/api/admin/orders', { token })).statusCode, 401);
+  await revokeSession(verifyToken(admin.token));
+  assert.equal((await call('GET', ordersPath, { token })).statusCode, 401);
+});

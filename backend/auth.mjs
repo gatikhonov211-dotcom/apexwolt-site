@@ -89,6 +89,29 @@ export async function trackedSession(token) {
   return grant && hasSession(await getJson(pwKey(grant.sub)), grant) ? grant : null;
 }
 
+export function canViewDistribution(email) {
+  const owner = normalizeEmail(process.env.DISTRIBUTION_ADMIN_EMAIL);
+  return Boolean(owner) && owner === normalizeEmail(email) && isAdmin(email);
+}
+
+export function createDistributionGrant(grant) {
+  const expiresAt = Math.min(grant.exp, Date.now() + 60 * 60_000);
+  const body = Buffer.from(JSON.stringify({ sub: grant.sub, sid: grant.sid, expiresAt })).toString('base64url');
+  return { access: body + '.' + hmac('distribution:' + body) };
+}
+
+export async function verifyDistributionGrant(access) {
+  if (typeof access !== 'string' || !/^[\w-]{1,700}\.[\w-]{43}$/.test(access)) return false;
+  const [body, signature] = access.split('.');
+  if (!equal(Buffer.from(signature), Buffer.from(hmac('distribution:' + body)))) return false;
+  let grant;
+  try { grant = JSON.parse(Buffer.from(body, 'base64url').toString('utf8')); }
+  catch { return false; }
+  if (!grant || typeof grant.sub !== 'string' || typeof grant.sid !== 'string' ||
+      !(grant.expiresAt > Date.now()) || !canViewDistribution(grant.sub)) return false;
+  return hasSession(await getJson(pwKey(grant.sub)), grant) ? grant.expiresAt : false;
+}
+
 export function revokeSession(grant) {
   return updateJson(pwKey(grant.sub), rec => {
     if (!hasSession(rec, grant)) return {};

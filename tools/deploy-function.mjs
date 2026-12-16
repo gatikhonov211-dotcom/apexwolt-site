@@ -36,6 +36,12 @@ if (configureArchive) {
 }
 const admins = env.ADMIN_EMAILS === undefined ? env.MANAGER_EMAILS : env.ADMIN_EMAILS;
 if (!String(admins || "").trim()) { console.error("Публикация остановлена: не заданы управляющие аккаунты."); process.exit(1); }
+const distributionOwner = process.env.APEX_DEPLOY_DISTRIBUTION_OWNER?.trim().toLowerCase();
+if (distributionOwner) {
+  const permitted = String(admins).split(',').map(email => email.trim().toLowerCase());
+  if (!permitted.includes(distributionOwner)) throw new Error('Владелец дашборда должен быть действующим администратором.');
+  env.DISTRIBUTION_ADMIN_EMAIL = distributionOwner;
+}
 const args = ['serverless', 'function', 'version', 'create', '--function-name', 'apex-api', '--runtime', cur.runtime, '--entrypoint', cur.entrypoint,
   '--memory', `${Math.round(Number(cur.resources.memory) / 1048576)}m`, '--execution-timeout', cur.execution_timeout,
   '--service-account-id', cur.service_account_id, '--source-path', stage, '--format', 'json'];

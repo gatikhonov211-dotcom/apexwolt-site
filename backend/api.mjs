@@ -26,7 +26,7 @@ import { isValidInn } from './inn.mjs';
 import { findPartyByInn, MOCK_PARTIES } from './dadata.mjs';
 import { findRegistrationByInn, getRegistration, saveRegistration, listRegistrations, getUser, saveUser, removeUser, getCosts, saveCosts, saveOrder, listOrders, findOrder } from './store.mjs';
 import { notifyRegistration, sendLoginCode, sendAccessGranted, notifyOrder } from './mailer.mjs';
-import { normalizeEmail, isValidEmail, emailKey, adminEmails, issueCode, checkCode, createSession, trackedSession, revokeSession, revokeSessions, verifiedRecently, passwordProblem, hasPassword, setPassword, checkPassword, removePassword } from './auth.mjs';
+import { normalizeEmail, isValidEmail, emailKey, adminEmails, canViewDistribution, createDistributionGrant, verifyDistributionGrant, issueCode, checkCode, createSession, trackedSession, revokeSession, revokeSessions, verifiedRecently, passwordProblem, hasPassword, setPassword, checkPassword, removePassword } from './auth.mjs';
 
 const PHONE_RE = /^\+?[\d\s()-]{10,20}$/;
 export const COEFFICIENT_MIN = 0.5;
@@ -152,7 +152,7 @@ const publicCompany = reg => ({
   region: reg.company.region || '', locality: reg.company.locality || '', locationVerified: Boolean(reg.company.locationVerifiedAt)
 });
 
-const userView = async s => ({ role: s.role, email: s.email, territories: s.territories || [], company: s.registration ? publicCompany(s.registration) : null, hasPassword: await hasPassword(s.email) });
+const userView = async s => ({ role: s.role, email: s.email, distributionAccess: canViewDistribution(s.email), territories: s.territories || [], company: s.registration ? publicCompany(s.registration) : null, hasPassword: await hasPassword(s.email) });
 
 // Выдать токен после проверки кода или пароля: права (менеджер / одобренный партнёр) проверяются заново.
 async function startSession(email, method, passwordHash) {
@@ -167,6 +167,25 @@ const coefficientOf = v => {
   const n = Number(String(v ?? '').replace(',', '.'));
   return Number.isFinite(n) && n >= COEFFICIENT_MIN && n <= COEFFICIENT_MAX ? Math.round(n * 1000) / 1000 : null;
 };
+
+let distributionSnapshot;
+let distributionLoading;
+async function distributionOrders() {
+  if (distributionSnapshot && Date.now() - Date.parse(distributionSnapshot.checkedAt) < 15_000) return distributionSnapshot;
+  if (!distributionLoading) {
+    distributionLoading = listOrders(100).then(records => {
+      distributionSnapshot = {
+        checkedAt: new Date().toISOString(),
+        orders: records.map(({ id, createdAt, status, items, total }) => ({
+          id, createdAt, status, total: Number.isFinite(total) ? total : 0,
+          quantity: (Array.isArray(items) ? items : []).reduce((sum, item) => sum + (Number(item.qty) || 0), 0)
+        }))
+      };
+      return distributionSnapshot;
+    }).finally(() => { distributionLoading = null; });
+  }
+  return distributionLoading;
+}
 
 const routes = {
   'GET health': async () => ({ ok: true, features: { companyCard: await companyCardAvailable() } }),
@@ -386,6 +405,19 @@ const routes = {
     console.log(`[order] ${order.id}: ${items.length} поз., партнёр: ${order.partner}`);
     const mailed = await notifyOrder(order).catch(() => { console.error('[mail] Не удалось отправить письмо о заказе'); return false; });
     return { httpStatus: 201, ok: true, id: order.id, total, partner: order.partner, mailed };
+  },
+
+  'POST admin/distribution/access': async ({ event }) => {
+    const session = await requireRole(event, 'admin');
+    if (!canViewDistribution(session.email)) throw httpError(403, 'Дашборд доступен владельцу платформы');
+    return { ok: true, ...createDistributionGrant(session.grant) };
+  },
+
+  'GET distribution/orders': async ({ event }) => {
+    const expiresAt = await verifyDistributionGrant(bearer(event));
+    if (!expiresAt) throw httpError(401, 'Откройте дашборд из кабинета администратора');
+    const { checkedAt, orders } = await distributionOrders();
+    return { ok: true, expiresAt, checkedAt, orders };
   },
 
   'GET admin/orders': async ({ event }) => {

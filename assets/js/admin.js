@@ -15,6 +15,21 @@
   document.getElementById('adm-who').textContent = auth.user.email;
   document.getElementById('adm-logout').addEventListener('click', () => auth.logout());
 
+  const distributionButton = document.getElementById('adm-distribution-open');
+  distributionButton.addEventListener('click', async () => {
+    const message = document.getElementById('adm-distribution-status');
+    distributionButton.disabled = true;
+    message.textContent = 'Проверяем доступ…';
+    try {
+      const { access } = await auth.api('/api/admin/distribution/access', { method: 'POST', body: {} });
+      const dashboard = new URL('http://127.0.0.1:4176/');
+      dashboard.hash = new URLSearchParams({ access }).toString();
+      location.assign(dashboard.href);
+    } catch (error) {
+      message.textContent = error.message;
+    } finally { distributionButton.disabled = false; }
+  });
+
   const when = iso => iso ? new Date(iso).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
   const coef = v => v == null ? '' : String(v).replace('.', ',');
 
@@ -322,6 +337,7 @@
       const json = await auth.api('/api/me'); auth.updateUser(json.user);
       if (!auth.isManager) { location.replace(auth.homeUrl()); return; }
       document.querySelectorAll('[data-admin-only]').forEach(el => { el.hidden = !auth.isAdmin; });
+      document.querySelector('[data-distribution-only]').hidden = !auth.isAdmin || json.user.distributionAccess !== true;
       document.querySelector('.account-head h1').textContent = auth.isAdmin ? 'Управление платформой' : 'Заказы моей территории';
       document.getElementById('adm-who').textContent = auth.user.email + (auth.isAdmin ? ' · администратор' : ' · ' + ((auth.user.territories || []).map(t => t.region + ', ' + t.locality).join('; ') || 'Территории не назначены — обратитесь к администратору'));
       loadOrders(); loadList();
