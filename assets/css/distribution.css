@@ -1,0 +1,213 @@
+/* Online distribution uses the B2B design tokens from app.css. */
+[data-distribution="online"] body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.5 "Golos Text", Arial, sans-serif;
+}
+
+.distribution-header { color: var(--ink); }
+.distribution-header .header-inner { justify-content: space-between; flex-wrap: wrap; }
+.distribution-header .button svg { width: 16px; height: 16px; }
+.distribution-header #status { margin-left: auto; color: var(--muted); font-size: 12px; }
+.distribution-header #status:empty { display: none; }
+
+.distribution-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.distribution-page .heading {
+  flex-flow: row wrap;
+  align-items: flex-end;
+  gap: 20px 32px;
+  padding: 8px 0 4px;
+}
+
+.distribution-page h1,
+.distribution-access h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 750;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+
+.distribution-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+}
+
+.distribution-page :is(#date, #desc, #count, .hint, footer),
+.distribution-page :is(.filters, .profit-head, .city-controls, .replenishment-controls) label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.distribution-page .filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  flex: 0 1 390px;
+}
+
+.distribution-page input:not([type="checkbox"]),
+.distribution-page select {
+  min-height: 42px;
+  max-width: 100%;
+  border-color: var(--line);
+  border-radius: var(--r-sm);
+  font-size: 14px;
+}
+
+.distribution-page .filters select { width: 100%; }
+.distribution-page input:disabled,
+.distribution-page select:disabled { opacity: .58; }
+.distribution-page input[type="checkbox"] { accent-color: var(--blue); }
+
+.distribution-page #cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.distribution-page #cards:empty,
+.distribution-page #note:empty { display: none; }
+
+.distribution-page .panel,
+.distribution-page #cards .card,
+.distribution-access {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.distribution-page #cards .card {
+  display: block;
+  padding: clamp(12px, 1.7vw, 22px);
+  overflow: visible;
+  transform: none;
+  transition: none;
+}
+
+.distribution-page .card .k { color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.distribution-page .card .value {
+  font-size: clamp(18px, 2.2vw, 32px);
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.distribution-page .late { color: #b02f2f; }
+.distribution-page .panel { min-width: 0; margin: 0; padding: clamp(14px, 2vw, 24px); }
+
+.distribution-page .panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  cursor: pointer;
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 700;
+  line-height: 1.2;
+  list-style: none;
+}
+
+.distribution-page .panel > summary::-webkit-details-marker { display: none; }
+.distribution-page .panel > summary::after {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin: 0 5px 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  color: var(--muted);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.distribution-page .panel[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.distribution-page .b2b-orders .hint { margin-top: 4px; }
+.distribution-page #b2b-summary { margin: 10px 0; color: var(--ink-2); font-size: 13px; }
+
+.distribution-page #tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-2);
+  overflow: visible;
+}
+
+.distribution-page #tabs button {
+  min-height: 40px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.distribution-page #tabs button:hover { border-color: var(--faint); }
+.distribution-page #tabs button.on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+.distribution-page .tools { gap: 10px 16px; }
+.distribution-page .tools h2 { font-size: clamp(19px, 2vw, 24px); letter-spacing: -.025em; }
+.distribution-page #search { width: min(100%, 320px); }
+.distribution-page #desc { margin: 6px 0 14px; }
+
+.distribution-page .scroll { border: 1px solid var(--line-2); border-radius: var(--r-md); }
+.distribution-page th,
+.distribution-page td { padding: 10px 12px; border-color: var(--line-2); font-size: 13px; }
+.distribution-page th { background: var(--paper); color: var(--ink-2); z-index: 1; }
+.distribution-page tr:last-child td { border-bottom: 0; }
+.distribution-page tbody tr:is(:hover, :focus-within) { background: var(--blue-soft); }
+.distribution-page .link,
+.distribution-page :is(.city-rules, .replenishment-rules) summary { color: var(--blue); }
+.distribution-page .chart-card { border-color: var(--line); border-radius: var(--r-md); }
+
+.distribution-page .profit-totals div { background: var(--paper); border-radius: var(--r-sm); padding: 12px; }
+.distribution-page .profit-totals dt { color: var(--muted); font-size: 13px; }
+.distribution-page .profit-totals dd { font-size: 17px; }
+.distribution-page .profit-totals div:nth-child(4) { background: var(--blue-soft); }
+.distribution-page #profit-coverage { margin-top: 10px; }
+.distribution-page footer { padding: 4px 0 0; }
+
+.distribution-access {
+  max-width: 500px;
+  margin: clamp(24px, 7vw, 96px) 0 0;
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.distribution-access p { margin: 12px 0 20px; color: var(--ink-2); }
+.distribution-access #dashboard-admin-link { max-width: 100%; white-space: normal; }
+
+@media (max-width: 860px) {
+  .distribution-page #cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .distribution-page .filters { flex: 1 1 330px; }
+  .distribution-page .heading > div:first-child { flex: 1 0 100%; }
+}
+
+@media (max-width: 540px) {
+  .distribution-page { gap: 12px; }
+  .distribution-page .heading { gap: 14px; }
+  .distribution-header #status { order: 1; flex-basis: 100%; max-width: none; margin-left: 0; }
+  .distribution-page .filters { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .distribution-page .tools { align-items: stretch; }
+  .distribution-page th,
+  .distribution-page td { padding-inline: 9px; }
+}
+
+@media (max-width: 360px) {
+  .distribution-page .filters { grid-template-columns: minmax(0, 1fr); }
+}

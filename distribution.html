@@ -1,13 +1,49 @@
-<!doctype html><html lang="ru" data-distribution="online"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Дистрибуция · Финансы и продажи</title><link rel="stylesheet" href="assets/js/distribution/style.css?v=377a91a766"><link rel="stylesheet" href="assets/js/distribution/expenses.css?v=540aed1e61"><script src="assets/js/distribution/dynamics.js?v=d2d3903a44" defer></script><script src="assets/js/distribution/cities.js?v=a0597b01b9" defer></script><script src="assets/js/distribution/replenishment-model.js?v=ba8cc76073" defer></script><script src="assets/js/distribution/replenishment.js?v=ba4b7bf1ad" defer></script><script src="assets/js/config.js?v=d9222fc49f" defer></script><script src="assets/js/auth.js?v=5a78b71724" defer></script><script src="assets/js/distribution/online.js?v=eb516cdf62" defer></script><script type="module" src="assets/js/distribution/expenses-ui.mjs?v=098b0e5dfe"></script><script src="assets/js/distribution/app.js?v=4688a98f83" defer></script></head><body><header><div class="wrap bar"><div class="word"><b>Д</b> Дистрибуция</div><a href="admin.html" class="dashboard-admin">В админку</a><div id="status" role="status"></div><button id="refresh" hidden>Обновить 1С</button></div></header><section class="wrap" id="dashboard-access" aria-label="Вход в дашборд"><p id="dashboard-access-message" role="status">Войдите под аккаунтом владельца APEXWOLT.</p><a href="https://b2b.apexwoltshop.ru/admin.html" id="dashboard-admin-link">Перейти в админку APEXWOLT</a></section><main class="wrap" id="dashboard-main" hidden><section class="heading"><div><div id="date"></div><div id="dashboard-cloud-date" class="hint" role="status"></div><h1>Финансы и продажи</h1></div><div class="filters"><label>Бренд<select id="brand"></select></label><label>Заказы и продажи<select id="period"></select></label></div></section><div id="note" role="status"></div>
+<!doctype html><html lang="ru" data-distribution="online"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Дистрибуция — APEXWOLT B2B</title><link rel="stylesheet" href="assets/js/distribution/style.css?v=377a91a766"><link rel="stylesheet" href="assets/js/distribution/expenses.css?v=540aed1e61">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css?v=b89fb6de">
+<link rel="stylesheet" href="assets/css/distribution.css?v=03079bfe"><script src="assets/js/distribution/dynamics.js?v=d2d3903a44" defer></script><script src="assets/js/distribution/cities.js?v=a0597b01b9" defer></script><script src="assets/js/distribution/replenishment-model.js?v=ba8cc76073" defer></script><script src="assets/js/distribution/replenishment.js?v=ba4b7bf1ad" defer></script><script src="assets/js/config.js?v=d9222fc49f" defer></script><script src="assets/js/auth.js?v=5a78b71724" defer></script><script src="assets/js/distribution/online.js?v=eb516cdf62" defer></script><script type="module" src="assets/js/distribution/expenses-ui.mjs?v=098b0e5dfe"></script><script src="assets/js/distribution/app.js?v=4688a98f83" defer></script></head><body>
+<a class="skip-link" href="#dashboard-content">К содержимому</a>
+<header class="site-header distribution-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="APEXWOLT — на главную"><img src="assets/img/apexwolt-logo.svg" alt="APEXWOLT" width="158" height="85"></a>
+    <div id="status" role="status"></div>
+    <a href="admin.html" class="button button-ghost">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+      В админку
+    </a>
+    <button id="refresh" hidden>Обновить 1С</button>
+  </div>
+</header>
+<div id="dashboard-content" tabindex="-1">
+<main class="page" id="dashboard-access" aria-labelledby="dashboard-access-title">
+  <div class="distribution-access">
+    <h1 id="dashboard-access-title">Дистрибуция</h1>
+    <p id="dashboard-access-message" role="status">Войдите под аккаунтом владельца APEXWOLT.</p>
+    <a class="button button-dark" href="admin.html" id="dashboard-admin-link">Перейти в админку APEXWOLT</a>
+  </div>
+</main>
+<main class="page distribution-page" id="dashboard-main" hidden>
+  <div class="breadcrumbs">
+    <a href="admin.html">Админка</a><span aria-hidden="true">/</span><span aria-current="page">Дистрибуция</span>
+  </div>
+  <section class="heading">
+    <div>
+      <h1>Финансы и продажи</h1>
+      <div class="distribution-dates">
+        <span id="date"></span>
+        <span id="dashboard-cloud-date" class="hint" role="status"></span>
+      </div>
+    </div><div class="filters"><label>Бренд<select id="brand"></select></label><label>Заказы и продажи<select id="period"></select></label></div></section><div id="note" role="status"></div>
+<section id="cards" aria-label="Сводные показатели"></section>
 <details class="panel b2b-orders" open>
   <summary>Заявки B2B</summary>
   <p class="hint">Последние 100 заявок с сайта. Продажи и выручка рассчитываются по 1С.</p>
   <p id="b2b-summary" role="status"></p>
-  <div class="scroll"><table>
+  <div class="scroll" role="region" tabindex="0" aria-label="Таблица заявок B2B"><table>
     <thead><tr><th scope="col">Заявка</th><th scope="col">Дата</th><th scope="col">Статус</th><th scope="col" class="num">Товаров</th><th scope="col" class="num">Сумма</th></tr></thead>
     <tbody id="b2b-rows"></tbody>
   </table></div>
-</details><section id="cards"></section>
+</details>
 <details class="panel profitability" id="profitability">
   <summary>Доходность и расходы по месяцам</summary>
   <div class="profit-head">
@@ -24,7 +60,7 @@
   <p id="profit-coverage" class="hint" role="status"></p>
   <h3>Журнал расходов</h3>
   <p id="expenses-empty" class="hint">За выбранный месяц расходы пока не внесены.</p>
-  <div class="scroll expense-table" id="expense-table" hidden>
+  <div class="scroll expense-table" id="expense-table" role="region" tabindex="0" aria-label="Таблица расходов" hidden>
     <table>
       <thead><tr><th scope="col">Дата</th><th scope="col">Статья</th><th scope="col">Описание</th><th scope="col" class="num">Сумма</th><th scope="col">Статус</th></tr></thead>
       <tbody id="expense-rows"></tbody>
@@ -52,4 +88,6 @@
     </div>
   </form>
 </details>
-<details class="panel directory" hidden><summary>Названия из 1С</summary><p>Скопируйте таблицу из окна расшифровки MCP Toolkit в 1С. Названия сохранятся в этом браузере и будут применяться при обновлениях по коду партнёра.</p><label for="name-list">Код партнёра | Партнёр | Контрагент</label><textarea id="name-list" rows="4"></textarea><button id="save-names" type="button">Применить названия</button> <span id="name-result" role="status"></span></details><section class="panel"><nav aria-label="Представление" id="tabs"></nav><div class="tools"><h2 id="title"></h2><input id="search" type="search" placeholder="Поиск в таблице" aria-label="Поиск в таблице"></div><p id="desc"></p><div id="replenishment" hidden></div><div id="dynamics" hidden></div><div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><div id="count"></div></section><section id="detail" hidden class="panel"></section><footer>Источник — 1С · Все склады · APEXWOLT, VOLTEXA, PROPEL, APEX-KREP, SUMO · Тихонов Георгий, Кривенко Валентина, Ильясов Даниил · Автообновление раз в сутки</footer></main></body></html>
+<details class="panel directory" hidden><summary>Названия из 1С</summary><p>Скопируйте таблицу из окна расшифровки MCP Toolkit в 1С. Названия сохранятся в этом браузере и будут применяться при обновлениях по коду партнёра.</p><label for="name-list">Код партнёра | Партнёр | Контрагент</label><textarea id="name-list" rows="4"></textarea><button id="save-names" type="button">Применить названия</button> <span id="name-result" role="status"></span></details><section class="panel"><nav aria-label="Представление" id="tabs"></nav><div class="tools"><h2 id="title"></h2><input id="search" type="search" placeholder="Поиск в таблице" aria-label="Поиск в таблице"></div><p id="desc"></p><div id="replenishment" hidden></div><div id="dynamics" hidden></div><div class="scroll" role="region" tabindex="0" aria-labelledby="title"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><div id="count"></div></section><section id="detail" hidden class="panel"></section><footer>Источник — 1С · Все склады · APEXWOLT, VOLTEXA, PROPEL, APEX-KREP, SUMO · Тихонов Георгий, Кривенко Валентина, Ильясов Даниил · Автообновление раз в сутки</footer></main>
+</div>
+</body></html>
