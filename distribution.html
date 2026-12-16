@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru" data-distribution="online"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Дистрибуция — APEXWOLT B2B</title><link rel="stylesheet" href="assets/js/distribution/style.css?v=377a91a766"><link rel="stylesheet" href="assets/js/distribution/expenses.css?v=540aed1e61">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/app.css?v=b89fb6de">
-<link rel="stylesheet" href="assets/css/distribution.css?v=03079bfe"><script src="assets/js/distribution/dynamics.js?v=3325b8a1d1" defer></script><script src="assets/js/distribution/cities.js?v=a0597b01b9" defer></script><script src="assets/js/distribution/replenishment-model.js?v=ba8cc76073" defer></script><script src="assets/js/distribution/replenishment.js?v=ba4b7bf1ad" defer></script><script src="assets/js/config.js?v=d9222fc49f" defer></script><script src="assets/js/auth.js?v=5a78b71724" defer></script><script src="assets/js/distribution/online.js?v=eb516cdf62" defer></script><script type="module" src="assets/js/distribution/expenses-ui.mjs?v=098b0e5dfe"></script><script src="assets/js/distribution/app.js?v=0a32ca2cd1" defer></script></head><body>
+<link rel="stylesheet" href="assets/css/distribution.css?v=1a704283"><script src="assets/js/distribution/dynamics.js?v=3325b8a1d1" defer></script><script src="assets/js/distribution/cities.js?v=a0597b01b9" defer></script><script src="assets/js/distribution/replenishment-model.js?v=ba8cc76073" defer></script><script src="assets/js/distribution/replenishment.js?v=ba4b7bf1ad" defer></script><script src="assets/js/config.js?v=d9222fc49f" defer></script><script src="assets/js/auth.js?v=5a78b71724" defer></script><script src="assets/js/distribution/budget.js?v=425f49afd6" defer></script><script src="assets/js/distribution/online.js?v=f7892d2028" defer></script><script type="module" src="assets/js/distribution/expenses-ui.mjs?v=098b0e5dfe"></script><script src="assets/js/distribution/app.js?v=0a32ca2cd1" defer></script></head><body>
 <a class="skip-link" href="#dashboard-content">К содержимому</a>
 <header class="site-header distribution-header">
   <div class="header-inner">
@@ -35,6 +35,31 @@
       </div>
     </div><div class="filters"><label>Бренд<select id="brand"></select></label><label>Заказы и продажи<select id="period"></select></label></div></section><div id="note" role="status"></div>
 <section id="cards" aria-label="Сводные показатели"></section>
+
+<details id="budget" class="panel">
+  <summary>Бюджет и кассовые разрывы</summary>
+  <p id="budget-empty" class="hint">Ожидаем данные бюджета с ПК.</p>
+  <div id="budget-body" hidden>
+    <p id="budget-date"></p>
+    <form autocomplete="off">
+      <button class="button button-ghost" type="button">Вернуть значения Excel</button>
+    </form>
+    <p class="hint">Изменения действуют в этой вкладке до перезагрузки или обновления книги. Постоянные настройки задаются в Excel.</p>
+    <p role="status"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Сравнение сценариев">
+      <table><thead><tr><th>Показатель</th><th>План</th><th>Прогноз</th><th>С изъятием</th><th>Прогноз − план</th><th>Эффект изъятия</th></tr></thead>
+      <tbody id="budget-results"></tbody></table>
+    </div>
+    <p class="hint">Разрыв возникает при снижении остатка ниже резерва. Для реинвестирования доступен минимальный свободный остаток за весь период. Для расчёта отгрузок укажите долю собственных средств.</p>
+    <h3>План и факт по месяцам</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Поступления по месяцам">
+      <table><thead><tr><th>Месяц</th><th>Продажи, план</th><th>Продажи, факт</th><th>Оплаты, план</th><th>Оплаты, факт</th><th>Отсрочка, дней</th><th>Прогноз оплат</th><th>К плану</th></tr></thead>
+      <tbody id="budget-months"></tbody></table>
+    </div>
+    <p id="budget-info" class="hint"></p>
+    <p class="hint">Продажи с НДС. Факт оплат включает привязанные платежи по заказам дистрибуции. По открытым долгам действуют сроки 1С. Новые отгрузки считаются на конец месяца. Последний месяц таблицы показан целиком.</p>
+  </div>
+</details>
 <details class="panel b2b-orders" open>
   <summary>Заявки B2B</summary>
   <p class="hint">Последние 100 заявок с сайта. Продажи и выручка рассчитываются по 1С.</p>

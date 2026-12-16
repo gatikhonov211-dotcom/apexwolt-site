@@ -211,3 +211,21 @@
 @media (max-width: 360px) {
   .distribution-page .filters { grid-template-columns: minmax(0, 1fr); }
 }
+
+#budget form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: end;
+  gap: 12px;
+}
+#budget label { display: grid; gap: 4px; font-size: 13px; min-width: 0; }
+#budget input { min-width: 0; width: 100%; }
+#budget .hint { margin: 12px 0; }
+#budget [role=status] { color: #994900; }
+#budget-results tr:nth-child(3), #budget-results tr:nth-child(6) {
+  background: var(--blue-soft);
+  font-weight: 600;
+}
+#budget th:not(:first-child) { text-align: right; }
+#budget td:first-child { min-width: 135px; }
+#budget th { white-space: nowrap; }

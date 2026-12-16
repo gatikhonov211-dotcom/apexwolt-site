@@ -39,13 +39,14 @@ for (const file of ['config.js', 'auth.js']) {
   hashes.set(file, digest(await fs.readFile(path.join(root, 'assets/js', file))));
 }
 
+hashes.set('budget.js', digest(await fs.readFile(path.join(target, 'budget.js'))));
 let html = await fs.readFile(path.join(source, 'index.html'), 'utf8');
 html = exact(html, '<html lang="ru">', '<html lang="ru" data-distribution="online">');
 html = exact(html, '<title>', '<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>');
 html = exact(html, 'Дистрибуция · Финансы и продажи</title>', 'Дистрибуция — APEXWOLT B2B</title>');
 html = exact(html, '<script src="b2b.js" defer></script>',
   '<script src="assets/js/config.js?v=' + hashes.get('config.js') + '" defer></script>' +
-  '<script src="assets/js/auth.js?v=' + hashes.get('auth.js') + '" defer></script><script src="online.js" defer></script>');
+  '<script src="assets/js/auth.js?v=' + hashes.get('auth.js') + '" defer></script><script src="budget.js" defer></script><script src="online.js" defer></script>');
 html = html.replace(/(href|src)="([\w.-]+\.(?:m?js|css))"/g,
   (tag, attribute, file) => hashes.has(file) ? attribute + '="' + assetPath + file + '?v=' + hashes.get(file) + '"' : tag);
 const styles = [];
@@ -102,4 +103,31 @@ html = exact(html, '<div class="scroll"><table><thead id="head">', '<div class="
 html = exact(html, '<details class="panel directory">', '<details class="panel directory" hidden>');
 html = exact(html, '<th scope="col">Действие</th>', '');
 html = exact(html, '<form id="expenses-form" class="expense-form">', '<form id="expenses-form" class="expense-form" hidden>');
+const budget = `
+<details id="budget" class="panel">
+  <summary>Бюджет и кассовые разрывы</summary>
+  <p id="budget-empty" class="hint">Ожидаем данные бюджета с ПК.</p>
+  <div id="budget-body" hidden>
+    <p id="budget-date"></p>
+    <form autocomplete="off">
+      <button class="button button-ghost" type="button">Вернуть значения Excel</button>
+    </form>
+    <p class="hint">Изменения действуют в этой вкладке до перезагрузки или обновления книги. Постоянные настройки задаются в Excel.</p>
+    <p role="status"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Сравнение сценариев">
+      <table><thead><tr><th>Показатель</th><th>План</th><th>Прогноз</th><th>С изъятием</th><th>Прогноз − план</th><th>Эффект изъятия</th></tr></thead>
+      <tbody id="budget-results"></tbody></table>
+    </div>
+    <p class="hint">Разрыв возникает при снижении остатка ниже резерва. Для реинвестирования доступен минимальный свободный остаток за весь период. Для расчёта отгрузок укажите долю собственных средств.</p>
+    <h3>План и факт по месяцам</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Поступления по месяцам">
+      <table><thead><tr><th>Месяц</th><th>Продажи, план</th><th>Продажи, факт</th><th>Оплаты, план</th><th>Оплаты, факт</th><th>Отсрочка, дней</th><th>Прогноз оплат</th><th>К плану</th></tr></thead>
+      <tbody id="budget-months"></tbody></table>
+    </div>
+    <p id="budget-info" class="hint"></p>
+    <p class="hint">Продажи с НДС. Факт оплат включает привязанные платежи по заказам дистрибуции. По открытым долгам действуют сроки 1С. Новые отгрузки считаются на конец месяца. Последний месяц таблицы показан целиком.</p>
+  </div>
+</details>
+`;
+html = exact(html, '<details class="panel b2b-orders"', budget + '<details class="panel b2b-orders"');
 await fs.writeFile(path.join(root, 'distribution.html'), html.replace(/\r\n/g, '\n').trimEnd() + '\n');
