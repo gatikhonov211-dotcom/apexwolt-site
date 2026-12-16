@@ -45,7 +45,18 @@ $('save-names').onclick=()=>{
 };
 function currency(v){return ['RUB','643','РУБ','РУБ.'].includes(v.toUpperCase())?'₽':v}
 function moneyOrders(a){const m=new Map();for(const x of a){const c=currency(x.currency);m.set(c,(m.get(c)||0)+x.amount)}return [...m].map(([c,v])=>fmt(v)+' '+c).join(' + ')||'0 ₽'}
-function markup(a){let covered=a.filter(x=>x.cost!==0||x.revenue===0),cost=sum(covered,'cost');let unknown=a.some(x=>x.cost===0&&x.revenue!==0);return {val:cost>0?fmt((sum(covered,'revenue')-cost)*100/cost)+' %':'—',unknown,missing:a.filter(x=>x.cost===0&&x.revenue!==0).reduce((s,x)=>s+x.revenue,0)}}
+const markupDescription='Наценка = (выручка с НДС − себестоимость) / себестоимость × 100%.';
+const markupCoverage='* Есть продажи без рассчитанной себестоимости.';
+function markup(sales){
+ const uncosted=row=>row.cost===0&&(row.revenue!==0||(Number.isFinite(row.revenueWithVat)&&row.revenueWithVat!==0));
+ const covered=sales.filter(row=>!uncosted(row));
+ const cost=covered.reduce((total,row)=>total+Math.round(row.cost*100),0);
+ const pendingVat=covered.some(row=>!Number.isFinite(row.revenueWithVat));
+ const missingCost=sales.filter(uncosted);
+ const revenueWithVat=covered.reduce((total,row)=>total+Math.round((row.revenueWithVat??0)*100),0);
+ const val=!pendingVat&&cost!==0?fmt((revenueWithVat-cost)*100/cost)+' %':'—';
+ return {val,pendingVat,unknown:missingCost.length>0,missing:sum(missingCost,'revenue')};
+}
 function opt(sel,v,t){sel.add(new Option(t,v))}
 function init(){
  if(!lastFilterApplied){
@@ -67,7 +78,8 @@ function render(){
  if(!data)return;
  const brand=$('brand').value,period=$('period').value,bf=x=>!brand||x.brand===brand,pf=x=>bf(x)&&x.date.startsWith(period),late=x=>x.due>'0001-01-01'&&x.due<data.today,ds=data.debt.filter(bf),os=data.orders.filter(pf),ss=data.sales.filter(pf),st=data.stock.filter(bf),mk=markup(ss);
  $('date').textContent='Данные 1С на '+fullDate(data.updatedAt)+' · Красноярск';
- $('cards').replaceChildren();for(const [label,v,h,cls] of [['Нам должны',rub(sum(ds,'amount')),'По открытым документам',''],['Просрочено',rub(sum(ds.filter(late),'amount')),'По сроку оплаты в 1С','late'],['Заказы клиентов',moneyOrders(os),new Set(os.map(x=>x.doc+'|'+x.date)).size+' заказов за период',''],['Наценка',mk.val,mk.unknown?'По рассчитанным продажам':'К себестоимости за период','']]){const c=el('article','','card');c.append(el('div',label,'k'),el('div',v,'value '+cls),el('div',h,'hint'));$('cards').append(c)}
+ const markupHint=mk.pendingVat?'Ожидаем выручку с НДС из 1С':mk.unknown?'С НДС, по продажам с себестоимостью':'По выручке с НДС за период';
+ $('cards').replaceChildren();for(const [label,v,h,cls] of [['Нам должны',rub(sum(ds,'amount')),'По открытым документам',''],['Просрочено',rub(sum(ds.filter(late),'amount')),'По сроку оплаты в 1С','late'],['Заказы клиентов',moneyOrders(os),new Set(os.map(x=>x.doc+'|'+x.date)).size+' заказов за период',''],['Наценка',mk.val,markupHint,'']]){const c=el('article','','card');c.append(el('div',label,'k'),el('div',v,'value '+cls),el('div',h,'hint'));$('cards').append(c)}
  $('tabs').replaceChildren();for(const t of tabs){const b=el('button',t,t===current?'on':'');b.setAttribute('aria-pressed',t===current);b.onclick=()=>{current=t;focusCode=null;$('search').value='';render()};$('tabs').append(b)}
  let heads=[],rows=[],desc='',numeric=[],title=current,customer=false;
  $('replenishment').hidden=current!=='Пополнение';
@@ -80,7 +92,8 @@ function render(){
   const result=renderDynamics(data,brand,period,month=>{$('period').value=month;render()});
   heads=['Месяц','Продажи без НДС','Заказы с НДС, ₽','Рост продаж','Заказов','Наценка'];
   rows=result.rows;numeric=[1,2,3,4,5];
-  desc='Графики и таблица показывают год по выбранному бренду. Фильтр месяца подсвечивает месяц на графиках и меняет сводные карточки. Текущий месяц неполный. * Наценка по продажам с рассчитанной себестоимостью.';
+  desc='Графики и таблица показывают год по выбранному бренду. Фильтр месяца подсвечивает месяц на графиках и меняет сводные карточки. Текущий месяц неполный. '+markupDescription+' '+markupCoverage;
+  if(result.pendingVat)desc+=' Для наценки ожидаем выручку с НДС из 1С.';
   if(result.otherCurrencies)desc+=' Заказы в прочих валютах доступны на вкладке «Заказы».';
  }else if(current==='Города'){
   const result=renderCities(data,brand,period,render);
@@ -95,7 +108,8 @@ function render(){
   customer=current==='Клиенты';const k=customer?'code':'brand';const keys=customer?[...new Set([...ds,...os,...ss].map(x=>x[k]))]:[...new Set([...names,...ds.map(x=>x.brand),...ss.map(x=>x.brand),...os.map(x=>x.brand)])].filter(v=>!brand||v===brand);
   heads=[customer?'Партнёр':'Бренд',...(customer?['Код']:[]),'Заказы','Продажи без НДС','Нам должны','Просрочено','Наценка','Выручка без себест.'];numeric=customer?[2,3,4,5,6,7]:[1,2,3,4,5,6];
   rows=keys.map(v=>{const debts=ds.filter(x=>x[k]===v),orders=os.filter(x=>x[k]===v),sales=ss.filter(x=>x[k]===v),m=markup(sales);return {rank:sum(debts,'amount'),cells:[...(customer?[partnerName(v),v]:[v]),moneyOrders(orders),rub(sum(sales,'revenue')),rub(sum(debts,'amount')),rub(sum(debts.filter(late),'amount')),m.val+(m.unknown?' *':''),rub(m.missing)]}}).sort((a,b)=>b.rank-a.rank).map(x=>x.cells);
-  desc='Долги на дату обновления. Заказы включают НДС. Продажи — выручка за выбранный период по заказам трёх менеджеров для выбранных пяти брендов на всех складах с учётом возвратов. Наценка = (выручка без НДС − себестоимость) / себестоимость. * Есть продажи без рассчитанной стоимости.';
+  desc='Долги на дату обновления. Заказы включают НДС. Продажи — выручка за выбранный период по заказам трёх менеджеров для выбранных пяти брендов на всех складах с учётом возвратов. '+markupDescription+' '+markupCoverage;
+  if(mk.pendingVat)desc+=' Для наценки ожидаем выручку с НДС из 1С.';
  }else if(current==='Остатки'){
   const complete=x=>(data.stockCoverage?.[x.sku]||(data.stockLimited?'partial':'complete'))==='complete';heads=['Бренд','Артикул','Позиция','Склад','Ед.','В наличии'];numeric=[5];rows=st.map(x=>[x.brand,x.article,x.item,x.warehouse,x.unit,fmt(x.qty)+(complete(x)?'':' *')]);
   const sku=new Set(st.map(x=>x.sku));for(const x of data.sales.filter(bf)){if(!sku.has(x.sku)){rows.push([x.brand,x.article,x.item,'По всем складам',x.unit,complete(x)?'0':'Нет доступного остатка']);sku.add(x.sku)}}rows.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));desc=data.stockLimited?'Доступные в 1С складские остатки по позициям пяти брендов из заказов выбранных менеджеров и связанных продаж с начала года. Звёздочкой отмечены только позиции с ограниченным доступом; по остальным загружен полный остаток.':'Физические остатки на всех складах по позициям пяти брендов из заказов выбранных менеджеров и связанных продаж с начала года. Добавлены проданные позиции с нулевым запасом.';
