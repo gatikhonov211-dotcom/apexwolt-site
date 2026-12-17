@@ -212,7 +212,7 @@
   .distribution-page .filters { grid-template-columns: minmax(0, 1fr); }
 }
 
-#budget form {
+#budget .budget-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   align-items: end;
@@ -229,3 +229,27 @@
 #budget th:not(:first-child) { text-align: right; }
 #budget td:first-child { min-width: 135px; }
 #budget th { white-space: nowrap; }
+
+#budget-editor {
+  margin-block: 12px;
+  padding: 12px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #e1e1e1);
+  border-radius: 14px;
+}
+#budget .budget-fields {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 12px 0 20px;
+}
+#budget legend { margin-bottom: 8px; font-weight: 700; }
+#budget input, #budget select { min-height: 44px; font-size: 16px; }
+#budget .budget-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#budget .budget-actions button { min-height: 44px; }
+#budget button:disabled { opacity: .55; cursor: default; }
+#budget-save-status[data-saved] { color: #147440; }
+#budget-save-status:empty { display: none; }
+@media (max-width: 520px) {
+  #budget .budget-actions > button { width: 100%; }
+}

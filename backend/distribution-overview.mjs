@@ -42,3 +42,74 @@ export async function getOverview(knownVersion) {
   const { version, syncedAt, payload } = saved;
   return version === knownVersion ? { version, syncedAt } : { version, syncedAt, payload };
 }
+
+const budgetKey = 'distribution/budget-settings.json';
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const isDateSerial = n => Number.isInteger(n) && n >= 36526 && n <= 73415;
+const isMoney = n => Number.isFinite(n) && n >= 0 && n <= 1e12;
+const isDelay = n => Number.isInteger(n) && n >= 0 && n <= 365;
+const optional = check => n => n === null || check(n);
+const settingRules = {
+  opening: optional(n => Number.isFinite(n) && Math.abs(n) <= 1e12),
+  rate: optional(n => Number.isFinite(n) && n > 0 && n <= 1e6),
+  reserve: isMoney,
+  credit: isMoney,
+  delay: isDelay,
+  funding: optional(n => Number.isFinite(n) && n > 0 && n <= 100),
+  withdrawal: isMoney,
+  date: optional(isDateSerial),
+  shipment: optional(isDateSerial),
+  cny: isMoney
+};
+const monthRules = { sales: optional(isMoney), receipts: optional(isMoney), delay: optional(isDelay) };
+const dayRules = { extra: optional(isMoney), payout: optional(isMoney) };
+
+function validateFields(fields, rules) {
+  if (!isObject(fields) || Object.entries(fields).some(([name, value]) =>
+    !Object.hasOwn(rules, name) || !rules[name](value))) {
+    throw error(422, 'Проверьте даты и значения бюджета');
+  }
+}
+
+function mergePeriods(previous, changes, rules, isMonth) {
+  if (!isObject(changes) || Object.keys(changes).length > 1000) {
+    throw error(422, 'Проверьте периоды бюджета');
+  }
+  const result = { ...previous };
+  for (const [period, fields] of Object.entries(changes)) {
+    const day = Number(period);
+    if (String(day) !== period || !isDateSerial(day) ||
+        (isMonth && new Date((day - 25569) * 86400000).getUTCDate() !== 1)) {
+      throw error(422, 'Неверная дата в бюджете');
+    }
+    validateFields(fields, rules);
+    result[period] = { ...result[period], ...fields };
+  }
+  return result;
+}
+
+export function getBudgetSettings() {
+  return getJson(budgetKey);
+}
+
+export async function saveBudgetSettings(body) {
+  const { revision, asOf, values = {}, months = {}, days = {} } = body;
+  if (!Number.isSafeInteger(revision) || revision < 0 || !isDateSerial(asOf)) {
+    throw error(422, 'Неверная версия бюджета');
+  }
+  validateFields(values, settingRules);
+  return updateJson(budgetKey, previous => {
+    if (revision !== (previous?.revision ?? 0)) {
+      throw error(409, 'Бюджет уже изменён. Загрузите обновлённые данные.');
+    }
+    const settings = {
+      revision: revision + 1,
+      savedAt: new Date().toISOString(),
+      openingAsOf: Object.hasOwn(values, 'opening') ? asOf : previous?.openingAsOf ?? null,
+      values: { ...previous?.values, ...values },
+      months: mergePeriods(previous?.months, months, monthRules, true),
+      days: mergePeriods(previous?.days, days, dayRules, false)
+    };
+    return { value: settings, result: settings };
+  });
+}

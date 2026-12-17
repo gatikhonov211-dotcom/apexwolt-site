@@ -20,7 +20,7 @@
 //   POST /api/admin/orders/<номер>  {status} — статус заявки: new | work | done
 import crypto from 'node:crypto';
 import { isIP } from 'node:net';
-import { getOverview, saveOverview } from './distribution-overview.mjs';
+import { getOverview, saveOverview, getBudgetSettings, saveBudgetSettings } from './distribution-overview.mjs';
 import { companyCardAvailable, saveCompanyCard, getCompanyCard } from './company-documents.mjs';
 import { staffOf, listManagers, saveManager, managerRecord, territoryKey, validTerritory, canSeeCompany, canSeeOrder, orderView } from './access.mjs';
 import { isValidInn } from './inn.mjs';
@@ -417,8 +417,15 @@ const routes = {
   'GET admin/distribution/overview': async ({ event, query }) => {
     const session = await requireRole(event, 'admin');
     if (!canViewDistribution(session.email)) throw httpError(403, 'Дашборд доступен владельцу платформы');
-    const [overview, b2b] = await Promise.all([getOverview(query.version), distributionOrders()]);
-    return { ok: true, ...overview, ...b2b };
+    const [overview, b2b, budgetSettings] = await Promise.all([
+      getOverview(query.version), distributionOrders(), getBudgetSettings()
+    ]);
+    return { ok: true, ...overview, ...b2b, budgetSettings };
+  },
+  'PUT admin/distribution/budget': async ({ event, body }) => {
+    const session = await requireRole(event, 'admin');
+    if (!canViewDistribution(session.email)) throw httpError(403, 'Дашборд доступен владельцу платформы');
+    return { ok: true, budgetSettings: await saveBudgetSettings(body) };
   },
 
   'PUT distribution/overview': async ({ event, body }) => {

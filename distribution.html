@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru" data-distribution="online"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Дистрибуция — APEXWOLT B2B</title><link rel="stylesheet" href="assets/js/distribution/style.css?v=377a91a766"><link rel="stylesheet" href="assets/js/distribution/expenses.css?v=540aed1e61">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/app.css?v=b89fb6de">
-<link rel="stylesheet" href="assets/css/distribution.css?v=1a704283"><script src="assets/js/distribution/dynamics.js?v=3325b8a1d1" defer></script><script src="assets/js/distribution/cities.js?v=a0597b01b9" defer></script><script src="assets/js/distribution/replenishment-model.js?v=ba8cc76073" defer></script><script src="assets/js/distribution/replenishment.js?v=ba4b7bf1ad" defer></script><script src="assets/js/config.js?v=d9222fc49f" defer></script><script src="assets/js/auth.js?v=5a78b71724" defer></script><script src="assets/js/distribution/budget.js?v=425f49afd6" defer></script><script src="assets/js/distribution/online.js?v=f7892d2028" defer></script><script type="module" src="assets/js/distribution/expenses-ui.mjs?v=098b0e5dfe"></script><script src="assets/js/distribution/app.js?v=0a32ca2cd1" defer></script></head><body>
+<link rel="stylesheet" href="assets/css/distribution.css?v=d6e8459a"><script src="assets/js/distribution/dynamics.js?v=3325b8a1d1" defer></script><script src="assets/js/distribution/cities.js?v=a0597b01b9" defer></script><script src="assets/js/distribution/replenishment-model.js?v=ba8cc76073" defer></script><script src="assets/js/distribution/replenishment.js?v=ba4b7bf1ad" defer></script><script src="assets/js/config.js?v=d9222fc49f" defer></script><script src="assets/js/auth.js?v=5a78b71724" defer></script><script src="assets/js/distribution/budget.js?v=253e2d9d83" defer></script><script src="assets/js/distribution/online.js?v=f22cefec98" defer></script><script type="module" src="assets/js/distribution/expenses-ui.mjs?v=098b0e5dfe"></script><script src="assets/js/distribution/app.js?v=0a32ca2cd1" defer></script></head><body>
 <a class="skip-link" href="#dashboard-content">К содержимому</a>
 <header class="site-header distribution-header">
   <div class="header-inner">
@@ -41,10 +41,25 @@
   <p id="budget-empty" class="hint">Ожидаем данные бюджета с ПК.</p>
   <div id="budget-body" hidden>
     <p id="budget-date"></p>
-    <form autocomplete="off">
-      <button class="button button-ghost" type="button">Вернуть значения Excel</button>
-    </form>
-    <p class="hint">Изменения действуют в этой вкладке до перезагрузки или обновления книги. Постоянные настройки задаются в Excel.</p>
+    <details id="budget-editor">
+      <summary>Редактировать бюджет</summary>
+      <form autocomplete="off" novalidate>
+        <fieldset class="budget-fields" id="budget-settings"><legend>Параметры прогноза</legend></fieldset>
+        <fieldset class="budget-fields" id="budget-month-editor">
+          <legend>План на месяц</legend>
+          <label>Месяц<select id="budget-month-select"></select></label>
+        </fieldset>
+        <fieldset class="budget-fields" id="budget-day-editor">
+          <legend>Прочие поступления и расходы</legend>
+          <label>Дата<input id="budget-day-select" type="date"></label>
+        </fieldset>
+        <div class="budget-actions">
+          <button class="button button-dark" type="submit" disabled>Сохранить бюджет</button>
+          <button class="button button-ghost" type="button" id="budget-reset">Вернуть сохранённые</button>
+        </div>
+        <p id="budget-save-status" role="status"></p>
+      </form>
+    </details>
     <p role="status"></p>
     <div class="scroll" tabindex="0" role="region" aria-label="Сравнение сценариев">
       <table><thead><tr><th>Показатель</th><th>План</th><th>Прогноз</th><th>С изъятием</th><th>Прогноз − план</th><th>Эффект изъятия</th></tr></thead>

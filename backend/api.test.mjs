@@ -429,6 +429,23 @@ test('Дистрибуция доступна только выбранному 
   assert.equal(overview.statusCode, 200);
   assert.equal(overview.json.version, null);
   assert.ok(overview.json.orders.some(order => order.id === id));
+  const budgetPath = '/api/admin/distribution/budget';
+  const patch = { revision: 0, asOf: 46372, values: { opening: 500000, delay: 30 },
+    months: { 46357: { sales: 1000000, receipts: null } }, days: { 46373: { payout: 15000 } } };
+  for (const [sessionToken, status] of [[undefined, 401], [manager.token, 403], [otherAdmin.token, 403], [token, 401]]) {
+    assert.equal((await call('PUT', budgetPath, { token: sessionToken, body: patch })).statusCode, status);
+  }
+  const put = body => call('PUT', budgetPath, { token: admin.token, body });
+  assert.equal((await put({ ...patch, days: { 46373: { paid: 15000 } } })).statusCode, 422);
+  const saved = await put(patch);
+  assert.equal(saved.statusCode, 200);
+  assert.equal(saved.json.budgetSettings.revision, 1);
+  assert.equal((await put(patch)).statusCode, 409);
+  assert.equal((await put({ revision: 1, asOf: 46373, months: { 46357: { delay: 21 } } })).statusCode, 200);
+  const reloaded = await call('GET', overviewPath, { token: admin.token });
+  assert.equal(reloaded.json.budgetSettings.openingAsOf, 46372);
+  assert.deepEqual(reloaded.json.budgetSettings.months['46357'], { sales: 1000000, receipts: null, delay: 21 });
+  assert.equal(reloaded.json.budgetSettings.days['46373'].payout, 15000);
   assert.equal((await call('GET', '/api/admin/orders', { token })).statusCode, 401);
   await revokeSession(verifyToken(admin.token));
   assert.equal((await call('GET', ordersPath, { token })).statusCode, 401);

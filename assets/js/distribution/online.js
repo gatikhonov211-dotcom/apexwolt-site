@@ -60,7 +60,7 @@
         if (response.payload) cached = await decode(response.payload);
         version = response.version;
         drawRequests(response);
-        window.updateBudget?.(cached?.budget);
+        window.updateBudget?.(cached?.budget, response.budgetSettings);
         window.ExpenseDashboard?.update(cached?.profitability || { entries: null, sales: [] });
         syncDate.textContent = response.syncedAt
           ? 'Синхронизировано с ПК ' + date.format(new Date(response.syncedAt)) + ' · Красноярск'

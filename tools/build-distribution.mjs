@@ -109,10 +109,25 @@ const budget = `
   <p id="budget-empty" class="hint">Ожидаем данные бюджета с ПК.</p>
   <div id="budget-body" hidden>
     <p id="budget-date"></p>
-    <form autocomplete="off">
-      <button class="button button-ghost" type="button">Вернуть значения Excel</button>
-    </form>
-    <p class="hint">Изменения действуют в этой вкладке до перезагрузки или обновления книги. Постоянные настройки задаются в Excel.</p>
+    <details id="budget-editor">
+      <summary>Редактировать бюджет</summary>
+      <form autocomplete="off" novalidate>
+        <fieldset class="budget-fields" id="budget-settings"><legend>Параметры прогноза</legend></fieldset>
+        <fieldset class="budget-fields" id="budget-month-editor">
+          <legend>План на месяц</legend>
+          <label>Месяц<select id="budget-month-select"></select></label>
+        </fieldset>
+        <fieldset class="budget-fields" id="budget-day-editor">
+          <legend>Прочие поступления и расходы</legend>
+          <label>Дата<input id="budget-day-select" type="date"></label>
+        </fieldset>
+        <div class="budget-actions">
+          <button class="button button-dark" type="submit" disabled>Сохранить бюджет</button>
+          <button class="button button-ghost" type="button" id="budget-reset">Вернуть сохранённые</button>
+        </div>
+        <p id="budget-save-status" role="status"></p>
+      </form>
+    </details>
     <p role="status"></p>
     <div class="scroll" tabindex="0" role="region" aria-label="Сравнение сценариев">
       <table><thead><tr><th>Показатель</th><th>План</th><th>Прогноз</th><th>С изъятием</th><th>Прогноз − план</th><th>Эффект изъятия</th></tr></thead>
