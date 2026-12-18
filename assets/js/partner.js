@@ -7,6 +7,23 @@
   const formMsg = document.getElementById('pf-msg');
   const findBtn = document.getElementById('pf-find');
   const submitBtn = document.getElementById('pf-submit');
+  const auth = window.ApexAuth;
+  const adding = auth?.isPartner;
+  if (adding) {
+    const company = auth.user.company;
+    document.querySelector('.partner-intro h1').textContent = 'Добавить организацию';
+    document.querySelector('.partner-intro .category-lead').textContent =
+      'Укажите новый ИНН. После одобрения вы сможете выбирать организацию в кабинете. Для каждой компании действуют свои цены.';
+    document.querySelector('.breadcrumbs [aria-current]').textContent = 'Добавить организацию';
+    f('email').value = auth.user.email;
+    f('email').readOnly = true;
+    f('contactName').value = company.contact || '';
+    f('phone').value = company.phone || '';
+    f('position').value = company.position || '';
+    const back = document.querySelector('#partner-done a');
+    back.href = 'account.html#companies';
+    back.textContent = 'Вернуться в кабинет';
+  }
   const cardInput = f('companyCard');
   const cardName = document.getElementById('pf-card-name');
   const cardRemove = document.getElementById('pf-card-remove');
@@ -118,20 +135,26 @@
         try { payload.companyCard = await readCard(card); }
         catch (error) { setMsg(formMsg, error.message); return; }
       }
-      const res = await fetch(`${API}/api/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json.ok) {
-        Object.keys(json.errors || {}).forEach(k => f(k === 'consent' ? 'consent' : k)?.classList.add('is-invalid'));
-        setMsg(formMsg, json.errors ? Object.values(json.errors)[0] : json.error || 'Не удалось отправить заявку');
-        return;
+      let json;
+      if (adding) {
+        if (!auth.isPartner) throw new Error('Войдите в кабинет заново.');
+        json = await auth.api('/api/register', { method: 'POST', body: payload });
+      } else {
+        const res = await fetch(`${API}/api/register`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw Object.assign(new Error(json.error || 'Не удалось отправить заявку'), { data: json });
       }
       document.getElementById('pf-id').textContent = json.id;
       form.hidden = true;
       const done = document.getElementById('partner-done');
       done.hidden = false;
       done.focus();
-    } catch {
-      setMsg(formMsg, 'Сервер недоступен. Попробуйте позже или позвоните менеджеру: +7 (933) 023-88-43.');
+    } catch (err) {
+      const errors = err.data?.errors;
+      if (errors) {
+        for (const key of Object.keys(errors)) f(key)?.classList.add('is-invalid');
+        setMsg(formMsg, Object.values(errors)[0]);
+      } else setMsg(formMsg, err.message || 'Сервер недоступен. Попробуйте позже или позвоните менеджеру: +7 (933) 023-88-43.');
     } finally {
       submitBtn.disabled = false;
     }

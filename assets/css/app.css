@@ -794,3 +794,61 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 #pf-card-button{align-self:flex-start;cursor:pointer}
 #pf-company-card:focus-visible + #pf-card-button{outline:2px solid var(--blue);outline-offset:3px}
 #pf-card-name{overflow-wrap:anywhere}
+
+/* Выбор организации партнёра */
+.company-picker {
+  scroll-margin-top: 138px;
+  margin-top: 24px;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: white;
+}
+.company-title, .company-choice, .active-company {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.company-title h2, #recent-orders h2 { font-size: clamp(20px, 2.2vw, 28px); margin: 0; letter-spacing: -.035em; }
+.company-list { display: grid; gap: 10px; margin-top: 16px; grid-template-columns: repeat(auto-fit,minmax(min(330px,100%),1fr)); }
+.company-choice {
+  padding: 16px;
+  min-width: 0;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  text-align: left;
+  background: white;
+  color: var(--ink);
+}
+.company-choice span { display: grid; gap: 5px; overflow-wrap: anywhere; min-width: 0; }
+.company-choice b { font-size: 16px; }
+.company-choice small { color: var(--muted); font-size: 13px; }
+.company-choice strong, .active-company span { color: var(--blue); font-size: 13px; font-weight: 600; }
+.company-choice[aria-pressed=true] { background: var(--blue-soft); border-color: var(--blue); opacity: 1; cursor: default; }
+.company-choice:enabled:hover { border-color: var(--blue); }
+.company-choice.is-pending strong { color: #915407; }
+.company-picker .form-msg:empty { display: none; }
+.account-head h1, .account-head .category-lead { overflow-wrap: anywhere; }
+.account-head > div { min-width: 0; }
+.active-company { background: var(--blue-soft); font-size: 14px; padding: 10px max(16px, calc((100% - 1320px)/2)); }
+.active-company strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.active-company span { flex: none; }
+#recent-orders { margin: 32px 0; }
+#recent-orders h2 { margin-bottom: 12px; }
+.account-order { background: #fff; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: var(--r-md); }
+.account-order + .account-order { margin-top: 8px; }
+.account-order summary { display: grid; align-items: center; gap: 8px; cursor: pointer; grid-template-columns: 2fr 1fr 1fr 1fr auto; }
+.account-order summary::after { content: '+'; font-size: 19px; }
+.account-order[open] summary::after { content: '−'; }
+.account-order span, .account-order ul { color: var(--muted); font-size: 14px; }
+.account-order ul { padding-left: 16px; line-height: 1.6; }
+@media(max-width:640px) {
+  .company-title { flex-direction: column; align-items: stretch; }
+  .company-choice { padding: 12px; gap: 8px; }
+  .company-choice b { font-size: 15px; }
+  .company-choice strong { max-width: 85px; text-align: right; }
+  .account-order summary { grid-template-columns: minmax(0,1fr) auto auto; font-size: 14px; }
+  .account-order summary::after { grid-column: 3; grid-row: 1/3; }
+  .active-company span { max-width: 115px; }
+}

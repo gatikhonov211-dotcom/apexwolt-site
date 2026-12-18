@@ -33,7 +33,27 @@
     document.dispatchEvent(new CustomEvent('apex:prices', { detail: prices }));
   }
 
+  function withSelection(user) {
+    if (user?.role !== 'partner' || session?.user.email !== user.email) return user;
+    const active = session.user.company;
+    const company = user.companies?.find(c => active?.key ? c.key === active.key : c.inn === active?.inn);
+    return company ? { ...user, company } : user;
+  }
+
+  // Выбор хранится в текущей вкладке, поэтому две вкладки могут работать с разными ИНН.
+  async function chooseCompany(key) {
+    const token = session?.token;
+    const { user } = await api('/api/me');
+    const company = user.companies?.find(c => c.key === key);
+    if (!company || !token || token !== session?.token) throw new Error('Доступ изменился. Обновите кабинет.');
+    saveSession({ ...session, user: { ...user, company } });
+    prices = null;
+    priceRequest = null;
+    location.reload();
+  }
+
   function setSession(token, user, expiresAt) {
+    user = withSelection(user);
     saveSession(token && user && expiresAt > Date.now() ? { token, user, expiresAt } : null);
     prices = null;
     priceRequest = null;
@@ -82,15 +102,18 @@
     if (prices) return prices;
     if (priceRequest) return priceRequest;
     const token = session.token;
-    priceRequest = api('/api/prices').then(json => {
-      if (session?.token !== token) return null;
+    const key = session.user.company?.key;
+    const stillCurrent = () => session?.token === token && session.user.company?.key === key;
+    priceRequest = api('/api/prices' + (key ? '?companyKey=' + encodeURIComponent(key) : '')).then(json => {
+      if (!stillCurrent()) return null;
+      if (key && key !== json.companyKey) throw new Error('Обновите кабинет');
       prices = json.ready ? json.prices : {};
       return prices;
     }).catch(() => {
-      if (session?.token === token) pricesFailed = true;
+      if (stillCurrent()) pricesFailed = true;
       return null;
     }).finally(() => {
-      if (session?.token === token) {
+      if (stillCurrent()) {
         priceRequest = null;
         priceEvent();
       }
@@ -99,8 +122,14 @@
   }
 
   window.ApexAuth = {
-    api, setSession, logout, loadPrices,
-    updateUser(user) { if (session) saveSession({ ...session, user }); },
+    api, setSession, logout, loadPrices, chooseCompany,
+    updateUser(user) {
+      if (!session) return;
+      const next = withSelection(user);
+      const changed = session.user.company?.key !== next.company?.key;
+      saveSession({ ...session, user: next });
+      if (changed) location.reload();
+    },
     get user() { return session?.user; },
     get isPartner() { return session?.user?.role === 'partner'; },
     get isManager() { return ['manager', 'admin'].includes(session?.user?.role); },

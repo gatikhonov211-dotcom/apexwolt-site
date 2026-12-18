@@ -450,3 +450,69 @@ test('Дистрибуция доступна только выбранному 
   await revokeSession(verifyToken(admin.token));
   assert.equal((await call('GET', ordersPath, { token })).statusCode, 401);
 });
+
+test('Одна почта, несколько ИНН: одобрение, изоляция цен, заявок и отзыв доступа', async () => {
+  const { putJson } = await import('./kv.mjs');
+  const { emailKey, createSession } = await import('./auth.mjs');
+  const { getRegistration, saveCosts } = await import('./store.mjs');
+  const email = 'multiple@example.test';
+  const ip = '192.0.2.125';
+  const admin = (await createSession('manager1@example.com', 'admin', 'email')).token;
+  const first = '9000000014', second = '7736207543';
+  const register = (inn, token) => call('POST', '/api/register', { token, ip, body: {
+    inn, companyName: 'Компания ' + inn, ...location, consent: true, contactName: 'Покупатель',
+    phone: '+7 900 000-00-00', email: token ? 'changed@example.test' : email.toUpperCase()
+  } });
+  const decide = (inn, action, coefficient) => call('POST', '/api/admin/registrations/' + inn, {
+    token: admin, ip, body: { action, coefficient, ...location }
+  });
+  assert.equal((await register(first)).statusCode, 201);
+  assert.equal((await decide(first, 'approve', 1.1)).statusCode, 200);
+  await putJson('users/' + emailKey(email) + '.json', { email, role: 'partner', inn: first });
+  const initial = (await createSession(email, 'partner', 'email')).token;
+  const password = crypto.randomUUID();
+  const token = (await call('POST', '/api/auth/password', { ip, token: initial, body: { password } })).json.token;
+  const me = async () => (await call('GET', '/api/me', { token, ip })).json.user;
+  assert.equal((await me()).company.inn, first);
+  const concurrent = await Promise.all([register(second, token), register(second, token)]);
+  assert.deepEqual(concurrent.map(r => r.statusCode).sort(), [201, 409]);
+  assert.equal((await register(second, token)).statusCode, 409);
+  assert.equal((await getRegistration(second)).contact.email, email);
+  assert.deepEqual((await me()).applications.map(c => c.inn), [second]);
+  assert.deepEqual((await me()).companies.map(c => c.inn), [first]);
+  assert.equal((await decide(second, 'approve', 1.4)).statusCode, 200);
+  const user = await me();
+  assert.equal(user.applications.length, 0);
+  const [a, b] = user.companies;
+  assert.deepEqual(user.companies.map(c => c.inn), [first, second]);
+  assert.equal(b.coefficient, undefined);
+  await saveCosts({ costs: { DEMO: 100 } });
+  const prices = companyKey => call('GET', '/api/prices', { ip, token, query: { companyKey } });
+  assert.equal((await prices(a.key)).json.prices.DEMO, 110);
+  assert.equal((await prices(b.key)).json.prices.DEMO, 140);
+  assert.equal((await prices()).statusCode, 403);
+  const order = companyKey => call('POST', '/api/orders', { ip, token, body: {
+    companyKey, inn:first, items:[{sku:'DEMO', title:'Демо', qty:2}], name:'Покупатель',
+    phone:'+7 900 000-00-00', consent:true
+  } });
+  assert.equal((await order('foreign-key')).statusCode, 403);
+  assert.equal((await order()).statusCode, 403);
+  const created = await order(b.key);
+  assert.equal(created.json.total, 280);
+  const history = companyKey => call('GET', '/api/account/orders', { ip, token, query: { companyKey } });
+  assert.equal((await history(a.key)).json.orders.length, 0);
+  assert.deepEqual((await history(b.key)).json.orders.map(o => o.id), [created.json.id]);
+  const outsider = (await createSession('buyer@example.ru', 'partner', 'email')).token;
+  for (const route of ['/api/account/orders', '/api/prices']) {
+    assert.equal((await call('GET', route, { ip, token: outsider, query: {companyKey:b.key} })).statusCode, 403);
+  }
+  assert.equal((await decide(first, 'reject')).statusCode, 200);
+  assert.equal((await prices(a.key)).statusCode, 403);
+  assert.equal((await order(a.key)).statusCode, 403);
+  assert.equal((await me()).company.inn, second);
+  const byPassword = () => call('POST', '/api/auth/login', { ip, body: { email, password } });
+  assert.equal((await byPassword()).json.user.company.inn, second);
+  assert.equal((await decide(second, 'reject')).statusCode, 200);
+  assert.equal((await prices(b.key)).statusCode, 401);
+  assert.equal((await byPassword()).statusCode, 401);
+});

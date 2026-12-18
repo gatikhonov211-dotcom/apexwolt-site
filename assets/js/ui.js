@@ -203,7 +203,11 @@
         <button type="button" class="hicon" data-open="request">${icon.request}<span>Заявка</span><b data-count="request" hidden></b></button>
       </nav>
     </div>
-  </header>`;
+  </header>
+  ${auth?.isPartner && auth.user.companies?.length > 1 && page !== 'account' ? `
+    <a class="active-company" href="account.html#companies">
+      <strong>${esc(auth.user.company.name)}</strong><span>Сменить организацию</span>
+    </a>` : ''}`;
 
   const bottomNav = `
   <nav class="bottom-nav" aria-label="Быстрые действия">
@@ -433,7 +437,9 @@
         <button type="button" class="link muted" data-clear-compare>Очистить сравнение</button>`;
     },
     request() {
-      const quick = `<form id="quick-order" class="quick-order">
+      const companyLink = auth?.isPartner && auth.user.companies?.length > 1
+        ? `<p class="rq-account"><b>${esc(auth.user.company.name)}</b> · ИНН ${esc(auth.user.company.inn)}<br><a class="link" href="account.html#companies">Сменить организацию</a></p>` : '';
+      const quick = `${companyLink}<form id="quick-order" class="quick-order">
         <h3>Быстрое добавление</h3>
         <div class="quick-order-fields">
           <div class="field"><label for="quick-code">Артикул или штрихкод</label><input id="quick-code" name="code" autocomplete="off" placeholder="Например, 7/14/04" required></div>
@@ -485,7 +491,7 @@
           </div>`, meta(store.byId(r.id)))).join('')}</ul>
         <p class="total"><span>${partner ? (loading ? 'Загружаем ваши цены…' : 'Сумма по вашим ценам') : `Ориентир по ${priceKinds(rows.map(r => store.byId(r.id)))}`}${ask ? '*' : ''}</span><b>${money(total)}</b></p>
         <p class="hint">${ask ? '* Без позиций с ценой по запросу. ' : ''}${retail ? '** Ваша цена на эту позицию ещё не загружена — в сумме учтена МРЦ/РРЦ. ' : ''}Итоговые цены и сроки подтвердит менеджер. Отправка заявки не является договором или оплатой.</p>
-        <form class="request-form" id="request-form" novalidate>
+        <form class="request-form" id="request-form" data-company-key="${esc(c.key)}" novalidate>
           ${partner ? `<p class="rq-account">Подтверждение с персональными ценами придёт на email вашего аккаунта.</p>` : ''}
           <div class="field"><label for="rq-company">Организация</label><input id="rq-company" name="company" autocomplete="organization" required${val(c.name)}${lock}></div>
           <div class="field"><label for="rq-inn">ИНН</label><input id="rq-inn" name="inn" inputmode="numeric" pattern="\\d{10}|\\d{12}" required${val(c.inn)}${lock}></div>
@@ -617,6 +623,7 @@
     const f = form.elements;
     const body = {
       items: store.request().map(r => { const p = store.byId(r.id); return { sku: p.sku, title: p.title, qty: r.qty, retail: p.price || null, retailKind: p.price ? priceKind(p) : null }; }),
+      ...(form.dataset.companyKey ? { companyKey: form.dataset.companyKey } : {}),
       company: f.company.value.trim(), inn: f.inn.value.trim(), name: f.name.value.trim(),
       phone: f.phone.value.trim(), email: f.email.value.trim(), comment: f.comment.value.trim(), consent: f.consent.checked
     };

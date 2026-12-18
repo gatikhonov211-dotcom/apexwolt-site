@@ -1,10 +1,10 @@
 // Данные B2B поверх хранилища kv.mjs (Object Storage в облаке, файлы backend/data/kv локально):
 //   registrations/<ИНН>.json  — заявка организации: реквизиты, контакт, статус, коэффициент
-//   users/<ключ email>.json   — доступ партнёра: email → ИНН организации (создаётся при одобрении)
+//   users/<ключ email>.json   — доступ партнёра: email → одобренные ИНН и заявки из кабинета
 //   costs.json                — закупочная стоимость по артикулам (загружает менеджер из Excel)
 //   codes/<ключ email>.json   — одноразовые коды входа (auth.mjs)
 // Закупочная стоимость и коэффициенты никогда не попадают в публичные данные сайта.
-import { getJson, putJson, remove, listKeys } from './kv.mjs';
+import { getJson, putJson, updateJson, listKeys } from './kv.mjs';
 
 const regKey = inn => `registrations/${inn}.json`;
 const userKey = emailKey => `users/${emailKey}.json`;
@@ -18,6 +18,12 @@ export async function findRegistrationByInn(inn) {
   return r && r.status !== 'rejected' ? r : null;
 }
 
+export async function createRegistration(record) {
+  return updateJson(regKey(record.company.inn), previous =>
+    previous && previous.status !== 'rejected' ? { result: false } : { value: record, result: true }
+  );
+}
+
 export async function saveRegistration(record) {
   return putJson(regKey(record.company.inn), record);
 }
@@ -28,16 +34,32 @@ export async function listRegistrations() {
   return list.filter(Boolean).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export async function getUser(emailKey) {
-  return getJson(userKey(emailKey));
+// Старые записи содержали только один inn. При первой правке сохраняем и его.
+function companyInns(user) {
+  return user?.inns ?? (user?.inn ? [user.inn] : []);
 }
 
-export async function saveUser(emailKey, user) {
-  return putJson(userKey(emailKey), user);
+export async function getUser(key) {
+  const user = await getJson(userKey(key));
+  return user && { ...user, inns: companyInns(user) };
 }
 
-export async function removeUser(emailKey) {
-  return remove(userKey(emailKey));
+export async function setCompanyAccess(key, record) {
+  const { inn } = record.company;
+  return updateJson(userKey(key), previous => {
+    const inns = new Set(companyInns(previous));
+    const pending = new Set(previous?.pending || []);
+    const hadAccess = inns.has(inn);
+    if (record.status === 'approved') inns.add(inn);
+    if (record.status === 'rejected') inns.delete(inn);
+    if (record.status === 'pending') pending.add(inn);
+    else pending.delete(inn);
+    if (!previous && record.status === 'rejected') return {};
+    return {
+      value: { email: record.contact.email, role: 'partner', inns: [...inns], pending: [...pending] },
+      result: hadAccess && !inns.size
+    };
+  });
 }
 
 export async function getCosts() {

@@ -1,6 +1,19 @@
 /* Локальное состояние: избранное, сравнение, заявка. Только localStorage — это прототип без backend. */
 (function () {
-  const KEYS = { fav: 'apx-fav', cmp: 'apx-compare', req: 'apx-request' };
+  const account = window.ApexAuth?.user;
+  const companyKey = account?.company?.key;
+  const cartKey = companyKey ? 'apx-request-' + companyKey : 'apx-request';
+  const KEYS = { fav: 'apx-fav', cmp: 'apx-compare', req: cartKey };
+  // Сохраняем старую корзину при первом входе партнёра с одной организацией.
+  if (companyKey && account.companies?.length === 1) {
+    try {
+      const legacy = localStorage.getItem('apx-request');
+      if (legacy && localStorage.getItem(cartKey) === null) {
+        localStorage.setItem(cartKey, legacy);
+        localStorage.removeItem('apx-request');
+      }
+    } catch { /* Хранилище браузера может быть отключено. */ }
+  }
   const COMPARE_LIMIT = 4;
   const listeners = new Set();
 

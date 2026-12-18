@@ -25,7 +25,7 @@ import { companyCardAvailable, saveCompanyCard, getCompanyCard } from './company
 import { staffOf, listManagers, saveManager, managerRecord, territoryKey, validTerritory, canSeeCompany, canSeeOrder, orderView } from './access.mjs';
 import { isValidInn } from './inn.mjs';
 import { findPartyByInn, MOCK_PARTIES } from './dadata.mjs';
-import { findRegistrationByInn, getRegistration, saveRegistration, listRegistrations, getUser, saveUser, removeUser, getCosts, saveCosts, saveOrder, listOrders, findOrder } from './store.mjs';
+import { findRegistrationByInn, getRegistration, createRegistration, saveRegistration, listRegistrations, getUser, setCompanyAccess, getCosts, saveCosts, saveOrder, listOrders, findOrder } from './store.mjs';
 import { notifyRegistration, sendLoginCode, sendAccessGranted, notifyOrder } from './mailer.mjs';
 import { normalizeEmail, isValidEmail, emailKey, adminEmails, canViewDistribution, createDistributionGrant, verifyDistributionGrant, issueCode, checkCode, createSession, trackedSession, revokeSession, revokeSessions, verifiedRecently, passwordProblem, hasPassword, setPassword, checkPassword, removePassword } from './auth.mjs';
 
@@ -122,10 +122,23 @@ async function identityOf(email) {
   const staff = await staffOf(email);
   if (staff) return staff;
   const user = await getUser(emailKey(email));
-  if (!user) return null;
-  const reg = await getRegistration(user.inn);
-  if (!reg || reg.status !== 'approved' || normalizeEmail(reg.contact.email) !== email) return null;
-  return { role: 'partner', email, registration: reg };
+  if (!user?.inns.length) return null;
+  const linked = await Promise.all(user.inns.map(getRegistration));
+  const registrations = linked.filter(reg => reg?.status === 'approved' && normalizeEmail(reg.contact.email) === email);
+  if (!registrations.length) return null;
+  return { role: 'partner', email, registrations, pending: user.pending || [] };
+}
+
+// Идентификатор выбирает организацию только среди одобренных для текущей почты.
+const companyKey = reg => crypto.createHash('sha256')
+  .update(JSON.stringify([reg.company.inn, reg.id, reg.createdAt])).digest('hex').slice(0, 32);
+
+function selectedCompany(session, key) {
+  const links = session.registrations;
+  if (key === undefined && links.length === 1) return links[0];
+  const reg = links.find(r => companyKey(r) === key);
+  if (!reg) throw httpError(403, 'Выберите доступную организацию в кабинете');
+  return reg;
 }
 
 function bearer(event) {
@@ -148,12 +161,23 @@ const requireRole = async (event, role) => {
 };
 
 const publicCompany = reg => ({
-  id: reg.id, status: reg.status, name: reg.company.name, inn: reg.company.inn,
+  key: companyKey(reg), id: reg.id, status: reg.status, name: reg.company.name, inn: reg.company.inn,
   contact: reg.contact.name, position: reg.contact.position || '', email: reg.contact.email, phone: reg.contact.phone,
   region: reg.company.region || '', locality: reg.company.locality || '', locationVerified: Boolean(reg.company.locationVerifiedAt)
 });
 
-const userView = async s => ({ role: s.role, email: s.email, distributionAccess: canViewDistribution(s.email), territories: s.territories || [], company: s.registration ? publicCompany(s.registration) : null, hasPassword: await hasPassword(s.email) });
+async function userView(s) {
+  const companies = (s.registrations || []).map(publicCompany);
+  const pending = await Promise.all((s.pending || []).map(getRegistration));
+  const applications = pending
+    .filter(reg => reg?.status === 'pending' && normalizeEmail(reg.contact.email) === s.email)
+    .map(reg => ({ id: reg.id, name: reg.company.name, inn: reg.company.inn }));
+  return {
+    role: s.role, email: s.email, distributionAccess: canViewDistribution(s.email),
+    territories: s.territories || [], company: companies[0] || null, companies, applications,
+    hasPassword: await hasPassword(s.email)
+  };
+}
 
 // Выдать токен после проверки кода или пароля: права (менеджер / одобренный партнёр) проверяются заново.
 async function startSession(email, method, passwordHash) {
@@ -221,8 +245,10 @@ const routes = {
     return { ok: true, company };
   },
 
-  'POST register': async ({ body, ip }) => {
+  'POST register': async ({ body, ip, event }) => {
     if (tooMany(ip, 'register', 8)) throw httpError(429, 'Слишком много заявок, попробуйте через минуту');
+    const account = bearer(event) ? await requireRole(event, 'partner') : null;
+    if (account) body.email = account.email;
     const errors = validateRegistration(body);
     if (Object.keys(errors).length) throw httpError(422, 'Проверьте поля формы', { errors });
     const inn = clean(body.inn);
@@ -243,7 +269,8 @@ const routes = {
       if (tooMany(ip, 'company-card', 10)) throw httpError(429, 'Слишком много попыток загрузки. Попробуйте через минуту.');
       record.companyCard = await saveCompanyCard(body.companyCard);
     }
-    await saveRegistration(record);
+    if (!await createRegistration(record)) throw httpError(409, 'Заявка для этой организации уже подана — свяжитесь с менеджером');
+    if (account) await setCompanyAccess(emailKey(account.email), record);
     console.log(`[register] новая заявка ${record.id}`);
     await notifyRegistration(record).catch(() => console.error('[mail] Не удалось отправить письмо о регистрации'));
     return { httpStatus: 201, ok: true, id: record.id, status: record.status };
@@ -254,7 +281,7 @@ const routes = {
     if (!isValidEmail(email)) throw httpError(422, 'Проверьте email');
     if (tooMany(ip, 'auth', 10)) throw httpError(429, 'Слишком много запросов, попробуйте через минуту');
     // Код уходит только менеджеру или одобренному партнёру; ответ одинаковый, чтобы не раскрывать, кто зарегистрирован.
-    const allowed = Boolean(await staffOf(email)) || Boolean(await getUser(emailKey(email)));
+    const allowed = Boolean(await staffOf(email)) || Boolean((await getUser(emailKey(email)))?.inns.length);
     if (allowed) {
       const res = await issueCode(email);
       if (res.code) {
@@ -309,13 +336,29 @@ const routes = {
     return { ok: true, user: await userView(s) };
   },
 
-  'GET prices': async ({ event }) => {
+  'GET account/orders': async ({ event, query }) => {
+    const session = await requireRole(event, 'partner');
+    const reg = selectedCompany(session, query.companyKey);
+    const key = companyKey(reg);
+    // Старые заказы без ключа доступны только с момента этой регистрации.
+    const orders = (await listOrders()).filter(order =>
+      order.partner && order.company?.inn === reg.company.inn &&
+      normalizeEmail(order.contact?.email) === session.email &&
+      (order.companyKey ? order.companyKey === key : order.createdAt >= reg.createdAt)
+    ).slice(0, 10).map(({ id, createdAt, status, total, items }) => ({
+      id, createdAt, status, total, items: items.map(({ sku, qty, title }) => ({ sku, qty, title }))
+    }));
+    return { ok: true, companyKey: key, orders };
+  },
+
+  'GET prices': async ({ event, query }) => {
     const s = await requireRole(event, 'partner');
-    const k = s.registration.coefficient;
+    const reg = selectedCompany(s, query.companyKey);
+    const k = reg.coefficient;
     const { costs, updatedAt } = await getCosts();
     const prices = Object.create(null);
     if (k) for (const [sku, cost] of Object.entries(costs)) prices[sku] = Math.round(cost * k);
-    return { ok: true, prices, updatedAt, ready: Boolean(k) && Object.keys(prices).length > 0 };
+    return { ok: true, companyKey: companyKey(reg), prices, updatedAt, ready: Boolean(k) && Object.keys(prices).length > 0 };
   },
 
   'GET admin/registrations': async ({ event }) => {
@@ -346,21 +389,16 @@ const routes = {
       const errors = locationErrors(body);
       if (Object.keys(errors).length) throw httpError(422, 'Проверьте территорию компании', { errors });
       Object.assign(reg.company, { region: clean(body.region), locality: clean(body.locality), locationVerifiedAt: now, locationVerifiedBy: s.email });
-      const assigned = await getUser(key);
-      if (assigned && assigned.inn !== reg.company.inn) throw httpError(409, 'Этот email уже привязан к другой организации');
       const wasApproved = reg.status === 'approved';
       Object.assign(reg, { status: 'approved', coefficient: k, decidedAt: wasApproved ? reg.decidedAt : now, decidedBy: wasApproved ? reg.decidedBy : s.email, updatedAt: now });
       await saveRegistration(reg);
-      await saveUser(key, { email: reg.contact.email, inn: reg.company.inn, role: 'partner' });
+      await setCompanyAccess(key, reg);
       if (!wasApproved) await sendAccessGranted(reg).catch(() => console.error('[mail] Не удалось отправить письмо об одобрении'));
     } else if (action === 'reject') {
       Object.assign(reg, { status: 'rejected', decidedAt: now, decidedBy: s.email, updatedAt: now });
       await saveRegistration(reg);
-      const assigned = await getUser(key);
-      if (assigned?.inn === reg.company.inn) {
-        await removeUser(key);
-        if (!await staffOf(reg.contact.email)) await removePassword(reg.contact.email);
-      }
+      const removedLast = await setCompanyAccess(key, reg);
+      if (removedLast && !await staffOf(reg.contact.email)) await removePassword(reg.contact.email);
     } else throw httpError(422, 'Неизвестное действие');
     console.log(`[admin] ${action} ${reg.id}`);
     return { ok: true, registration: reg };
@@ -371,6 +409,8 @@ const routes = {
     const s = await sessionOf(event);
     if (bearer(event) && !s) throw httpError(401, 'Войдите заново');
     const partner = s?.role === 'partner' ? s : null;
+    if (!partner && body.companyKey != null) throw httpError(401, 'Войдите заново');
+    const registration = partner ? selectedCompany(partner, body.companyKey) : null;
     const errors = {};
     const items = Array.isArray(body.items) ? body.items.slice(0, 300).map(it => ({
       sku: clean(it?.sku).slice(0, 60), title: clean(it?.title).slice(0, 300), qty: Math.floor(Number(it?.qty)),
@@ -379,8 +419,8 @@ const routes = {
     })).filter(it => it.sku && it.qty >= 1 && it.qty <= 9999) : [];
     if (!items.length) errors.items = 'В заявке нет позиций';
     // Партнёр: организация и ИНН — из его одобренной заявки, не из формы.
-    const company = partner ? { name: partner.registration.company.name, inn: partner.registration.company.inn,
-      region: partner.registration.company.region || '', locality: partner.registration.company.locality || '', locationVerified: Boolean(partner.registration.company.locationVerifiedAt) }
+    const company = partner ? { name: registration.company.name, inn: registration.company.inn,
+      region: registration.company.region || '', locality: registration.company.locality || '', locationVerified: Boolean(registration.company.locationVerifiedAt) }
       : { name: clean(body.company).slice(0, 300), inn: clean(body.inn) };
     if (!partner && company.name.length < 2) errors.company = 'Укажите организацию';
     if (!partner && !isValidInn(company.inn)) errors.inn = 'Проверьте ИНН: 10 цифр для организации или 12 для ИП';
@@ -391,7 +431,7 @@ const routes = {
     if (body.consent !== true) errors.consent = 'Нужно согласие на обработку данных';
     if (Object.keys(errors).length) throw httpError(422, Object.values(errors)[0], { errors });
     // Цены партнёра — только с сервера: закупочная стоимость × коэффициент организации.
-    const k = partner?.registration.coefficient || null;
+    const k = registration?.coefficient || null;
     const { costs } = k ? await getCosts() : { costs: {} };
     for (const it of items) it.partnerPrice = k && Object.hasOwn(costs, it.sku) && costs[it.sku] ? Math.round(costs[it.sku] * k) : null;
     const total = items.reduce((sum, it) => sum + (it.partnerPrice ?? it.retail ?? 0) * it.qty, 0);
@@ -399,6 +439,7 @@ const routes = {
     const order = {
       id: `AW-${now.toISOString().slice(2, 10).replace(/-/g, '')}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
       createdAt: now.toISOString(), status: 'new', partner: Boolean(partner), coefficient: k,
+      ...(registration ? { companyKey: companyKey(registration) } : {}),
       company, contact, comment: clean(body.comment).slice(0, 1000),
       items, total, consent: { at: now.toISOString(), ip }
     };
