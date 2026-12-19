@@ -1,0 +1,40 @@
+/* Сравнение условий в заявках на добавление компании. */
+.admin-terms {
+  margin-top: 16px;
+  padding: 0 16px;
+  background: var(--paper);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.admin-terms-head, .admin-terms li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.admin-terms h4 { margin: 0; font-size: 14px; }
+.admin-terms-head span, .admin-terms small { color: var(--ink-2); font-size: 12px; }
+.admin-terms ul { margin: 0; padding: 0; list-style: none; }
+.admin-terms li, .admin-terms p { border-top: 1px solid var(--line); }
+.admin-terms li span { overflow-wrap: anywhere; }
+.admin-terms li b { font-weight: 600; }
+.admin-terms small { display: block; margin-top: 2px; }
+.admin-terms strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+.admin-terms p { margin: 0; padding: 10px 0; font-size: 13px; color: var(--ink-2); }
+.admin-rate-hint { margin: 0; }
+.admin-rate-hint:not(:empty) {
+  padding: 10px 12px;
+  color: #804710;
+  background: #fff4de;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.admin-rate-hint:empty { display: none; }
+@media (max-width: 600px) {
+  .admin-terms { padding: 0 12px; }
+  .admin-terms-head, .admin-terms li { gap: 8px; }
+  .admin-terms h4, .admin-terms li b { font-size: 13px; }
+}

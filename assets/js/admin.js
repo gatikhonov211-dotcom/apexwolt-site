@@ -39,6 +39,59 @@
   };
 
   /* ---------- заявки ---------- */
+  const accountEmail = reg => (reg.contact.email || '').trim().toLowerCase();
+
+  function approvedByEmail() {
+    const groups = new Map();
+    for (const reg of regs) {
+      if (reg.status !== 'approved') continue;
+      const email = accountEmail(reg);
+      if (!email) continue;
+      if (!groups.has(email)) groups.set(email, []);
+      groups.get(email).push(reg);
+    }
+    return groups;
+  }
+
+  function companyTerms(reg, groups) {
+    if (!auth.isAdmin || reg.status !== 'pending') return '';
+    const companies = (groups.get(accountEmail(reg)) || [])
+      .filter(other => other.company.inn !== reg.company.inn);
+    if (!companies.length) return '';
+
+    const rates = companies.map(c => c.coefficient).filter(k => Number.isFinite(k) && k > 0);
+    const minimum = rates.length ? Math.min(...rates) : null;
+    return `<section class="admin-terms" data-min-rate="${minimum ?? ''}" aria-label="Условия других компаний пользователя">
+      <div class="admin-terms-head">
+        <h4>Одобренные компании пользователя</h4>
+        <span>Коэффициент</span>
+      </div>
+      <ul>${companies.map(({ company, coefficient }) => `
+        <li>
+          <span><b>${esc(company.name)}</b><small>ИНН ${esc(company.inn)}</small></span>
+          <strong>${Number.isFinite(coefficient) && coefficient > 0 ? esc(coef(coefficient)) : 'Не задан'}</strong>
+        </li>`).join('')}
+      </ul>
+      ${rates.some(k => k !== minimum) ? `<p>Условия различаются. Самый низкий коэффициент — <b>${coef(minimum)}</b>.</p>` : ''}
+    </section>`;
+  }
+
+  function compareCoefficient(input) {
+    const form = input.form;
+    const hint = form.querySelector('.admin-rate-hint');
+    if (!hint) return;
+    const min = Number(form.closest('[data-inn]').querySelector('.admin-terms')?.dataset.minRate);
+    const value = Number(input.value.trim().replace(',', '.'));
+    const rate = Math.round(value * 1000) / 1000;
+    let message = '';
+    if (min && value >= 0.5 && value <= 5 && rate !== min) {
+      message = rate > min
+        ? `У другой компании коэффициент ${coef(min)}. Через неё заказывать выгоднее.`
+        : `Новый коэффициент ниже действующего минимума ${coef(min)}. Заказывать через новую компанию будет выгоднее.`;
+    }
+    hint.textContent = message;
+  }
+
   function renderList() {
     const shown = filter === 'all' ? regs : regs.filter(r => r.status === filter);
     const counts = regs.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] || 0) + 1 }), {});
@@ -50,7 +103,11 @@
       list.innerHTML = `<div class="empty empty-wide"><b>${filter === 'pending' ? 'Новых заявок нет' : 'Здесь пока пусто'}</b><span>Новые заявки со страницы «Стать партнёром» появятся здесь и придут на почту.</span></div>`;
       return;
     }
-    list.innerHTML = shown.map(r => `
+    // Учитываем все одобрения, даже если открыт фильтр «На проверке».
+    const groups = auth.isAdmin ? approvedByEmail() : new Map();
+    list.innerHTML = shown.map(r => {
+      const terms = companyTerms(r, groups);
+      return `
       <article class="admin-reg" data-inn="${esc(r.company.inn)}">
         <div class="admin-reg-main">
           <p class="admin-reg-top"><span class="admin-status is-${esc(r.status)}">${STATUS[r.status] || esc(r.status)}</span><span>${esc(r.id)} · ${when(r.createdAt)}</span></p>
@@ -61,6 +118,7 @@
           ${auth.isAdmin && r.companyCard ? `<p><button type="button" class="button button-ghost" data-download-company-card>Скачать карточку предприятия</button><span role="status" class="field-msg" data-card-result></span></p>` : ''}
           ${r.comment ? `<p class="admin-reg-comment">${esc(r.comment)}</p>` : ''}
           ${r.decidedBy ? `<p class="admin-reg-meta">Решение: ${esc(r.decidedBy)}, ${when(r.decidedAt)}</p>` : ''}
+          ${terms}
         </div>
         ${auth.isAdmin ? `<form class="admin-reg-actions" novalidate>
           <label class="field"><span class="admin-label">Фактический регион</span><input name="region" value="${esc(r.company.region || '')}" maxlength="120" aria-label="Регион компании" placeholder="Укажите регион"></label>
@@ -68,12 +126,14 @@
           <label class="check"><input type="checkbox" name="locationConfirmed"${r.company.locationVerifiedAt ? ' checked' : ''}><span>Территория компании проверена</span></label>
           <label class="field"><span class="admin-label">Коэффициент</span>
             <input name="coefficient" inputmode="decimal" placeholder="например 1,15" value="${esc(coef(r.coefficient))}" aria-label="Коэффициент для ${esc(r.company.name)}"></label>
+          ${terms ? '<p class="admin-rate-hint" role="status"></p>' : ''}
           ${r.status === 'approved'
             ? '<button type="submit" class="button button-dark" data-action="update">Сохранить</button><button type="button" class="button button-ghost" data-action="reject">Закрыть доступ</button>'
             : `<button type="submit" class="button button-dark" data-action="approve">Одобрить</button>${r.status === 'pending' ? '<button type="button" class="button button-ghost" data-action="reject">Отклонить</button>' : ''}`}
           <p class="form-msg" role="status"></p>
         </form>` : `<p class="admin-reg-meta">Территория: ${esc([r.company.region, r.company.locality].filter(Boolean).join(', '))}</p>`}
-      </article>`).join('');
+      </article>`;
+    }).join('');
   }
 
   async function loadList() {
@@ -143,7 +203,10 @@
     } catch (error) { result.textContent = error.message; }
     finally { button.disabled = false; }
   });
-  list.addEventListener('input', e => { if (['region', 'locality'].includes(e.target.name)) e.target.form.elements.locationConfirmed.checked = false; });
+  list.addEventListener('input', e => {
+    if (['region', 'locality'].includes(e.target.name)) e.target.form.elements.locationConfirmed.checked = false;
+    if (e.target.name === 'coefficient') compareCoefficient(e.target);
+  });
   list.addEventListener('submit', e => { e.preventDefault(); act(e.target, e.submitter?.dataset.action || e.target.querySelector('[type=submit]').dataset.action); });
   list.addEventListener('click', e => { const b = e.target.closest('button[type=button][data-action]'); if (b) act(b.form, b.dataset.action); });
 
